@@ -1,0 +1,20 @@
+# printf7.bawk
+# .bawk extension means we expect this to fail compilation
+# tests printf(...)
+# written by Peter Miller 18-11-2026
+# note wmawk2 compiler aborts after 5 errors 
+# This tests > being used as a comparison operator as well as for redirects to a file (note ">>" is only used to redirect to a file)
+# note BEGIN{printf  "%s",1>2 >"/dev/stdout"}  is parsed as printf("%s,1) > (2>"/dev/stdout")  which prints 1 to a file called 1 ! (as 2>"/dev/stdout"  is true (=1)
+# and printf "%s",1>2?3:4 will print 1 to a file called 3 (as 2 is true) as this is parsed as  printf ("%s",1) >2?3:4 
+BEGIN	{
+    a="aaa"
+    b="bb"
+    c="c"
+	printf("%s",a )  >"/dev/stdout" # ok
+    printf("%s",a>b) >"/dev/stdout" # ok
+	printf("%s %s",a>b,b>c)  >"/dev/stdout" # ok
+	printf "%s",a   >"/dev/stdout" # ok	
+	printf "%s",1>2?3:4 # ok, is parsed as printf("%s,1) > (2>"/dev/stdout")  which prints 1 to a file called 1 ! (as 2>"/dev/stdout"  is true (=1)
+    printf "%s %s",1>2,3 >"/dev/stdout" # this gives a syntax error as its parsed as printf ("%s %s",1) >(2,3 >"/dev/stdout" )  and so fails on the comma after the 2
+	printf "%s %s",(1>2),3 >"/dev/stdout" # ok gives "0 3"
+   }

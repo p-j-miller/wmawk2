@@ -1,0 +1,16 @@
+# printf2.bawk
+# .bawk extension means we expect this to fail compilation
+# tests printf(...)
+# written by Peter Miller 18-11-2026
+# note wmawk2 compiler aborts after 5 errors 
+BEGIN	{
+    a="aaa"
+    b="bb"
+    c="c"
+	printf("%s")  >"/dev/stdout" # 1: incorrect number of arguments
+	printf("%s",a )  >"/dev/stdout" # ok
+	printf("%s %s")   >"/dev/stdout" # 2:incorrect number of arguments
+	printf("%s %s",a)   >"/dev/stdout" # 3:incorrect number of arguments
+	printf("%s %s",a,b)  >"/dev/stdout" # ok
+	printf("%s %s",a,b,c)   >"/dev/stdout" # 4:incorrect number of arguments
+   }

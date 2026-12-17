@@ -1,0 +1,47 @@
+BEGIN
+000 f_pusha	RS
+002 pushs	"[^A-Za-z]+"
+004 f_assign
+005 pop
+006 pusha	start_t
+008 pushd	0
+010 pushint	1
+012 systime
+014 assign
+015 pop
+016 jmain
+END
+000 pushs	""
+002 a_pusha	word
+004 a_del
+005 pusha	i
+007 a_pusha	word
+009 set_al	015
+011 pusha	cnt
+013 post_inc
+014 pop
+015 aloop	011
+017 pop_al
+018 pushi	cnt
+020 pushint	1
+022 print
+024 pushs	"uniq-words2.awk execution time was"
+026 pushd	0
+028 pushint	1
+030 systime
+032 pushi	start_t
+034 sub
+035 pushs	"secs"
+037 pushint	3
+039 pushs	"/dev/stderr"
+041 pushint	-1
+043 print
+045 exit0
+MAIN
+000 omain
+001 pushi	$0
+003 ae_pusha	word
+005 pushs	""
+007 assign
+008 pop
+009 ol_gl

@@ -1,0 +1,97 @@
+BEGIN
+000 pusha	file1
+002 pushs	"temp1.out"
+004 assign
+005 pop
+006 pushs	"3"
+008 pushint	1
+010 pushi	file1
+012 pushint	-1
+014 print
+016 pushs	"2"
+018 pushint	1
+020 pushi	file1
+022 pushint	-1
+024 print
+026 pushs	"1"
+028 pushint	1
+030 pushi	file1
+032 pushint	-1
+034 print
+036 pushi	file1
+038 close
+040 pop
+041 pusha	input
+043 pushs	"type "
+045 pushi	file1
+047 cat
+048 assign
+049 pop
+050 pusha	output
+052 pushs	"sort"
+054 assign
+055 pop
+056 jmp		066
+058 pushint	0
+060 pushi	output
+062 pushint	-3
+064 print
+066 pushi	input
+068 f_pusha	$0
+070 pushint	-4
+072 getline
+074 pushd	0
+076 gt
+077 jnz		058
+079 pushi	input
+081 close
+083 pushi	output
+085 close
+087 pushint	2
+089 print
+091 pushs	"del "
+093 pushi	file1
+095 cat
+096 system
+098 pop
+099 pusha	file
+101 pushs	"foo"
+103 rand
+105 cat
+106 assign
+107 pop
+108 pushfm	%llx" "%llx" "%lld"\n"
+110 pushd	1
+112 uminus
+113 pushd	2
+115 pushd	32
+117 pow
+118 pushd	2
+120 pushd	32
+122 pow
+123 uminus
+124 pushint	4
+126 pushi	file
+128 pushint	-1
+130 printf
+132 pushi	file
+134 close
+136 pushint	1
+138 print
+140 pusha	command
+142 pushfm	"type "%s
+144 pushi	file
+146 pushint	2
+148 sprintf
+150 assign
+151 pop
+152 pushi	command
+154 system
+156 pushint	1
+158 print
+160 pushs	"del "
+162 pushi	file
+164 cat
+165 system
+167 pop
+168 exit0

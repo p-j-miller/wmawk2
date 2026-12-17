@@ -1,0 +1,13 @@
+END
+000 pushi	cnt
+002 pushint	1
+004 print
+006 exit0
+MAIN
+000 omain
+001 match0	/[A-Za-z_][A-Za-z0-9_]*\\[.*\\][ \\t]*=/
+003 jz		009
+005 pusha	cnt
+007 post_inc
+008 pop
+009 ol_gl

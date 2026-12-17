@@ -1,0 +1,1233 @@
+function disp_str
+000 l_pusha	1
+002 pushd	1
+004 assign
+005 pop
+006 jmp		093
+008 l_pushi	0
+010 l_pushi	1
+012 pushd	1
+014 pushint	3
+016 substr
+018 call	ord	1
+021 pushd	20
+023 lt
+024 jz		060
+026 pushfm	"  <\\0x"%02llx">=0x"%02llx"\n"
+028 l_pushi	0
+030 l_pushi	1
+032 pushd	1
+034 pushint	3
+036 substr
+038 call	ord	1
+041 l_pushi	0
+043 l_pushi	1
+045 pushd	1
+047 pushint	3
+049 substr
+051 call	ord	1
+054 pushint	3
+056 printf
+058 jmp		089
+060 pushfm	"  <"%s">=0x"%02llx"\n"
+062 l_pushi	0
+064 l_pushi	1
+066 pushd	1
+068 pushint	3
+070 substr
+072 l_pushi	0
+074 l_pushi	1
+076 pushd	1
+078 pushint	3
+080 substr
+082 call	ord	1
+085 pushint	3
+087 printf
+089 l_pusha	1
+091 pre_inc
+092 pop
+093 l_pushi	1
+095 lpushi/lpi_load	disp_str 0
+097 length
+099 lte
+100 jnz		008
+102 ret0
+function ord
+000 pushs	" "
+002 a_pusha	_ord_
+004 a_test
+005 not
+006 jz		050
+008 l_pusha	1
+010 pushd	0
+012 assign
+013 pop
+014 jmp		034
+016 pushfm	%c
+018 l_pushi	1
+020 pushint	2
+022 sprintf
+024 ae_pusha	_ord_
+026 l_pushi	1
+028 assign
+029 pop
+030 l_pusha	1
+032 post_inc
+033 pop
+034 l_pushi	1
+036 pushd	255
+038 lte
+039 jnz		016
+041 pushs	""
+043 ae_pusha	_ord_
+045 pushd	1
+047 uminus
+048 assign
+049 pop
+050 l_pushi	0
+052 pushd	1
+054 pushd	1
+056 pushint	3
+058 substr
+060 ae_pushi	_ord_
+062 ret
+063 ret0
+function mystrtonum
+000 l_pushi	0
+002 match1	/^0[0-7]*$/
+004 jz		077
+006 l_pusha	2
+008 l_pushi	0
+010 length
+012 assign
+013 pop
+014 l_pusha	1
+016 pushd	0
+018 assign
+019 pop
+020 l_pusha	3
+022 pushd	1
+024 assign
+025 pop
+026 jmp		068
+028 l_pusha	5
+030 l_pushi	0
+032 l_pushi	3
+034 pushd	1
+036 pushint	3
+038 substr
+040 assign
+041 pop
+042 l_pusha	4
+044 pushs	"1234567"
+046 l_pushi	5
+048 index
+050 assign
+051 pop
+052 l_pusha	1
+054 l_pushi	1
+056 pushd	8
+058 mul
+059 l_pushi	4
+061 add
+062 assign
+063 pop
+064 l_pusha	3
+066 post_inc
+067 pop
+068 l_pushi	3
+070 l_pushi	2
+072 lte
+073 jnz		028
+075 jmp		197
+077 l_pushi	0
+079 match1	/^0[xX][[:xdigit:]]+$/
+081 jz		174
+083 l_pusha	0
+085 l_pushi	0
+087 pushd	3
+089 pushint	2
+091 substr
+093 assign
+094 pop
+095 l_pusha	2
+097 l_pushi	0
+099 length
+101 assign
+102 pop
+103 l_pusha	1
+105 pushd	0
+107 assign
+108 pop
+109 l_pusha	3
+111 pushd	1
+113 assign
+114 pop
+115 jmp		165
+117 l_pusha	5
+119 l_pushi	0
+121 l_pushi	3
+123 pushd	1
+125 pushint	3
+127 substr
+129 assign
+130 pop
+131 l_pusha	5
+133 l_pushi	5
+135 tolower
+137 assign
+138 pop
+139 l_pusha	4
+141 pushs	"123456789abcdef"
+143 l_pushi	5
+145 index
+147 assign
+148 pop
+149 l_pusha	1
+151 l_pushi	1
+153 pushd	16
+155 mul
+156 l_pushi	4
+158 add
+159 assign
+160 pop
+161 l_pusha	3
+163 post_inc
+164 pop
+165 l_pushi	3
+167 l_pushi	2
+169 lte
+170 jnz		117
+172 jmp		197
+174 l_pushi	0
+176 match1	/^[-+]?([0-9]+([.][0-9]*([Ee][-+]?[0-9]+)?)?|([.]?[0-9]+([Ee][-+]?[0-9]+)?))$/
+178 jz		191
+180 l_pusha	1
+182 l_pushi	0
+184 pushd	0
+186 add
+187 assign
+188 pop
+189 jmp		197
+191 l_pusha	1
+193 pushs	"nan"
+195 assign
+196 pop
+197 l_pushi	1
+199 ret
+200 ret0
+function bits2str
+000 l_pushi	0
+002 pushd	0
+004 eq
+005 jz		010
+007 pushs	"0"
+009 ret
+010 l_pusha	2
+012 pushd	1
+014 assign
+015 pop
+016 jmp		049
+018 l_pusha	1
+020 l_pushi	0
+022 l_pushi	2
+024 and
+026 jz		032
+028 pushs	"1"
+030 jmp		034
+032 pushs	"0"
+034 l_pushi	1
+036 cat
+037 assign
+038 pop
+039 l_pusha	0
+041 l_pushi	0
+043 pushd	1
+045 rshift
+047 assign
+048 pop
+049 l_pushi	0
+051 pushd	0
+053 neq
+054 jnz		018
+056 jmp		067
+058 l_pusha	1
+060 pushs	"0"
+062 l_pushi	1
+064 cat
+065 assign
+066 pop
+067 l_pushi	1
+069 length
+071 pushd	8
+073 mod
+074 pushd	0
+076 neq
+077 jnz		058
+079 l_pushi	1
+081 ret
+082 ret0
+BEGIN
+000 pusha	errs
+002 pushd	0
+004 assign
+005 pop
+006 pusha	v1
+008 pushd	147
+010 assign
+011 pop
+012 pusha	v2
+014 pushd	53
+016 assign
+017 pop
+018 pusha	v3
+020 pushd	83
+022 assign
+023 pop
+024 pusha	v4
+026 pushd	128
+028 assign
+029 pop
+030 pusha	e
+032 pushs	"10010011"
+034 assign
+035 pop
+036 pushfm	"v1=0x"%08llx" in binary is "%s" : should give "%s"\n"
+038 pushi	v1
+040 pushi	v1
+042 call	bits2str	1
+045 pushi	e
+047 pushint	4
+049 printf
+051 pushi	v1
+053 call	bits2str	1
+056 pushi	e
+058 neq
+059 jz		071
+061 pushs	"  Error"
+063 pushint	1
+065 print
+067 pusha	errs
+069 post_inc
+070 pop
+071 pusha	e
+073 pushs	"00110101"
+075 assign
+076 pop
+077 pushfm	"v2=0x"%08llx" in binary is "%s" : should give"%s"\n"
+079 pushi	v2
+081 pushi	v2
+083 call	bits2str	1
+086 pushi	e
+088 pushint	4
+090 printf
+092 pushi	v2
+094 call	bits2str	1
+097 pushi	e
+099 neq
+100 jz		112
+102 pushs	"  Error"
+104 pushint	1
+106 print
+108 pusha	errs
+110 post_inc
+111 pop
+112 pusha	e
+114 pushs	"01010011"
+116 assign
+117 pop
+118 pushfm	"v3=0x"%08llx" in binary is "%s" : should give "%s"\n"
+120 pushi	v3
+122 pushi	v3
+124 call	bits2str	1
+127 pushi	e
+129 pushint	4
+131 printf
+133 pushi	v3
+135 call	bits2str	1
+138 pushi	e
+140 neq
+141 jz		153
+143 pushs	"  Error"
+145 pushint	1
+147 print
+149 pusha	errs
+151 post_inc
+152 pop
+153 pusha	e
+155 pushs	"10000000"
+157 assign
+158 pop
+159 pushfm	"v4=0x"%08llx" in binary is "%s" : should give "%s"\n"
+161 pushi	v4
+163 pushi	v4
+165 call	bits2str	1
+168 pushi	e
+170 pushint	4
+172 printf
+174 pushi	v4
+176 call	bits2str	1
+179 pushi	e
+181 neq
+182 jz		194
+184 pushs	"  Error"
+186 pushint	1
+188 print
+190 pusha	errs
+192 post_inc
+193 pop
+194 pusha	v3
+196 pushi	v1
+198 pushi	v2
+200 and
+202 assign
+203 pop
+204 pusha	e
+206 pushd	17
+208 assign
+209 pop
+210 pushfm	"v1=0x"%08llx" v2=0x"%08llx" v1 and v2=0x"%08llx" : should give 0x"%08llx"\n"
+212 pushi	v1
+214 pushi	v2
+216 pushi	v3
+218 pushi	e
+220 pushint	5
+222 printf
+224 pushi	v3
+226 pushi	e
+228 neq
+229 jz		241
+231 pushs	"  Error"
+233 pushint	1
+235 print
+237 pusha	errs
+239 post_inc
+240 pop
+241 pusha	v3
+243 pushi	v1
+245 pushi	v2
+247 or
+249 assign
+250 pop
+251 pusha	e
+253 pushd	183
+255 assign
+256 pop
+257 pushfm	"v1=0x"%08llx" v2=0x"%08llx" v1  or v2=0x"%08llx" : should give 0x"%08llx"\n"
+259 pushi	v1
+261 pushi	v2
+263 pushi	v3
+265 pushi	e
+267 pushint	5
+269 printf
+271 pushi	v3
+273 pushi	e
+275 neq
+276 jz		288
+278 pushs	"  Error"
+280 pushint	1
+282 print
+284 pusha	errs
+286 post_inc
+287 pop
+288 pusha	v3
+290 pushi	v1
+292 pushi	v2
+294 xor
+296 assign
+297 pop
+298 pusha	e
+300 pushd	166
+302 assign
+303 pop
+304 pushfm	"v1=0x"%08llx" v2=0x"%08llx" v1 xor v2=0x"%08llx" : should give 0x"%08llx"\n"
+306 pushi	v1
+308 pushi	v2
+310 pushi	v3
+312 pushi	e
+314 pushint	5
+316 printf
+318 pushi	v3
+320 pushi	e
+322 neq
+323 jz		335
+325 pushs	"  Error"
+327 pushint	1
+329 print
+331 pusha	errs
+333 post_inc
+334 pop
+335 pusha	v3
+337 pushi	v1
+339 compl
+341 assign
+342 pop
+343 pusha	e
+345 pushd	4.29497e+09
+347 assign
+348 pop
+349 pushfm	"v1=0x"%08llx" v2=0x"%08llx" compl(v1)=0x"%08llx" : should give 0x"%08llx"\n"
+351 pushi	v1
+353 pushi	v2
+355 pushi	v3
+357 pushi	e
+359 pushint	5
+361 printf
+363 pushi	v3
+365 pushi	e
+367 neq
+368 jz		380
+370 pushs	"  Error"
+372 pushint	1
+374 print
+376 pusha	errs
+378 post_inc
+379 pop
+380 pusha	v1
+382 pushd	0
+384 assign
+385 pop
+386 pusha	v3
+388 pushi	v1
+390 compl
+392 assign
+393 pop
+394 pusha	e
+396 pushd	4.29497e+09
+398 assign
+399 pop
+400 pushfm	"v1=0x"%08llx" v2=0x"%08llx" compl(v1)=0x"%08llx" : should give 0x"%08llx"\n"
+402 pushi	v1
+404 pushi	v2
+406 pushi	v3
+408 pushi	e
+410 pushint	5
+412 printf
+414 pushi	v3
+416 pushi	e
+418 neq
+419 jz		431
+421 pushs	"  Error"
+423 pushint	1
+425 print
+427 pusha	errs
+429 post_inc
+430 pop
+431 pusha	v2
+433 pushd	0
+435 assign
+436 pop
+437 pusha	v1
+439 pushd	1
+441 uminus
+442 assign
+443 pop
+444 pusha	v3
+446 pushi	v1
+448 pushi	v2
+450 or
+452 assign
+453 pop
+454 pusha	e
+456 pushd	4.29497e+09
+458 assign
+459 pop
+460 pushfm	"v1="%g" (0x"%08llx") v2=0x"%08llx" v1  or v2=0x"%08llx" : should give 0x"%08llx"\n"
+462 pushi	v1
+464 pushi	v1
+466 pushi	v2
+468 pushi	v3
+470 pushi	e
+472 pushint	6
+474 printf
+476 pushi	v3
+478 pushi	e
+480 neq
+481 jz		493
+483 pushs	"  Error"
+485 pushint	1
+487 print
+489 pusha	errs
+491 post_inc
+492 pop
+493 pusha	v2
+495 pushd	0
+497 assign
+498 pop
+499 pusha	v1
+501 pushd	0.5
+503 assign
+504 pop
+505 pusha	v3
+507 pushi	v1
+509 pushi	v2
+511 or
+513 assign
+514 pop
+515 pusha	e
+517 pushd	0
+519 assign
+520 pop
+521 pushfm	"v1="%g" (0x"%08llx") v2=0x"%08llx" v1  or v2=0x"%08llx" : should give 0x"%08llx"\n"
+523 pushi	v1
+525 pushi	v1
+527 pushi	v2
+529 pushi	v3
+531 pushi	e
+533 pushint	6
+535 printf
+537 pushi	v3
+539 pushi	e
+541 neq
+542 jz		554
+544 pushs	"  Error"
+546 pushint	1
+548 print
+550 pusha	errs
+552 post_inc
+553 pop
+554 pusha	v2
+556 pushd	0
+558 assign
+559 pop
+560 pusha	v1
+562 pushd	2
+564 pushd	32
+566 pow
+567 assign
+568 pop
+569 pusha	v3
+571 pushi	v1
+573 pushi	v2
+575 or
+577 assign
+578 pop
+579 pusha	e
+581 pushd	0
+583 assign
+584 pop
+585 pushfm	"v1="%.0f" (0x"%08llx") v2=0x"%08llx" v1  or v2=0x"%08llx" : should give 0x"%08llx"\n"
+587 pushi	v1
+589 pushi	v1
+591 pushi	v2
+593 pushi	v3
+595 pushi	e
+597 pushint	6
+599 printf
+601 pushi	v3
+603 pushi	e
+605 neq
+606 jz		618
+608 pushs	"  Error"
+610 pushint	1
+612 print
+614 pusha	errs
+616 post_inc
+617 pop
+618 pusha	v2
+620 pushd	0
+622 assign
+623 pop
+624 pusha	v1
+626 pushd	2
+628 pushd	32
+630 pow
+631 pushd	1
+633 add
+634 assign
+635 pop
+636 pusha	v3
+638 pushi	v1
+640 pushi	v2
+642 or
+644 assign
+645 pop
+646 pusha	e
+648 pushd	1
+650 assign
+651 pop
+652 pushfm	"v1="%.0f" (0x"%08llx") v2=0x"%08llx" v1  or v2=0x"%08llx" : should give 0x"%08llx"\n"
+654 pushi	v1
+656 pushi	v1
+658 pushi	v2
+660 pushi	v3
+662 pushi	e
+664 pushint	6
+666 printf
+668 pushi	v3
+670 pushi	e
+672 neq
+673 jz		685
+675 pushs	"  Error"
+677 pushint	1
+679 print
+681 pusha	errs
+683 post_inc
+684 pop
+685 pusha	v1
+687 pushd	1
+689 assign
+690 pop
+691 pusha	v2
+693 pushd	2.85774e+09
+695 assign
+696 pop
+697 pushfm	"v1=0x"%08llx" v2=0x"%08llx" : testing shifts:\n"
+699 pushi	v1
+701 pushi	v2
+703 pushint	3
+705 printf
+707 pusha	i
+709 pushd	1
+711 uminus
+712 assign
+713 pop
+714 jmp		984
+716 pushfm	"i="%2lld": v1<<i=0x"%08llx" v2<<i=0x"%08llx" v1>>i=0x"%08llx" v2>>i=0x"%08llx"\n"
+718 pushi	i
+720 pushi	v1
+722 pushi	i
+724 lshift
+726 pushi	v2
+728 pushi	i
+730 lshift
+732 pushi	v1
+734 pushi	i
+736 rshift
+738 pushi	v2
+740 pushi	i
+742 rshift
+744 pushint	6
+746 printf
+748 pusha	e
+750 pushi	i
+752 pushd	0
+754 lt
+755 jz		761
+757 pushd	0
+759 jmp		773
+761 pushd	0
+763 pushi	v1
+765 pushd	2
+767 pushi	i
+769 pow
+770 mul
+771 or
+773 assign
+774 pop
+775 pushi	e
+777 pushi	v1
+779 pushi	i
+781 lshift
+783 neq
+784 jz		806
+786 pushfm	"Error: left shift "%lld": lshift v1 gives 0x"%08llx" *2^i gives 0x"%08llx"\n"
+788 pushi	i
+790 pushi	v1
+792 pushi	i
+794 lshift
+796 pushi	e
+798 pushint	4
+800 printf
+802 pusha	errs
+804 post_inc
+805 pop
+806 pusha	e
+808 pushi	i
+810 pushd	0
+812 lt
+813 jz		819
+815 pushd	0
+817 jmp		831
+819 pushd	0
+821 pushi	v2
+823 pushd	2
+825 pushi	i
+827 pow
+828 mul
+829 or
+831 assign
+832 pop
+833 pushi	e
+835 pushi	v2
+837 pushi	i
+839 lshift
+841 neq
+842 jz		864
+844 pushfm	"Error: left shift "%lld": lshift v2 gives 0x"%08llx" *2^i gives 0x"%08llx"\n"
+846 pushi	i
+848 pushi	v2
+850 pushi	i
+852 lshift
+854 pushi	e
+856 pushint	4
+858 printf
+860 pusha	errs
+862 post_inc
+863 pop
+864 pusha	e
+866 pushi	i
+868 pushd	0
+870 lt
+871 jz		877
+873 pushd	0
+875 jmp		889
+877 pushd	0
+879 pushi	v1
+881 pushd	2
+883 pushi	i
+885 pow
+886 div
+887 or
+889 assign
+890 pop
+891 pushi	e
+893 pushi	v1
+895 pushi	i
+897 rshift
+899 neq
+900 jz		922
+902 pushfm	"Error: right shift "%lld": rshift v1 gives 0x"%08llx" *2^i gives 0x"%08llx"\n"
+904 pushi	i
+906 pushi	v1
+908 pushi	i
+910 rshift
+912 pushi	e
+914 pushint	4
+916 printf
+918 pusha	errs
+920 post_inc
+921 pop
+922 pusha	e
+924 pushi	i
+926 pushd	0
+928 lt
+929 jz		935
+931 pushd	0
+933 jmp		947
+935 pushd	0
+937 pushi	v2
+939 pushd	2
+941 pushi	i
+943 pow
+944 div
+945 or
+947 assign
+948 pop
+949 pushi	e
+951 pushi	v2
+953 pushi	i
+955 rshift
+957 neq
+958 jz		980
+960 pushfm	"Error: right shift "%lld": rshift v2 gives 0x"%08llx" *2^i gives 0x"%08llx"\n"
+962 pushi	i
+964 pushi	v2
+966 pushi	i
+968 rshift
+970 pushi	e
+972 pushint	4
+974 printf
+976 pusha	errs
+978 post_inc
+979 pop
+980 pusha	i
+982 pre_inc
+983 pop
+984 pushi	i
+986 pushd	33
+988 lt
+989 jnz		716
+991 pushd	1
+993 ae_pusha	a
+995 pushs	"25"
+997 assign
+998 pop
+999 pushd	2
+1001 ae_pusha	a
+1003 pushs	".31"
+1005 assign
+1006 pop
+1007 pushd	3
+1009 ae_pusha	a
+1011 pushs	"0123"
+1013 assign
+1014 pop
+1015 pushd	4
+1017 ae_pusha	a
+1019 pushs	"0128"
+1021 assign
+1022 pop
+1023 pushd	5
+1025 ae_pusha	a
+1027 pushs	"0123z"
+1029 assign
+1030 pop
+1031 pushd	6
+1033 ae_pusha	a
+1035 pushs	"0xdeadBEEF"
+1037 assign
+1038 pop
+1039 pushd	7
+1041 ae_pusha	a
+1043 pushs	"0x1ffz"
+1045 assign
+1046 pop
+1047 pushd	8
+1049 ae_pusha	a
+1051 pushs	"123.45"
+1053 assign
+1054 pop
+1055 pushd	9
+1057 ae_pusha	a
+1059 pushs	"1.e3"
+1061 assign
+1062 pop
+1063 pushd	10
+1065 ae_pusha	a
+1067 pushs	"1.32"
+1069 assign
+1070 pop
+1071 pushd	11
+1073 ae_pusha	a
+1075 pushs	"1.32E2"
+1077 assign
+1078 pop
+1079 pushd	12
+1081 ae_pusha	a
+1083 pushs	"132E+2"
+1085 assign
+1086 pop
+1087 pushd	13
+1089 ae_pusha	a
+1091 pushs	"132E+22"
+1093 assign
+1094 pop
+1095 pushd	14
+1097 ae_pusha	a
+1099 pushs	"132E-2"
+1101 assign
+1102 pop
+1103 pushd	15
+1105 ae_pusha	a
+1107 pushs	"132E-22"
+1109 assign
+1110 pop
+1111 pushd	16
+1113 ae_pusha	a
+1115 pushs	"-12"
+1117 assign
+1118 pop
+1119 pushd	17
+1121 ae_pusha	a
+1123 pushs	"-12.1"
+1125 assign
+1126 pop
+1127 pushd	18
+1129 ae_pusha	a
+1131 pushs	"-12.1E2"
+1133 assign
+1134 pop
+1135 pushd	19
+1137 ae_pusha	a
+1139 pushs	"+12"
+1141 assign
+1142 pop
+1143 pushd	20
+1145 ae_pusha	a
+1147 pushs	"+12.1"
+1149 assign
+1150 pop
+1151 pushd	21
+1153 ae_pusha	a
+1155 pushs	"+12.1E2"
+1157 assign
+1158 pop
+1159 pushd	22
+1161 ae_pusha	a
+1163 pushs	"123.45z"
+1165 assign
+1166 pop
+1167 pushs	"Checking strtonum():"
+1169 pushint	1
+1171 print
+1173 pushfm	"  "%-10s"  "%-10s"  "%-10s"\n"
+1175 pushs	"Input String"
+1177 pushs	"strtonum()"
+1179 pushs	"mystrtonum()"
+1181 pushint	4
+1183 printf
+1185 pusha	i
+1187 pushd	1
+1189 assign
+1190 pop
+1191 jmp		1252
+1193 pushfm	"    "%-10s"  "%-10s"  "%-10s"\n"
+1195 pushi	i
+1197 ae_pushi	a
+1199 pushs	""
+1201 pushi	i
+1203 ae_pushi	a
+1205 strtonum
+1207 cat
+1208 pushs	""
+1210 pushi	i
+1212 ae_pushi	a
+1214 call	mystrtonum	1
+1217 cat
+1218 pushint	4
+1220 printf
+1222 pushi	i
+1224 ae_pushi	a
+1226 strtonum
+1228 pushi	i
+1230 ae_pushi	a
+1232 call	mystrtonum	1
+1235 neq
+1236 jz		1248
+1238 pushs	"  Error"
+1240 pushint	1
+1242 print
+1244 pusha	errs
+1246 post_inc
+1247 pop
+1248 pusha	i
+1250 post_inc
+1251 pop
+1252 pushi	i
+1254 a_pusha	a
+1256 a_test
+1257 jnz		1193
+1259 pushs	"checking toupper() and tolower():"
+1261 pushint	1
+1263 print
+1265 pusha	s
+1267 pushs	"MiXeD cAsE 123"
+1269 assign
+1270 pop
+1271 pushfm	"\""%s"\": tolower()=\""%s"\" toupper()=\""%s"\"\n"
+1273 pushi	s
+1275 pushi	s
+1277 tolower
+1279 pushi	s
+1281 toupper
+1283 pushint	4
+1285 printf
+1287 pusha	s0
+1289 pushfm	%s" "%c" "%s
+1291 pushs	"MiXeD"
+1293 pushd	0
+1295 pushs	"cAsE 123"
+1297 pushint	4
+1299 sprintf
+1301 assign
+1302 pop
+1303 pusha	s0_l
+1305 pushi	s0
+1307 tolower
+1309 assign
+1310 pop
+1311 pusha	s0_u
+1313 pushi	s0
+1315 toupper
+1317 assign
+1318 pop
+1319 pushfm	"\""%s"\": tolower()=\""%s"\" toupper()=\""%s"\"\n"
+1321 pushi	s0
+1323 pushi	s0_l
+1325 pushi	s0_u
+1327 pushint	4
+1329 printf
+1331 pushs	"s0:"
+1333 pushint	1
+1335 print
+1337 pushi	s0
+1339 call	disp_str	1
+1342 pop
+1343 pushs	"after tolower:"
+1345 pushint	1
+1347 print
+1349 pushi	s0_l
+1351 call	disp_str	1
+1354 pop
+1355 pushs	"after toupper"
+1357 pushint	1
+1359 print
+1361 pushi	s0_u
+1363 call	disp_str	1
+1366 pop
+1367 pusha	o_a
+1369 pushs	"a"
+1371 call	ord	1
+1374 assign
+1375 pop
+1376 pusha	o_z
+1378 pushs	"z"
+1380 call	ord	1
+1383 assign
+1384 pop
+1385 pusha	o_A
+1387 pushs	"A"
+1389 call	ord	1
+1392 assign
+1393 pop
+1394 pusha	o_Z
+1396 pushs	"Z"
+1398 call	ord	1
+1401 assign
+1402 pop
+1403 pusha	nos0
+1405 pushd	0
+1407 assign
+1408 pop
+1409 pusha	i
+1411 pushd	1
+1413 assign
+1414 pop
+1415 jmp		1501
+1417 pusha	o
+1419 pushi	s0_l
+1421 pushi	i
+1423 pushd	1
+1425 pushint	3
+1427 substr
+1429 call	ord	1
+1432 assign
+1433 pop
+1434 pushi	o
+1436 pushi	o_A
+1438 gte
+1439 test
+1440 ljz		1448
+1442 pushi	o
+1444 pushi	o_Z
+1446 lte
+1447 test
+1448 jz		1486
+1450 pushfm	"Error is uppercase:  <\\0x"%02llx">=0x"%02llx"\n"
+1452 pushi	s0_l
+1454 pushi	i
+1456 pushd	1
+1458 pushint	3
+1460 substr
+1462 call	ord	1
+1465 pushi	s0_l
+1467 pushi	i
+1469 pushd	1
+1471 pushint	3
+1473 substr
+1475 call	ord	1
+1478 pushint	3
+1480 printf
+1482 pusha	errs
+1484 post_inc
+1485 pop
+1486 pushi	o
+1488 pushd	0
+1490 eq
+1491 jz		1497
+1493 pusha	nos0
+1495 post_inc
+1496 pop
+1497 pusha	i
+1499 pre_inc
+1500 pop
+1501 pushi	i
+1503 pushi	s0_l
+1505 length
+1507 lte
+1508 jnz		1417
+1510 pushi	nos0
+1512 pushd	1
+1514 neq
+1515 jz		1529
+1517 pusha	errs
+1519 post_inc
+1520 pop
+1521 pushs	"Error: wrong number of zero characters in lowercase string, expected 1 found"
+1523 pushi	nos0
+1525 pushint	2
+1527 print
+1529 pusha	nos0
+1531 pushd	0
+1533 assign
+1534 pop
+1535 pusha	i
+1537 pushd	1
+1539 assign
+1540 pop
+1541 jmp		1627
+1543 pusha	o
+1545 pushi	s0_u
+1547 pushi	i
+1549 pushd	1
+1551 pushint	3
+1553 substr
+1555 call	ord	1
+1558 assign
+1559 pop
+1560 pushi	o
+1562 pushi	o_a
+1564 gte
+1565 test
+1566 ljz		1574
+1568 pushi	o
+1570 pushi	o_z
+1572 lte
+1573 test
+1574 jz		1612
+1576 pushfm	"Error is lowercase:  <\\0x"%02llx">=0x"%02llx"\n"
+1578 pushi	s0_u
+1580 pushi	i
+1582 pushd	1
+1584 pushint	3
+1586 substr
+1588 call	ord	1
+1591 pushi	s0_u
+1593 pushi	i
+1595 pushd	1
+1597 pushint	3
+1599 substr
+1601 call	ord	1
+1604 pushint	3
+1606 printf
+1608 pusha	errs
+1610 post_inc
+1611 pop
+1612 pushi	o
+1614 pushd	0
+1616 eq
+1617 jz		1623
+1619 pusha	nos0
+1621 post_inc
+1622 pop
+1623 pusha	i
+1625 pre_inc
+1626 pop
+1627 pushi	i
+1629 pushi	s0_u
+1631 length
+1633 lte
+1634 jnz		1543
+1636 pushi	nos0
+1638 pushd	1
+1640 neq
+1641 jz		1655
+1643 pusha	errs
+1645 post_inc
+1646 pop
+1647 pushs	"Error: wrong number of zero characters in uppercase string, expected 1 found"
+1649 pushi	nos0
+1651 pushint	2
+1653 print
+1655 pushfm	"\n \"bits\" test completed "%lld" errors found\n"
+1657 pushi	errs
+1659 pushint	2
+1661 printf
+1663 pushfm	"\n \"bits\" test completed "%lld" errors found\n"
+1665 pushi	errs
+1667 pushint	2
+1669 pushs	"/dev/stderr"
+1671 pushint	-1
+1673 printf
+1675 exit0

@@ -1,0 +1,1255 @@
+BEGIN
+000 f_pusha	CONVFMT
+002 pushs	"%.12g"
+004 f_assign
+005 pop
+006 pusha	start_test
+008 pushd	1
+010 pushint	1
+012 systime
+014 assign
+015 pop
+016 pushs	"Checking arctan(1)+arctan(2)+arctan(3) equals pi:"
+018 pushint	1
+020 print
+022 pusha	api
+024 pushd	3
+026 pushd	3
+028 atan2
+030 pushd	6
+032 pushd	3
+034 atan2
+036 add
+037 pushd	9
+039 pushd	3
+041 atan2
+043 add
+044 assign
+045 pop
+046 pushi	api
+048 pushd	3.14159
+050 lt
+051 test
+052 ljnz	060
+054 pushi	api
+056 pushd	3.14159
+058 gt
+059 test
+060 jz		066
+062 pusha	errs
+064 pre_inc
+065 pop
+066 pushfm	"  arctan(1)+arctan(2)+arctan(3)="%.18g" should = PI\n"
+068 pushi	api
+070 pushint	2
+072 printf
+074 pushs	"Checking sin(x)^2+cos(x)^2=1 and arctan(tan(x))=x:"
+076 pushint	1
+078 print
+080 pusha	x
+082 pushd	0
+084 assign
+085 pop
+086 jmp		255
+088 pushi	x
+090 pushd	0
+092 eq
+093 jz		097
+095 jmp		249
+097 pusha	sin_x
+099 pushi	x
+101 sin
+103 assign
+104 pop
+105 pusha	cos_x
+107 pushi	x
+109 cos
+111 assign
+112 pop
+113 pushi	cos_x
+115 pushd	0
+117 eq
+118 jz		122
+120 jmp		249
+122 pusha	atan2_x
+124 pushi	sin_x
+126 pushi	cos_x
+128 atan2
+130 assign
+131 pop
+132 pushi	atan2_x
+134 pushd	0
+136 lt
+137 jz		151
+139 pusha	atan2_x
+141 pushd	2
+143 pushi	api
+145 mul
+146 pushi	atan2_x
+148 add
+149 assign
+150 pop
+151 pushfm	" "%.20g": sin("%.20g")="%.20g" cos("%.20g")="%.20g" sin^2+cos^2="%.20g" atan(tan(x))="%.20g"\n"
+153 pushi	x
+155 pushi	x
+157 pushi	sin_x
+159 pushi	x
+161 pushi	cos_x
+163 pushi	sin_x
+165 pushi	sin_x
+167 mul
+168 pushi	cos_x
+170 pushi	cos_x
+172 mul
+173 add
+174 pushi	atan2_x
+176 pushint	8
+178 printf
+180 pushi	sin_x
+182 pushi	sin_x
+184 mul
+185 pushi	cos_x
+187 pushi	cos_x
+189 mul
+190 add
+191 pushs	""
+193 cat
+194 pushs	"1"
+196 neq
+197 jz		222
+199 pusha	errs
+201 pre_inc
+202 pop
+203 pushfm	"  error: sin^2+cos^2="%g" at x="%g"\n"
+205 pushi	sin_x
+207 pushi	sin_x
+209 mul
+210 pushi	cos_x
+212 pushi	cos_x
+214 mul
+215 add
+216 pushi	x
+218 pushint	3
+220 printf
+222 pushi	atan2_x
+224 pushs	""
+226 cat
+227 pushi	x
+229 pushs	""
+231 cat
+232 neq
+233 jz		249
+235 pusha	errs
+237 pre_inc
+238 pop
+239 pushfm	"  error: arctan(tan(x))="%.18g" while x="%.18g"\n"
+241 pushi	atan2_x
+243 pushi	x
+245 pushint	3
+247 printf
+249 pusha	x
+251 pushd	0.0078125
+253 add_asg
+254 pop
+255 pushi	x
+257 pushd	2
+259 pushi	api
+261 mul
+262 lt
+263 jnz		088
+265 pushfm	%lld" errors so far\n"
+267 pushi	errs
+269 pushint	2
+271 printf
+273 pushs	"Checking sin(arctan(x))=x/sqrt(1+x^2):"
+275 pushint	1
+277 print
+279 pusha	x
+281 pushd	100
+283 uminus
+284 assign
+285 pop
+286 jmp		372
+288 pusha	sin_atan
+290 pushi	x
+292 pushd	1
+294 atan2
+296 sin
+298 assign
+299 pop
+300 pusha	x_sqrt
+302 pushi	x
+304 pushd	1
+306 pushi	x
+308 pushi	x
+310 mul
+311 add
+312 sqrt
+314 div
+315 assign
+316 pop
+317 pushfm	" x="%g": sin(arctan(x))="%.20g" x/sqrt(1+x^2)="%.20g"\n"
+319 pushi	x
+321 pushi	sin_atan
+323 pushi	x_sqrt
+325 pushint	4
+327 printf
+329 pushi	sin_atan
+331 pushs	""
+333 cat
+334 pushi	x_sqrt
+336 pushs	""
+338 cat
+339 neq
+340 jz		366
+342 pusha	errs
+344 pre_inc
+345 pop
+346 pushfm	"  error "%lld": x="%g" "%s" != "%s"\n"
+348 pushi	errs
+350 pushi	x
+352 pushi	sin_atan
+354 pushs	""
+356 cat
+357 pushi	x_sqrt
+359 pushs	""
+361 cat
+362 pushint	5
+364 printf
+366 pusha	x
+368 pushd	1
+370 add_asg
+371 pop
+372 pushi	x
+374 pushd	100
+376 lt
+377 jnz		288
+379 pushfm	%lld" errors so far\n"
+381 pushi	errs
+383 pushint	2
+385 printf
+387 pushs	"Checking x^0.5=sqrt(x):"
+389 pushint	1
+391 print
+393 pusha	x
+395 pushd	0
+397 assign
+398 pop
+399 jmp		473
+401 pusha	x_pow_0p5
+403 pushi	x
+405 pushd	0.5
+407 pow
+408 assign
+409 pop
+410 pusha	x_sqrt
+412 pushi	x
+414 sqrt
+416 assign
+417 pop
+418 pushfm	" x="%g": x^0.5="%.20g" sqrt(x)="%.20g"\n"
+420 pushi	x
+422 pushi	x_pow_0p5
+424 pushi	x_sqrt
+426 pushint	4
+428 printf
+430 pushi	x_pow_0p5
+432 pushs	""
+434 cat
+435 pushi	x_sqrt
+437 pushs	""
+439 cat
+440 neq
+441 jz		467
+443 pusha	errs
+445 pre_inc
+446 pop
+447 pushfm	"  error "%lld": x="%g" "%s" != "%s"\n"
+449 pushi	errs
+451 pushi	x
+453 pushi	x_pow_0p5
+455 pushs	""
+457 cat
+458 pushi	x_sqrt
+460 pushs	""
+462 cat
+463 pushint	5
+465 printf
+467 pusha	x
+469 pushd	0.125
+471 add_asg
+472 pop
+473 pushi	x
+475 pushd	100
+477 lt
+478 jnz		401
+480 pushfm	%lld" errors so far\n"
+482 pushi	errs
+484 pushint	2
+486 printf
+488 pushd	5
+490 pushint	1
+492 srand
+494 pop
+495 pusha	avg_count
+497 pushd	1e+06
+499 assign
+500 pop
+501 pusha	i
+503 pushd	1
+505 assign
+506 pop
+507 jmp		525
+509 pusha	avg
+511 rand
+513 pushi	avg
+515 sub
+516 pushi	i
+518 div
+519 add_asg
+520 pop
+521 pusha	i
+523 pre_inc
+524 pop
+525 pushi	i
+527 pushi	avg_count
+529 lte
+530 jnz		509
+532 pusha	diff
+534 pushi	avg
+536 pushd	0.5
+538 sub
+539 assign
+540 pop
+541 pushi	diff
+543 pushd	0
+545 lt
+546 jz		555
+548 pusha	diff
+550 pushi	diff
+552 uminus
+553 assign
+554 pop
+555 pushi	diff
+557 pushd	0.5
+559 pushi	avg_count
+561 sqrt
+563 div
+564 gt
+565 jz		616
+567 pusha	errs
+569 pre_inc
+570 pop
+571 pushfm	"srand(5): Average of "%llu" random numbers is "%g" (should be close to 0.5)\n"
+573 pushi	avg_count
+575 pushi	avg
+577 pushint	3
+579 printf
+581 pushfm	" expected difference from 0.5 is <="%g" actual difference is "%g" : "%s"\n"
+583 pushd	0.5
+585 pushi	avg_count
+587 sqrt
+589 div
+590 pushi	diff
+592 pushi	diff
+594 pushd	0.5
+596 pushi	avg_count
+598 sqrt
+600 div
+601 lte
+602 jz		608
+604 pushs	"OK"
+606 jmp		610
+608 pushs	"Suspect"
+610 pushint	4
+612 printf
+614 jmp		622
+616 pushs	"srand(5) test OK"
+618 pushint	1
+620 print
+622 pushd	10
+624 pushint	1
+626 srand
+628 pop
+629 pusha	i
+631 pushd	1
+633 assign
+634 pop
+635 jmp		653
+637 pusha	avg
+639 rand
+641 pushi	avg
+643 sub
+644 pushi	i
+646 div
+647 add_asg
+648 pop
+649 pusha	i
+651 pre_inc
+652 pop
+653 pushi	i
+655 pushi	avg_count
+657 lte
+658 jnz		637
+660 pusha	diff
+662 pushi	avg
+664 pushd	0.5
+666 sub
+667 assign
+668 pop
+669 pushi	diff
+671 pushd	0
+673 lt
+674 jz		683
+676 pusha	diff
+678 pushi	diff
+680 uminus
+681 assign
+682 pop
+683 pushi	diff
+685 pushd	0.5
+687 pushi	avg_count
+689 sqrt
+691 div
+692 gt
+693 jz		744
+695 pusha	errs
+697 pre_inc
+698 pop
+699 pushfm	"srand(10): Average of "%llu" random numbers is "%g" (should be close to 0.5)\n"
+701 pushi	avg_count
+703 pushi	avg
+705 pushint	3
+707 printf
+709 pushfm	" expected difference from 0.5 is <="%g" actual difference is "%g" : "%s"\n"
+711 pushd	0.5
+713 pushi	avg_count
+715 sqrt
+717 div
+718 pushi	diff
+720 pushi	diff
+722 pushd	0.5
+724 pushi	avg_count
+726 sqrt
+728 div
+729 lte
+730 jz		736
+732 pushs	"OK"
+734 jmp		738
+736 pushs	"Suspect"
+738 pushint	4
+740 printf
+742 jmp		750
+744 pushs	"srand(10) test OK"
+746 pushint	1
+748 print
+750 pushs	"now testing log() and exp() using identity exp(0.5*ln(x)) = sqrt(x)"
+752 pushint	1
+754 print
+756 pusha	x
+758 pushd	1
+760 assign
+761 pop
+762 jmp		840
+764 pusha	e_l
+766 pushd	0.5
+768 pushi	x
+770 log
+772 mul
+773 exp
+775 assign
+776 pop
+777 pusha	s
+779 pushi	x
+781 sqrt
+783 assign
+784 pop
+785 pushfm	" x="%g": exp(0.5*ln(x))="%.20g" sqrt(x)="%.20g"\n"
+787 pushi	x
+789 pushi	e_l
+791 pushi	s
+793 pushint	4
+795 printf
+797 pushi	e_l
+799 pushs	""
+801 cat
+802 pushi	s
+804 pushs	""
+806 cat
+807 neq
+808 jz		834
+810 pusha	errs
+812 pre_inc
+813 pop
+814 pushfm	"  error "%lld": x="%g" "%s" != "%s"\n"
+816 pushi	errs
+818 pushi	x
+820 pushi	e_l
+822 pushs	""
+824 cat
+825 pushi	s
+827 pushs	""
+829 cat
+830 pushint	5
+832 printf
+834 pusha	x
+836 pushd	0.25
+838 add_asg
+839 pop
+840 pushi	x
+842 pushd	16
+844 lte
+845 jnz		764
+847 pushi	Print
+849 pushs	"Testing index() function"
+851 cat
+852 pop
+853 pusha	string1
+855 pushs	"hello World"
+857 assign
+858 pop
+859 pusha	string2
+861 pushs	"World"
+863 assign
+864 pop
+865 pusha	r
+867 pushi	string1
+869 pushi	string2
+871 index
+873 assign
+874 pop
+875 pusha	string3
+877 pushi	string1
+879 pushi	r
+881 pushi	string2
+883 length
+885 pushint	3
+887 substr
+889 assign
+890 pop
+891 pushi	string2
+893 pushi	string3
+895 neq
+896 jz		914
+898 pusha	errs
+900 pre_inc
+901 pop
+902 pushfm	" test of index() failed - string2="%s" not equal to string3="%s"\n"
+904 pushi	string2
+906 pushi	string3
+908 pushint	3
+910 printf
+912 jmp		924
+914 pushfm	" test of index() function passed - r="%lld" string3="%s"\n"
+916 pushi	r
+918 pushi	string3
+920 pushint	3
+922 printf
+924 pusha	string1
+926 pushi	string1
+928 tolower
+930 assign
+931 pop
+932 pusha	string2
+934 pushs	"lo w"
+936 assign
+937 pop
+938 pusha	r
+940 pushi	string1
+942 pushi	string2
+944 index
+946 assign
+947 pop
+948 pusha	string3
+950 pushi	string1
+952 pushi	r
+954 pushi	string2
+956 length
+958 pushint	3
+960 substr
+962 assign
+963 pop
+964 pushi	string2
+966 pushi	string3
+968 neq
+969 jz		987
+971 pusha	errs
+973 pre_inc
+974 pop
+975 pushfm	" test of index() & tolower() functions failed - string2="%s" not equal to string3="%s"\n"
+977 pushi	string2
+979 pushi	string3
+981 pushint	3
+983 printf
+985 jmp		997
+987 pushfm	" test of index() & tolower() functions passed - r="%lld" string3="%s"\n"
+989 pushi	r
+991 pushi	string3
+993 pushint	3
+995 printf
+997 pusha	string1
+999 pushi	string1
+1001 toupper
+1003 assign
+1004 pop
+1005 pusha	string2
+1007 pushs	"WOR"
+1009 assign
+1010 pop
+1011 pusha	r
+1013 pushi	string1
+1015 pushi	string2
+1017 index
+1019 assign
+1020 pop
+1021 pusha	string3
+1023 pushi	string1
+1025 pushi	r
+1027 pushi	string2
+1029 length
+1031 pushint	3
+1033 substr
+1035 assign
+1036 pop
+1037 pushi	string2
+1039 pushi	string3
+1041 neq
+1042 jz		1060
+1044 pusha	errs
+1046 pre_inc
+1047 pop
+1048 pushfm	" test of index() & toupper() functions failed - string2="%s" not equal to string3="%s"\n"
+1050 pushi	string2
+1052 pushi	string3
+1054 pushint	3
+1056 printf
+1058 jmp		1070
+1060 pushfm	" test of index() & toupper() functions passed - r="%lld" string3="%s"\n"
+1062 pushi	r
+1064 pushi	string3
+1066 pushint	3
+1068 printf
+1070 pushi	string1
+1072 pushint	1
+1074 pushs	"test1.out"
+1076 pushint	-1
+1078 print
+1080 pusha	r
+1082 pushs	"test1.out"
+1084 pushint	1
+1086 fflush
+1088 assign
+1089 pop
+1090 pushi	r
+1092 pushd	0
+1094 neq
+1095 jz		1109
+1097 pusha	errs
+1099 pre_inc
+1100 pop
+1101 pushfm	"Error: fflush() did not return 0 - returned "%lld"\n"
+1103 pushi	r
+1105 pushint	2
+1107 printf
+1109 pusha	string1a
+1111 pushs	"test1.out"
+1113 pushint	-5
+1115 getline
+1117 pop
+1118 pushi	string1
+1120 pushi	string1a
+1122 neq
+1123 jz		1139
+1125 pusha	errs
+1127 pre_inc
+1128 pop
+1129 pushfm	"Error: reading from file after fflush() - string1="%s", string1a="%s"\n"
+1131 pushi	string1
+1133 pushi	string1a
+1135 pushint	3
+1137 printf
+1139 pusha	r
+1141 pushs	"test1.out"
+1143 close
+1145 assign
+1146 pop
+1147 pushi	r
+1149 pushd	0
+1151 neq
+1152 jz		1166
+1154 pusha	errs
+1156 pre_inc
+1157 pop
+1158 pushfm	"Error: close() did not return 0 - returned "%lld"\n"
+1160 pushi	r
+1162 pushint	2
+1164 printf
+1166 pushfm	" Timing for maths functions:\n"
+1168 pushint	1
+1170 pushs	"/dev/stderr"
+1172 pushint	-1
+1174 printf
+1176 pusha	ysum
+1178 pushd	0
+1180 assign
+1181 pop
+1182 pusha	xstart
+1184 pushd	0
+1186 assign
+1187 pop
+1188 pusha	xend
+1190 pushd	25536.5
+1192 assign
+1193 pop
+1194 pusha	xstep
+1196 pushd	1
+1198 pushd	10091
+1200 div
+1201 assign
+1202 pop
+1203 pusha	startt
+1205 pushd	1
+1207 pushint	1
+1209 systime
+1211 assign
+1212 pop
+1213 pusha	x
+1215 pushi	xstart
+1217 assign
+1218 pop
+1219 jmp		1233
+1221 pusha	ysum
+1223 pushi	x
+1225 add_asg
+1226 pop
+1227 pusha	x
+1229 pushi	xstep
+1231 add_asg
+1232 pop
+1233 pushi	x
+1235 pushi	xend
+1237 lt
+1238 jnz		1221
+1240 pusha	endt
+1242 pushd	1
+1244 pushint	1
+1246 systime
+1248 assign
+1249 pop
+1250 pusha	baseline_time
+1252 pushi	endt
+1254 pushi	startt
+1256 sub
+1257 assign
+1258 pop
+1259 pushfm	"  Baseline - no function in loop : sum="%.20g" time="%.2f" secs\n"
+1261 pushi	ysum
+1263 pushi	baseline_time
+1265 pushint	3
+1267 pushs	"/dev/stderr"
+1269 pushint	-1
+1271 printf
+1273 pusha	ysum
+1275 pushd	0
+1277 assign
+1278 pop
+1279 pusha	startt
+1281 pushd	1
+1283 pushint	1
+1285 systime
+1287 assign
+1288 pop
+1289 pusha	x
+1291 pushi	xstart
+1293 assign
+1294 pop
+1295 jmp		1311
+1297 pusha	ysum
+1299 pushi	x
+1301 sqrt
+1303 add_asg
+1304 pop
+1305 pusha	x
+1307 pushi	xstep
+1309 add_asg
+1310 pop
+1311 pushi	x
+1313 pushi	xend
+1315 lt
+1316 jnz		1297
+1318 pusha	endt
+1320 pushd	1
+1322 pushint	1
+1324 systime
+1326 assign
+1327 pop
+1328 pusha	total_fun_time
+1330 pushi	endt
+1332 pushi	startt
+1334 sub
+1335 pushi	baseline_time
+1337 sub
+1338 assign
+1339 pop
+1340 pusha	time_per_call_ns
+1342 pushd	1e+09
+1344 pushi	total_fun_time
+1346 mul
+1347 pushi	xend
+1349 pushi	xstart
+1351 sub
+1352 pushi	xstep
+1354 div
+1355 div
+1356 assign
+1357 pop
+1358 pushfm	"  sqrt(x): sum="%.20g" time for sqrt="%.2f" secs ("%.1f" ns/call)\n"
+1360 pushi	ysum
+1362 pushi	total_fun_time
+1364 pushi	time_per_call_ns
+1366 pushint	4
+1368 pushs	"/dev/stderr"
+1370 pushint	-1
+1372 printf
+1374 pusha	baseline_time
+1376 pushi	baseline_time
+1378 pushi	xend
+1380 pushi	xstart
+1382 sub
+1383 pushi	xstep
+1385 div
+1386 div
+1387 assign
+1388 pop
+1389 pusha	ysum
+1391 pushd	0
+1393 assign
+1394 pop
+1395 pusha	xstart
+1397 pushd	1
+1399 pushd	10091
+1401 div
+1402 assign
+1403 pop
+1404 pusha	xend
+1406 pushd	25536.5
+1408 assign
+1409 pop
+1410 pusha	xstep
+1412 pushd	1
+1414 pushd	10091
+1416 div
+1417 assign
+1418 pop
+1419 pusha	startt
+1421 pushd	1
+1423 pushint	1
+1425 systime
+1427 assign
+1428 pop
+1429 pusha	x
+1431 pushi	xstart
+1433 assign
+1434 pop
+1435 jmp		1451
+1437 pusha	ysum
+1439 pushi	x
+1441 log
+1443 add_asg
+1444 pop
+1445 pusha	x
+1447 pushi	xstep
+1449 add_asg
+1450 pop
+1451 pushi	x
+1453 pushi	xend
+1455 lt
+1456 jnz		1437
+1458 pusha	endt
+1460 pushd	1
+1462 pushint	1
+1464 systime
+1466 assign
+1467 pop
+1468 pusha	total_fun_time
+1470 pushi	endt
+1472 pushi	startt
+1474 sub
+1475 pushi	baseline_time
+1477 pushi	xend
+1479 pushi	xstart
+1481 sub
+1482 mul
+1483 pushi	xstep
+1485 div
+1486 sub
+1487 assign
+1488 pop
+1489 pusha	time_per_call_ns
+1491 pushd	1e+09
+1493 pushi	total_fun_time
+1495 mul
+1496 pushi	xend
+1498 pushi	xstart
+1500 sub
+1501 pushi	xstep
+1503 div
+1504 div
+1505 assign
+1506 pop
+1507 pushfm	"  log(x): sum="%.20g" time for log()="%.2f" secs ("%.1f" ns/call)\n"
+1509 pushi	ysum
+1511 pushi	total_fun_time
+1513 pushi	time_per_call_ns
+1515 pushint	4
+1517 pushs	"/dev/stderr"
+1519 pushint	-1
+1521 printf
+1523 pusha	ysum
+1525 pushd	0
+1527 assign
+1528 pop
+1529 pusha	xstart
+1531 pushd	655
+1533 uminus
+1534 assign
+1535 pop
+1536 pusha	xend
+1538 pushd	655
+1540 assign
+1541 pop
+1542 pusha	xstep
+1544 pushd	0.5
+1546 pushd	100907
+1548 div
+1549 assign
+1550 pop
+1551 pusha	startt
+1553 pushd	1
+1555 pushint	1
+1557 systime
+1559 assign
+1560 pop
+1561 pusha	x
+1563 pushi	xstart
+1565 assign
+1566 pop
+1567 jmp		1583
+1569 pusha	ysum
+1571 pushi	x
+1573 exp
+1575 add_asg
+1576 pop
+1577 pusha	x
+1579 pushi	xstep
+1581 add_asg
+1582 pop
+1583 pushi	x
+1585 pushi	xend
+1587 lt
+1588 jnz		1569
+1590 pusha	endt
+1592 pushd	1
+1594 pushint	1
+1596 systime
+1598 assign
+1599 pop
+1600 pusha	total_fun_time
+1602 pushi	endt
+1604 pushi	startt
+1606 sub
+1607 pushi	baseline_time
+1609 pushi	xend
+1611 pushi	xstart
+1613 sub
+1614 mul
+1615 pushi	xstep
+1617 div
+1618 sub
+1619 assign
+1620 pop
+1621 pusha	time_per_call_ns
+1623 pushd	1e+09
+1625 pushi	total_fun_time
+1627 mul
+1628 pushi	xend
+1630 pushi	xstart
+1632 sub
+1633 pushi	xstep
+1635 div
+1636 div
+1637 assign
+1638 pop
+1639 pushfm	"  exp(x): sum="%.20g" time for exp()="%.2f" secs ("%.1f" ns/call)\n"
+1641 pushi	ysum
+1643 pushi	total_fun_time
+1645 pushi	time_per_call_ns
+1647 pushint	4
+1649 pushs	"/dev/stderr"
+1651 pushint	-1
+1653 printf
+1655 pusha	ysum
+1657 pushd	0
+1659 assign
+1660 pop
+1661 pusha	xstart
+1663 pushd	0
+1665 assign
+1666 pop
+1667 pusha	xend
+1669 pushd	655
+1671 assign
+1672 pop
+1673 pusha	xstep
+1675 pushd	0.5
+1677 pushd	100907
+1679 div
+1680 assign
+1681 pop
+1682 pusha	startt
+1684 pushd	1
+1686 pushint	1
+1688 systime
+1690 assign
+1691 pop
+1692 pusha	x
+1694 pushi	xstart
+1696 assign
+1697 pop
+1698 jmp		1715
+1700 pusha	ysum
+1702 pushi	x
+1704 pushd	0.5
+1706 pow
+1707 add_asg
+1708 pop
+1709 pusha	x
+1711 pushi	xstep
+1713 add_asg
+1714 pop
+1715 pushi	x
+1717 pushi	xend
+1719 lt
+1720 jnz		1700
+1722 pusha	endt
+1724 pushd	1
+1726 pushint	1
+1728 systime
+1730 assign
+1731 pop
+1732 pusha	total_fun_time
+1734 pushi	endt
+1736 pushi	startt
+1738 sub
+1739 pushi	baseline_time
+1741 pushi	xend
+1743 pushi	xstart
+1745 sub
+1746 mul
+1747 pushi	xstep
+1749 div
+1750 sub
+1751 assign
+1752 pop
+1753 pusha	time_per_call_ns
+1755 pushd	1e+09
+1757 pushi	total_fun_time
+1759 mul
+1760 pushi	xend
+1762 pushi	xstart
+1764 sub
+1765 pushi	xstep
+1767 div
+1768 div
+1769 assign
+1770 pop
+1771 pushfm	"  power(x,0.5): sum="%.20g" time for power()="%.2f" secs ("%.1f" ns/call)\n"
+1773 pushi	ysum
+1775 pushi	total_fun_time
+1777 pushi	time_per_call_ns
+1779 pushint	4
+1781 pushs	"/dev/stderr"
+1783 pushint	-1
+1785 printf
+1787 pusha	ysum
+1789 pushd	0
+1791 assign
+1792 pop
+1793 pusha	xstart
+1795 pushd	1600
+1797 uminus
+1798 assign
+1799 pop
+1800 pusha	xend
+1802 pushd	1600
+1804 assign
+1805 pop
+1806 pusha	xstep
+1808 pushd	1
+1810 pushd	100907
+1812 div
+1813 assign
+1814 pop
+1815 pusha	startt_ref
+1817 pushd	1
+1819 pushint	1
+1821 systime
+1823 assign
+1824 pop
+1825 pusha	x
+1827 pushi	xstart
+1829 assign
+1830 pop
+1831 jmp		1852
+1833 pusha	ysum
+1835 pushi	x
+1837 sin
+1839 pushi	x
+1841 cos
+1843 add
+1844 add_asg
+1845 pop
+1846 pusha	x
+1848 pushi	xstep
+1850 add_asg
+1851 pop
+1852 pushi	x
+1854 pushi	xend
+1856 lt
+1857 jnz		1833
+1859 pusha	endt_ref
+1861 pushd	1
+1863 pushint	1
+1865 systime
+1867 assign
+1868 pop
+1869 pusha	total_fun_time
+1871 pushi	endt_ref
+1873 pushi	ref
+1875 sub
+1876 pushi	startt_ref
+1878 sub
+1879 pushi	baseline_time
+1881 pushi	xend
+1883 pushi	xstart
+1885 sub
+1886 mul
+1887 pushi	xstep
+1889 div
+1890 sub
+1891 assign
+1892 pop
+1893 pusha	time_per_call_ns
+1895 pushd	1e+09
+1897 pushi	total_fun_time
+1899 mul
+1900 pushi	xend
+1902 pushi	xstart
+1904 sub
+1905 pushi	xstep
+1907 div
+1908 div
+1909 assign
+1910 pop
+1911 pushfm	"  sin() & cos() sum="%.20g" time for sin+cos="%.2f" secs ("%.1f" ns/call to either sin() or cos())\n"
+1913 pushi	ysum
+1915 pushi	total_fun_time
+1917 pushi	time_per_call_ns
+1919 pushd	2
+1921 div
+1922 pushint	4
+1924 pushs	"/dev/stderr"
+1926 pushint	-1
+1928 printf
+1930 pusha	ysum
+1932 pushd	0
+1934 assign
+1935 pop
+1936 pusha	startt
+1938 pushd	1
+1940 pushint	1
+1942 systime
+1944 assign
+1945 pop
+1946 pusha	x
+1948 pushi	xstart
+1950 assign
+1951 pop
+1952 jmp		1974
+1954 pusha	ysum
+1956 pushi	x
+1958 sin
+1960 pushi	x
+1962 cos
+1964 atan2
+1966 add_asg
+1967 pop
+1968 pusha	x
+1970 pushi	xstep
+1972 add_asg
+1973 pop
+1974 pushi	x
+1976 pushi	xend
+1978 lt
+1979 jnz		1954
+1981 pusha	endt
+1983 pushd	1
+1985 pushint	1
+1987 systime
+1989 assign
+1990 pop
+1991 pusha	total_fun_time
+1993 pushi	endt
+1995 pushi	startt
+1997 sub
+1998 pushi	endt_ref
+2000 pushi	startt_ref
+2002 sub
+2003 sub
+2004 assign
+2005 pop
+2006 pusha	time_per_call_ns
+2008 pushd	1e+09
+2010 pushi	total_fun_time
+2012 mul
+2013 pushi	xend
+2015 pushi	xstart
+2017 sub
+2018 pushi	xstep
+2020 div
+2021 div
+2022 assign
+2023 pop
+2024 pushfm	"  atan2() sum="%.20g" time="%.2f" secs ("%.1f" ns/call)\n"
+2026 pushi	ysum
+2028 pushi	total_fun_time
+2030 pushi	time_per_call_ns
+2032 pushint	4
+2034 pushs	"/dev/stderr"
+2036 pushint	-1
+2038 printf
+2040 pushfm	" misc functions test finished "%lld" errors found\n"
+2042 pushi	errs
+2044 pushint	2
+2046 printf
+2048 pushfm	" misc functions test finished in "%.2f" secs , "%lld" errors found\n"
+2050 pushd	1
+2052 pushint	1
+2054 systime
+2056 pushi	start_test
+2058 sub
+2059 pushi	errs
+2061 pushint	3
+2063 pushs	"/dev/stderr"
+2065 pushint	-1
+2067 printf
+2069 pushi	errs
+2071 pushd	0
+2073 gt
+2074 jz		2081
+2076 pushd	1
+2078 exit
+2079 jmp		2084
+2081 pushd	0
+2083 exit
+2084 exit0

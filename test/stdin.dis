@@ -1,0 +1,23 @@
+BEGIN
+000 pusha	line
+002 pushs	"-"
+004 pushint	-5
+006 getline
+008 pop
+009 pushs	"print with no redirection gives"
+011 pushi	line
+013 pushint	2
+015 print
+017 pushs	"print redirected to stdout gives"
+019 pushi	line
+021 pushint	2
+023 pushs	"/dev/stdout"
+025 pushint	-1
+027 print
+029 pushs	"print redirected to stderr gives"
+031 pushi	line
+033 pushint	2
+035 pushs	"/dev/stderr"
+037 pushint	-1
+039 print
+041 exit0

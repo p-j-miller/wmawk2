@@ -1,0 +1,219 @@
+BEGIN
+000 pusha	pinf
+002 pushd	1
+004 pushd	0
+006 div
+007 assign
+008 pop
+009 pusha	minf
+011 pushd	1
+013 uminus
+014 pushd	0
+016 div
+017 assign
+018 pop
+019 pusha	nan
+021 pushd	0
+023 pushd	0
+025 div
+026 assign
+027 pop
+028 pushd	1
+030 ae_pusha	a
+032 pushi	minf
+034 assign
+035 pop
+036 pushd	2
+038 ae_pusha	a
+040 pushd	1.79769e+308
+042 uminus
+043 assign
+044 pop
+045 pushd	3
+047 ae_pusha	a
+049 pushd	9.22337e+18
+051 uminus
+052 assign
+053 pop
+054 pushd	4
+056 ae_pusha	a
+058 pushd	9.22337e+18
+060 uminus
+061 assign
+062 pop
+063 pushd	5
+065 ae_pusha	a
+067 pushd	9.22337e+18
+069 uminus
+070 assign
+071 pop
+072 pushd	6
+074 ae_pusha	a
+076 pushd	100
+078 assign
+079 pop
+080 pushd	7
+082 ae_pusha	a
+084 pushd	2.22507e-308
+086 uminus
+087 assign
+088 pop
+089 pushd	8
+091 ae_pusha	a
+093 pushd	4.94066e-324
+095 assign
+096 pop
+097 pushd	9
+099 ae_pusha	a
+101 pushd	0
+103 assign
+104 pop
+105 pushd	10
+107 ae_pusha	a
+109 pushd	4.94066e-324
+111 assign
+112 pop
+113 pushd	11
+115 ae_pusha	a
+117 pushd	2.22507e-308
+119 assign
+120 pop
+121 pushd	12
+123 ae_pusha	a
+125 pushd	100
+127 assign
+128 pop
+129 pushd	13
+131 ae_pusha	a
+133 pushd	9.22337e+18
+135 assign
+136 pop
+137 pushd	14
+139 ae_pusha	a
+141 pushd	9.22337e+18
+143 assign
+144 pop
+145 pushd	15
+147 ae_pusha	a
+149 pushd	9.22337e+18
+151 assign
+152 pop
+153 pushd	16
+155 ae_pusha	a
+157 pushd	1.84467e+19
+159 assign
+160 pop
+161 pushd	17
+163 ae_pusha	a
+165 pushd	1.84467e+19
+167 assign
+168 pop
+169 pushd	18
+171 ae_pusha	a
+173 pushd	1.79769e+308
+175 assign
+176 pop
+177 pushd	19
+179 ae_pusha	a
+181 pushi	pinf
+183 assign
+184 pop
+185 pushd	20
+187 ae_pusha	a
+189 pushi	nan
+191 assign
+192 pop
+193 pushd	21
+195 ae_pusha	a
+197 pushs	"a"
+199 assign
+200 pop
+201 pushd	22
+203 ae_pusha	a
+205 pushs	"aa"
+207 assign
+208 pop
+209 pushd	23
+211 ae_pusha	a
+213 pushs	"b"
+215 assign
+216 pop
+217 pushd	24
+219 ae_pusha	a
+221 pushs	"bb"
+223 assign
+224 pop
+225 pushs	" x,y,x<y,x<=y,x==y,x!=y,x>=y,x>y"
+227 pushint	1
+229 print
+231 pushfm	%15s" "%15s"  "%4s" "%4s" "%4s" "%4s" "%4s" "%4s"\n"
+233 pushs	"x"
+235 pushs	"y"
+237 pushs	"x<y"
+239 pushs	"x<=y"
+241 pushs	"x==y"
+243 pushs	"x!=y"
+245 pushs	"x>=y"
+247 pushs	"x>y"
+249 pushint	9
+251 printf
+253 pusha	i
+255 pushd	1
+257 assign
+258 pop
+259 jmp		342
+261 pusha	j
+263 pushd	1
+265 assign
+266 pop
+267 jmp		329
+269 pusha	x
+271 pushi	i
+273 ae_pushi	a
+275 assign
+276 pop
+277 pusha	y
+279 pushi	j
+281 ae_pushi	a
+283 assign
+284 pop
+285 pushfm	%15s" "%15s" "%4lld" "%4lld" "%4lld" "%4lld" "%4lld" "%4lld"\n"
+287 pushi	x
+289 pushi	y
+291 pushi	x
+293 pushi	y
+295 lt
+296 pushi	x
+298 pushi	y
+300 lte
+301 pushi	x
+303 pushi	y
+305 eq
+306 pushi	x
+308 pushi	y
+310 neq
+311 pushi	x
+313 pushi	y
+315 gte
+316 pushi	x
+318 pushi	y
+320 gt
+321 pushint	9
+323 printf
+325 pusha	j
+327 pre_inc
+328 pop
+329 pushi	j
+331 a_pusha	a
+333 alength
+335 lte
+336 jnz		269
+338 pusha	i
+340 pre_inc
+341 pop
+342 pushi	i
+344 a_pusha	a
+346 alength
+348 lte
+349 jnz		261
+351 exit0

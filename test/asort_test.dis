@@ -1,0 +1,2136 @@
+function prand
+000 pushi	rand_value
+002 pushd	0
+004 lte
+005 jz		013
+007 pusha	rand_value
+009 pushd	2.14748e+09
+011 assign
+012 pop
+013 pusha	rand_value
+015 pushi	rand_value
+017 pushd	185852
+019 mul
+020 pushd	3.43597e+10
+022 mod
+023 int
+025 assign
+026 pop
+027 pushi	rand_value
+029 pushd	3.43597e+10
+031 div
+032 ret
+033 ret0
+function _hsort
+000 l_pusha	3
+002 l_pushi	2
+004 l_pushi	1
+006 sub
+007 pushd	1
+009 add
+010 assign
+011 pop
+012 l_pushi	3
+014 pushd	2
+016 lt
+017 jz		020
+019 ret0
+020 l_pusha	7
+022 pushd	0
+024 assign
+025 pop
+026 l_pushi	7
+028 pushd	0
+030 gt
+031 jz		158
+033 l_pusha	4
+035 l_pushi	1
+037 pushd	1
+039 add
+040 assign
+041 pop
+042 jmp		143
+044 l_pushi	4
+046 pushd	1
+048 sub
+049 lae_pushi	0
+051 l_pusha	8
+053 l_pusha	6
+055 l_pushi	4
+057 assign
+058 lae_pushi	0
+060 assign
+061 gt
+062 jz		139
+064 l_pusha	7
+066 pre_dec
+067 pushd	0
+069 lte
+070 jz		074
+072 jmp		150
+074 l_pusha	6
+076 post_dec
+077 pop
+078 l_pushi	6
+080 pushd	1
+082 add
+083 lae_pusha	0
+085 l_pushi	6
+087 lae_pushi	0
+089 assign
+090 pop
+091 jmp		110
+093 l_pusha	6
+095 post_dec
+096 pop
+097 l_pushi	6
+099 pushd	1
+101 add
+102 lae_pusha	0
+104 l_pushi	6
+106 lae_pushi	0
+108 assign
+109 pop
+110 l_pushi	6
+112 l_pushi	1
+114 gt
+115 test
+116 ljz		129
+118 l_pushi	6
+120 pushd	1
+122 sub
+123 lae_pushi	0
+125 l_pushi	8
+127 gt
+128 test
+129 jnz		093
+131 l_pushi	6
+133 lae_pusha	0
+135 l_pushi	8
+137 assign
+138 pop
+139 l_pusha	4
+141 post_inc
+142 pop
+143 l_pushi	4
+145 l_pushi	2
+147 lte
+148 jnz		044
+150 l_pushi	7
+152 pushd	0
+154 gt
+155 jz		158
+157 ret0
+158 l_pusha	1
+160 post_dec
+161 pop
+162 l_pusha	7
+164 l_pushi	3
+166 pushd	2
+168 div
+169 int
+171 pushd	1
+173 add
+174 assign
+175 pop
+176 l_pusha	5
+178 l_pushi	3
+180 assign
+181 pop
+182 l_pushi	7
+184 pushd	1
+186 gt
+187 jz		203
+189 pusha	rra
+191 l_pusha	7
+193 pre_dec
+194 l_pushi	1
+196 add
+197 lae_pushi	0
+199 assign
+200 pop
+201 jmp		251
+203 pusha	rra
+205 l_pushi	5
+207 l_pushi	1
+209 add
+210 lae_pushi	0
+212 assign
+213 pop
+214 l_pushi	5
+216 l_pushi	1
+218 add
+219 lae_pusha	0
+221 pushd	1
+223 l_pushi	1
+225 add
+226 lae_pushi	0
+228 assign
+229 pop
+230 l_pusha	5
+232 pre_dec
+233 pushd	1
+235 eq
+236 jz		251
+238 pushd	1
+240 l_pushi	1
+242 add
+243 lae_pusha	0
+245 pushi	rra
+247 assign
+248 pop
+249 jmp		368
+251 l_pusha	4
+253 l_pushi	7
+255 assign
+256 pop
+257 l_pusha	6
+259 l_pushi	7
+261 l_pushi	7
+263 add
+264 assign
+265 pop
+266 jmp		348
+268 l_pushi	6
+270 l_pushi	5
+272 lt
+273 test
+274 ljz		295
+276 l_pushi	6
+278 l_pushi	1
+280 add
+281 lae_pushi	0
+283 l_pushi	6
+285 pushd	1
+287 add
+288 l_pushi	1
+290 add
+291 lae_pushi	0
+293 lt
+294 test
+295 jz		301
+297 l_pusha	6
+299 post_inc
+300 pop
+301 pushi	rra
+303 l_pushi	6
+305 l_pushi	1
+307 add
+308 lae_pushi	0
+310 lt
+311 jz		346
+313 l_pushi	4
+315 l_pushi	1
+317 add
+318 lae_pusha	0
+320 l_pushi	6
+322 l_pushi	1
+324 add
+325 lae_pushi	0
+327 assign
+328 pop
+329 l_pusha	4
+331 l_pushi	6
+333 assign
+334 pop
+335 l_pusha	6
+337 l_pushi	6
+339 l_pushi	6
+341 add
+342 assign
+343 pop
+344 jmp		348
+346 jmp		355
+348 l_pushi	6
+350 l_pushi	5
+352 lte
+353 jnz		268
+355 l_pushi	4
+357 l_pushi	1
+359 add
+360 lae_pusha	0
+362 pushi	rra
+364 assign
+365 pop
+366 jmp		182
+368 ret0
+function hsort
+000 l_pushi	1
+002 pushd	2
+004 lt
+005 jz		008
+007 ret0
+008 l_pusha	5
+010 pushd	2
+012 assign
+013 pop
+014 l_pushi	5
+016 pushd	0
+018 gt
+019 jz		143
+021 l_pusha	2
+023 pushd	2
+025 assign
+026 pop
+027 jmp		128
+029 l_pushi	2
+031 pushd	1
+033 sub
+034 lae_pushi	0
+036 l_pusha	6
+038 l_pusha	4
+040 l_pushi	2
+042 assign
+043 lae_pushi	0
+045 assign
+046 gt
+047 jz		124
+049 l_pusha	5
+051 pre_dec
+052 pushd	0
+054 lte
+055 jz		059
+057 jmp		135
+059 l_pusha	4
+061 post_dec
+062 pop
+063 l_pushi	4
+065 pushd	1
+067 add
+068 lae_pusha	0
+070 l_pushi	4
+072 lae_pushi	0
+074 assign
+075 pop
+076 jmp		095
+078 l_pusha	4
+080 post_dec
+081 pop
+082 l_pushi	4
+084 pushd	1
+086 add
+087 lae_pusha	0
+089 l_pushi	4
+091 lae_pushi	0
+093 assign
+094 pop
+095 l_pushi	4
+097 pushd	1
+099 gt
+100 test
+101 ljz		114
+103 l_pushi	4
+105 pushd	1
+107 sub
+108 lae_pushi	0
+110 l_pushi	6
+112 gt
+113 test
+114 jnz		078
+116 l_pushi	4
+118 lae_pusha	0
+120 l_pushi	6
+122 assign
+123 pop
+124 l_pusha	2
+126 post_inc
+127 pop
+128 l_pushi	2
+130 l_pushi	1
+132 lte
+133 jnz		029
+135 l_pushi	5
+137 pushd	0
+139 gt
+140 jz		143
+142 ret0
+143 l_pusha	5
+145 l_pushi	1
+147 pushd	2
+149 div
+150 int
+152 pushd	1
+154 add
+155 assign
+156 pop
+157 l_pusha	3
+159 l_pushi	1
+161 assign
+162 pop
+163 l_pushi	5
+165 pushd	1
+167 gt
+168 jz		181
+170 pusha	rra
+172 l_pusha	5
+174 pre_dec
+175 lae_pushi	0
+177 assign
+178 pop
+179 jmp		217
+181 pusha	rra
+183 l_pushi	3
+185 lae_pushi	0
+187 assign
+188 pop
+189 l_pushi	3
+191 lae_pusha	0
+193 pushd	1
+195 lae_pushi	0
+197 assign
+198 pop
+199 l_pusha	3
+201 pre_dec
+202 pushd	1
+204 eq
+205 jz		217
+207 pushd	1
+209 lae_pusha	0
+211 pushi	rra
+213 assign
+214 pop
+215 jmp		316
+217 l_pusha	2
+219 l_pushi	5
+221 assign
+222 pop
+223 l_pusha	4
+225 l_pushi	5
+227 l_pushi	5
+229 add
+230 assign
+231 pop
+232 jmp		299
+234 l_pushi	4
+236 l_pushi	3
+238 lt
+239 test
+240 ljz		255
+242 l_pushi	4
+244 lae_pushi	0
+246 l_pushi	4
+248 pushd	1
+250 add
+251 lae_pushi	0
+253 lt
+254 test
+255 jz		261
+257 l_pusha	4
+259 post_inc
+260 pop
+261 pushi	rra
+263 l_pushi	4
+265 lae_pushi	0
+267 lt
+268 jz		297
+270 l_pushi	2
+272 lae_pusha	0
+274 l_pushi	4
+276 lae_pushi	0
+278 assign
+279 pop
+280 l_pusha	2
+282 l_pushi	4
+284 assign
+285 pop
+286 l_pusha	4
+288 l_pushi	4
+290 l_pushi	4
+292 add
+293 assign
+294 pop
+295 jmp		299
+297 jmp		306
+299 l_pushi	4
+301 l_pushi	3
+303 lte
+304 jnz		234
+306 l_pushi	2
+308 lae_pusha	0
+310 pushi	rra
+312 assign
+313 pop
+314 jmp		163
+316 ret0
+function qsort
+000 la_pusha	0
+002 pushd	1
+004 l_pushi	1
+006 call	_qsort	3
+009 pop
+010 ret0
+function _qsort
+000 jmp		437
+002 l_pushi	2
+004 l_pushi	1
+006 sub
+007 pushd	15
+009 lte
+010 jz		023
+012 la_pusha	0
+014 l_pushi	1
+016 l_pushi	2
+018 call	_isort	3
+021 pop
+022 ret0
+023 l_pusha	5
+025 pushd	1
+027 assign
+028 pop
+029 l_pushi	5
+031 pushd	0
+033 gt
+034 jz		161
+036 l_pusha	3
+038 l_pushi	1
+040 pushd	1
+042 add
+043 assign
+044 pop
+045 jmp		146
+047 l_pushi	3
+049 pushd	1
+051 sub
+052 lae_pushi	0
+054 l_pusha	6
+056 l_pusha	4
+058 l_pushi	3
+060 assign
+061 lae_pushi	0
+063 assign
+064 gt
+065 jz		142
+067 l_pusha	5
+069 pre_dec
+070 pushd	0
+072 lte
+073 jz		077
+075 jmp		153
+077 l_pusha	4
+079 post_dec
+080 pop
+081 l_pushi	4
+083 pushd	1
+085 add
+086 lae_pusha	0
+088 l_pushi	4
+090 lae_pushi	0
+092 assign
+093 pop
+094 jmp		113
+096 l_pusha	4
+098 post_dec
+099 pop
+100 l_pushi	4
+102 pushd	1
+104 add
+105 lae_pusha	0
+107 l_pushi	4
+109 lae_pushi	0
+111 assign
+112 pop
+113 l_pushi	4
+115 l_pushi	1
+117 gt
+118 test
+119 ljz		132
+121 l_pushi	4
+123 pushd	1
+125 sub
+126 lae_pushi	0
+128 l_pushi	6
+130 gt
+131 test
+132 jnz		096
+134 l_pushi	4
+136 lae_pusha	0
+138 l_pushi	6
+140 assign
+141 pop
+142 l_pusha	3
+144 post_inc
+145 pop
+146 l_pushi	3
+148 l_pushi	2
+150 lte
+151 jnz		047
+153 l_pushi	5
+155 pushd	0
+157 gt
+158 jz		161
+160 ret0
+161 l_pusha	5
+163 l_pushi	1
+165 lae_pushi	0
+167 l_pushi	1
+169 l_pushi	2
+171 add
+172 pushd	2
+174 div
+175 int
+177 lae_pushi	0
+179 l_pushi	2
+181 lae_pushi	0
+183 call	middle	3
+186 assign
+187 pop
+188 l_pusha	3
+190 l_pushi	1
+192 assign
+193 pop
+194 l_pusha	4
+196 l_pushi	2
+198 assign
+199 pop
+200 jmp		267
+202 jmp		208
+204 l_pusha	3
+206 post_inc
+207 pop
+208 l_pushi	3
+210 lae_pushi	0
+212 l_pushi	5
+214 lt
+215 jnz		204
+217 jmp		223
+219 l_pusha	4
+221 post_dec
+222 pop
+223 l_pushi	4
+225 lae_pushi	0
+227 l_pushi	5
+229 gt
+230 jnz		219
+232 l_pushi	3
+234 l_pushi	4
+236 lte
+237 jz		267
+239 l_pusha	6
+241 l_pushi	3
+243 lae_pushi	0
+245 assign
+246 pop
+247 l_pusha	3
+249 post_inc
+250 lae_pusha	0
+252 l_pushi	4
+254 lae_pushi	0
+256 assign
+257 pop
+258 l_pusha	4
+260 post_dec
+261 lae_pusha	0
+263 l_pushi	6
+265 assign
+266 pop
+267 l_pushi	3
+269 l_pushi	4
+271 lte
+272 jnz		202
+274 jmp		280
+276 l_pusha	3
+278 pre_inc
+279 pop
+280 l_pushi	3
+282 l_pushi	2
+284 lte
+285 test
+286 ljz		296
+288 l_pushi	3
+290 lae_pushi	0
+292 l_pushi	5
+294 eq
+295 test
+296 jnz		276
+298 jmp		304
+300 l_pusha	4
+302 pre_dec
+303 pop
+304 l_pushi	4
+306 l_pushi	1
+308 gte
+309 test
+310 ljz		320
+312 l_pushi	4
+314 lae_pushi	0
+316 l_pushi	5
+318 eq
+319 test
+320 jnz		300
+322 l_pushi	4
+324 l_pushi	1
+326 sub
+327 l_pushi	2
+329 l_pushi	3
+331 sub
+332 lt
+333 jz		387
+335 l_pushi	4
+337 l_pushi	1
+339 sub
+340 pushd	0.1
+342 l_pushi	2
+344 l_pushi	3
+346 sub
+347 mul
+348 lt
+349 jz		369
+351 la_pusha	0
+353 l_pushi	3
+355 l_pushi	2
+357 call	_hsort	3
+360 pop
+361 l_pusha	2
+363 l_pushi	4
+365 assign
+366 pop
+367 jmp		385
+369 la_pusha	0
+371 l_pushi	1
+373 l_pushi	4
+375 call	_qsort	3
+378 pop
+379 l_pusha	1
+381 l_pushi	3
+383 assign
+384 pop
+385 jmp		437
+387 l_pushi	2
+389 l_pushi	3
+391 sub
+392 pushd	0.1
+394 l_pushi	4
+396 l_pushi	1
+398 sub
+399 mul
+400 lt
+401 jz		421
+403 la_pusha	0
+405 l_pushi	1
+407 l_pushi	4
+409 call	_hsort	3
+412 pop
+413 l_pusha	1
+415 l_pushi	3
+417 assign
+418 pop
+419 jmp		437
+421 la_pusha	0
+423 l_pushi	3
+425 l_pushi	2
+427 call	_qsort	3
+430 pop
+431 l_pusha	2
+433 l_pushi	4
+435 assign
+436 pop
+437 l_pushi	2
+439 l_pushi	1
+441 gt
+442 jnz		002
+444 ret0
+function isort
+000 la_pusha	0
+002 pushd	1
+004 l_pushi	1
+006 call	_isort	3
+009 pop
+010 ret0
+function _isort
+000 l_pusha	3
+002 l_pushi	1
+004 pushd	1
+006 add
+007 assign
+008 pop
+009 jmp		100
+011 l_pushi	3
+013 pushd	1
+015 sub
+016 lae_pushi	0
+018 l_pusha	5
+020 l_pusha	4
+022 l_pushi	3
+024 assign
+025 lae_pushi	0
+027 assign
+028 gt
+029 jz		096
+031 l_pusha	4
+033 post_dec
+034 pop
+035 l_pushi	4
+037 pushd	1
+039 add
+040 lae_pusha	0
+042 l_pushi	4
+044 lae_pushi	0
+046 assign
+047 pop
+048 jmp		067
+050 l_pusha	4
+052 post_dec
+053 pop
+054 l_pushi	4
+056 pushd	1
+058 add
+059 lae_pusha	0
+061 l_pushi	4
+063 lae_pushi	0
+065 assign
+066 pop
+067 l_pushi	4
+069 l_pushi	1
+071 gt
+072 test
+073 ljz		086
+075 l_pushi	4
+077 pushd	1
+079 sub
+080 lae_pushi	0
+082 l_pushi	5
+084 gt
+085 test
+086 jnz		050
+088 l_pushi	4
+090 lae_pusha	0
+092 l_pushi	5
+094 assign
+095 pop
+096 l_pusha	3
+098 post_inc
+099 pop
+100 l_pushi	3
+102 l_pushi	2
+104 lte
+105 jnz		011
+107 ret0
+function middle
+000 l_pushi	0
+002 l_pushi	1
+004 lte
+005 jz		030
+007 l_pushi	2
+009 l_pushi	1
+011 gte
+012 jz		017
+014 l_pushi	1
+016 ret
+017 l_pushi	2
+019 l_pushi	0
+021 lt
+022 jz		027
+024 l_pushi	0
+026 ret
+027 l_pushi	2
+029 ret
+030 l_pushi	2
+032 l_pushi	0
+034 gte
+035 jz		040
+037 l_pushi	0
+039 ret
+040 l_pushi	2
+042 l_pushi	1
+044 lt
+045 jz		050
+047 l_pushi	1
+049 ret
+050 l_pushi	2
+052 ret
+053 ret0
+BEGIN
+000 pusha	errs
+002 pushd	0
+004 assign
+005 pop
+006 pushs	"last"
+008 ae_pusha	a
+010 pushs	"de"
+012 assign
+013 pop
+014 pushs	"first"
+016 ae_pusha	a
+018 pushs	"sac"
+020 assign
+021 pop
+022 pushs	"middle"
+024 ae_pusha	a
+026 pushs	"cul"
+028 assign
+029 pop
+030 a_pusha	a
+032 pushint	1
+034 asort
+036 pop
+037 pushd	1
+039 ae_pushi	a
+041 pushs	"cul"
+043 neq
+044 jz		060
+046 pusha	errs
+048 pre_inc
+049 pop
+050 pushfm	"Error: a[1]=\""%s"\" expected \"cul\"\n"
+052 pushd	1
+054 ae_pushi	a
+056 pushint	2
+058 printf
+060 pushd	2
+062 ae_pushi	a
+064 pushs	"de"
+066 neq
+067 jz		083
+069 pusha	errs
+071 pre_inc
+072 pop
+073 pushfm	"Error: a[2]=\""%s"\" expected \"del\"\n"
+075 pushd	2
+077 ae_pushi	a
+079 pushint	2
+081 printf
+083 pushd	3
+085 ae_pushi	a
+087 pushs	"sac"
+089 neq
+090 jz		106
+092 pusha	errs
+094 pre_inc
+095 pop
+096 pushfm	"Error: a[3]=\""%s"\" expected \"sac\"\n"
+098 pushd	3
+100 ae_pushi	a
+102 pushint	2
+104 printf
+106 a_pusha	a
+108 del_a
+109 pushs	"last"
+111 ae_pusha	a
+113 pushs	"de"
+115 assign
+116 pop
+117 pushs	"first"
+119 ae_pusha	a
+121 pushs	"sac"
+123 assign
+124 pop
+125 pushs	"middle"
+127 ae_pusha	a
+129 pushs	"cul"
+131 assign
+132 pop
+133 a_pusha	a
+135 pushint	1
+137 asorti
+139 pop
+140 pushd	1
+142 ae_pushi	a
+144 pushs	"first"
+146 neq
+147 jz		163
+149 pusha	errs
+151 pre_inc
+152 pop
+153 pushfm	"Error: a[1]=\""%s"\" expected \"first\"\n"
+155 pushd	1
+157 ae_pushi	a
+159 pushint	2
+161 printf
+163 pushd	2
+165 ae_pushi	a
+167 pushs	"last"
+169 neq
+170 jz		186
+172 pusha	errs
+174 pre_inc
+175 pop
+176 pushfm	"Error: a[2]=\""%s"\" expected \"last\"\n"
+178 pushd	2
+180 ae_pushi	a
+182 pushint	2
+184 printf
+186 pushd	3
+188 ae_pushi	a
+190 pushs	"middle"
+192 neq
+193 jz		209
+195 pusha	errs
+197 pre_inc
+198 pop
+199 pushfm	"Error: a[3]=\""%s"\" expected \"middle\"\n"
+201 pushd	3
+203 ae_pushi	a
+205 pushint	2
+207 printf
+209 a_pusha	a
+211 del_a
+212 pushd	1
+214 ae_pusha	a
+216 pushd	5
+218 assign
+219 pop
+220 pushd	2
+222 ae_pusha	a
+224 pushd	3
+226 assign
+227 pop
+228 pushd	3
+230 ae_pusha	a
+232 pushd	9
+234 assign
+235 pop
+236 pushd	4
+238 ae_pusha	a
+240 pushd	7
+242 assign
+243 pop
+244 pusha	r
+246 a_pusha	a
+248 pushint	1
+250 asort
+252 assign
+253 pop
+254 pushi	r
+256 pushs	"a:"
+258 pushd	1
+260 ae_pushi	a
+262 pushd	2
+264 ae_pushi	a
+266 pushd	3
+268 ae_pushi	a
+270 pushd	4
+272 ae_pushi	a
+274 pushint	6
+276 print
+278 pushi	r
+280 pushs	"b:"
+282 pushd	1
+284 ae_pushi	b
+286 pushd	2
+288 ae_pushi	b
+290 pushd	3
+292 ae_pushi	b
+294 pushd	4
+296 ae_pushi	b
+298 pushint	6
+300 print
+302 pusha	i
+304 pushd	2
+306 assign
+307 pop
+308 jmp		356
+310 pushi	i
+312 ae_pushi	a
+314 pushi	i
+316 pushd	1
+318 sub
+319 ae_pushi	a
+321 lt
+322 jz		352
+324 pusha	errs
+326 pre_inc
+327 pop
+328 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+330 pushi	i
+332 pushi	i
+334 ae_pushi	a
+336 pushi	i
+338 pushd	1
+340 sub
+341 pushi	i
+343 pushd	1
+345 sub
+346 ae_pushi	a
+348 pushint	5
+350 printf
+352 pusha	i
+354 pre_inc
+355 pop
+356 pushi	i
+358 pushi	r
+360 lte
+361 jnz		310
+363 a_pusha	a
+365 del_a
+366 pushd	1
+368 ae_pusha	a
+370 pushd	5
+372 assign
+373 pop
+374 pushd	2
+376 ae_pusha	a
+378 pushd	3
+380 assign
+381 pop
+382 pushd	3
+384 ae_pusha	a
+386 pushd	9
+388 assign
+389 pop
+390 pushd	4
+392 ae_pusha	a
+394 pushd	7
+396 assign
+397 pop
+398 pusha	r
+400 a_pusha	b
+402 a_pusha	a
+404 pushint	2
+406 asort
+408 assign
+409 pop
+410 pushi	r
+412 pushs	"a:"
+414 pushd	1
+416 ae_pushi	a
+418 pushd	2
+420 ae_pushi	a
+422 pushd	3
+424 ae_pushi	a
+426 pushd	4
+428 ae_pushi	a
+430 pushint	6
+432 print
+434 pushi	r
+436 pushs	"b:"
+438 pushd	1
+440 ae_pushi	b
+442 pushd	2
+444 ae_pushi	b
+446 pushd	3
+448 ae_pushi	b
+450 pushd	4
+452 ae_pushi	b
+454 pushint	6
+456 print
+458 pusha	i
+460 pushd	2
+462 assign
+463 pop
+464 jmp		512
+466 pushi	i
+468 ae_pushi	b
+470 pushi	i
+472 pushd	1
+474 sub
+475 ae_pushi	b
+477 lt
+478 jz		508
+480 pusha	errs
+482 pre_inc
+483 pop
+484 pushfm	"Error: b["%llu"]="%s" < b["%llu"]="%s"\n"
+486 pushi	i
+488 pushi	i
+490 ae_pushi	b
+492 pushi	i
+494 pushd	1
+496 sub
+497 pushi	i
+499 pushd	1
+501 sub
+502 ae_pushi	b
+504 pushint	5
+506 printf
+508 pusha	i
+510 pre_inc
+511 pop
+512 pushi	i
+514 pushi	r
+516 lte
+517 jnz		466
+519 pushd	1
+521 ae_pusha	a
+523 pushs	"ee"
+525 assign
+526 pop
+527 pushd	2
+529 ae_pusha	a
+531 pushs	"cc"
+533 assign
+534 pop
+535 pushd	3
+537 ae_pusha	a
+539 pushs	"ii"
+541 assign
+542 pop
+543 pushd	4
+545 ae_pusha	a
+547 pushs	"gg"
+549 assign
+550 pop
+551 pusha	r
+553 a_pusha	a
+555 pushint	1
+557 asort
+559 assign
+560 pop
+561 pushi	r
+563 pushs	"a:"
+565 pushd	1
+567 ae_pushi	a
+569 pushd	2
+571 ae_pushi	a
+573 pushd	3
+575 ae_pushi	a
+577 pushd	4
+579 ae_pushi	a
+581 pushint	6
+583 print
+585 pushi	r
+587 pushs	"b:"
+589 pushd	1
+591 ae_pushi	b
+593 pushd	2
+595 ae_pushi	b
+597 pushd	3
+599 ae_pushi	b
+601 pushd	4
+603 ae_pushi	b
+605 pushint	6
+607 print
+609 pusha	i
+611 pushd	2
+613 assign
+614 pop
+615 jmp		663
+617 pushi	i
+619 ae_pushi	a
+621 pushi	i
+623 pushd	1
+625 sub
+626 ae_pushi	a
+628 lt
+629 jz		659
+631 pusha	errs
+633 pre_inc
+634 pop
+635 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+637 pushi	i
+639 pushi	i
+641 ae_pushi	a
+643 pushi	i
+645 pushd	1
+647 sub
+648 pushi	i
+650 pushd	1
+652 sub
+653 ae_pushi	a
+655 pushint	5
+657 printf
+659 pusha	i
+661 pre_inc
+662 pop
+663 pushi	i
+665 pushi	r
+667 lte
+668 jnz		617
+670 pushd	1
+672 ae_pusha	a
+674 pushs	"ee"
+676 assign
+677 pop
+678 pushd	2
+680 ae_pusha	a
+682 pushs	"cc"
+684 assign
+685 pop
+686 pushd	3
+688 ae_pusha	a
+690 pushs	"ii"
+692 assign
+693 pop
+694 pushd	4
+696 ae_pusha	a
+698 pushs	"gg"
+700 assign
+701 pop
+702 pusha	r
+704 a_pusha	b
+706 a_pusha	a
+708 pushint	2
+710 asort
+712 assign
+713 pop
+714 pushi	r
+716 pushs	"a:"
+718 pushd	1
+720 ae_pushi	a
+722 pushd	2
+724 ae_pushi	a
+726 pushd	3
+728 ae_pushi	a
+730 pushd	4
+732 ae_pushi	a
+734 pushint	6
+736 print
+738 pushi	r
+740 pushs	"b:"
+742 pushd	1
+744 ae_pushi	b
+746 pushd	2
+748 ae_pushi	b
+750 pushd	3
+752 ae_pushi	b
+754 pushd	4
+756 ae_pushi	b
+758 pushint	6
+760 print
+762 pusha	i
+764 pushd	2
+766 assign
+767 pop
+768 jmp		816
+770 pushi	i
+772 ae_pushi	b
+774 pushi	i
+776 pushd	1
+778 sub
+779 ae_pushi	b
+781 lt
+782 jz		812
+784 pusha	errs
+786 pre_inc
+787 pop
+788 pushfm	"Error: b["%llu"]="%s" < b["%llu"]="%s"\n"
+790 pushi	i
+792 pushi	i
+794 ae_pushi	b
+796 pushi	i
+798 pushd	1
+800 sub
+801 pushi	i
+803 pushd	1
+805 sub
+806 ae_pushi	b
+808 pushint	5
+810 printf
+812 pusha	i
+814 pre_inc
+815 pop
+816 pushi	i
+818 pushi	r
+820 lte
+821 jnz		770
+823 pushd	1
+825 ae_pusha	a
+827 pushs	"ee"
+829 assign
+830 pop
+831 pushd	2
+833 ae_pusha	a
+835 pushd	3
+837 assign
+838 pop
+839 pushd	3
+841 ae_pusha	a
+843 pushs	"ii"
+845 assign
+846 pop
+847 pushd	4
+849 ae_pusha	a
+851 pushd	7
+853 assign
+854 pop
+855 pusha	r
+857 a_pusha	a
+859 pushint	1
+861 asort
+863 assign
+864 pop
+865 pushi	r
+867 pushs	"a:"
+869 pushd	1
+871 ae_pushi	a
+873 pushd	2
+875 ae_pushi	a
+877 pushd	3
+879 ae_pushi	a
+881 pushd	4
+883 ae_pushi	a
+885 pushint	6
+887 print
+889 pushi	r
+891 pushs	"b:"
+893 pushd	1
+895 ae_pushi	b
+897 pushd	2
+899 ae_pushi	b
+901 pushd	3
+903 ae_pushi	b
+905 pushd	4
+907 ae_pushi	b
+909 pushint	6
+911 print
+913 pusha	i
+915 pushd	2
+917 assign
+918 pop
+919 jmp		967
+921 pushi	i
+923 ae_pushi	a
+925 pushi	i
+927 pushd	1
+929 sub
+930 ae_pushi	a
+932 lt
+933 jz		963
+935 pusha	errs
+937 pre_inc
+938 pop
+939 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+941 pushi	i
+943 pushi	i
+945 ae_pushi	a
+947 pushi	i
+949 pushd	1
+951 sub
+952 pushi	i
+954 pushd	1
+956 sub
+957 ae_pushi	a
+959 pushint	5
+961 printf
+963 pusha	i
+965 pre_inc
+966 pop
+967 pushi	i
+969 pushi	r
+971 lte
+972 jnz		921
+974 a_pusha	a
+976 del_a
+977 pushd	1
+979 ae_pusha	a
+981 pushs	"ee"
+983 assign
+984 pop
+985 pushd	2
+987 ae_pusha	a
+989 pushd	3
+991 assign
+992 pop
+993 pushd	3
+995 ae_pusha	a
+997 pushs	"ii"
+999 assign
+1000 pop
+1001 pushd	4
+1003 ae_pusha	a
+1005 pushd	7
+1007 assign
+1008 pop
+1009 pusha	r
+1011 a_pusha	a
+1013 pushint	1
+1015 asort
+1017 assign
+1018 pop
+1019 pushi	r
+1021 pushs	"a:"
+1023 pushd	1
+1025 ae_pushi	a
+1027 pushd	2
+1029 ae_pushi	a
+1031 pushd	3
+1033 ae_pushi	a
+1035 pushd	4
+1037 ae_pushi	a
+1039 pushint	6
+1041 print
+1043 pushi	r
+1045 pushs	"b:"
+1047 pushd	1
+1049 ae_pushi	b
+1051 pushd	2
+1053 ae_pushi	b
+1055 pushd	3
+1057 ae_pushi	b
+1059 pushd	4
+1061 ae_pushi	b
+1063 pushint	6
+1065 print
+1067 pusha	i
+1069 pushd	2
+1071 assign
+1072 pop
+1073 jmp		1121
+1075 pushi	i
+1077 ae_pushi	a
+1079 pushi	i
+1081 pushd	1
+1083 sub
+1084 ae_pushi	a
+1086 lt
+1087 jz		1117
+1089 pusha	errs
+1091 pre_inc
+1092 pop
+1093 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+1095 pushi	i
+1097 pushi	i
+1099 ae_pushi	a
+1101 pushi	i
+1103 pushd	1
+1105 sub
+1106 pushi	i
+1108 pushd	1
+1110 sub
+1111 ae_pushi	a
+1113 pushint	5
+1115 printf
+1117 pusha	i
+1119 pre_inc
+1120 pop
+1121 pushi	i
+1123 pushi	r
+1125 lte
+1126 jnz		1075
+1128 pushd	1
+1130 ae_pusha	a
+1132 pushs	"ee"
+1134 assign
+1135 pop
+1136 pushd	2
+1138 ae_pusha	a
+1140 pushd	3
+1142 assign
+1143 pop
+1144 pushd	3
+1146 ae_pusha	a
+1148 pushs	"ii"
+1150 assign
+1151 pop
+1152 pushd	4
+1154 ae_pusha	a
+1156 pushd	7
+1158 assign
+1159 pop
+1160 pusha	r
+1162 a_pusha	b
+1164 a_pusha	a
+1166 pushint	2
+1168 asort
+1170 assign
+1171 pop
+1172 pushi	r
+1174 pushs	"a:"
+1176 pushd	1
+1178 ae_pushi	a
+1180 pushd	2
+1182 ae_pushi	a
+1184 pushd	3
+1186 ae_pushi	a
+1188 pushd	4
+1190 ae_pushi	a
+1192 pushint	6
+1194 print
+1196 pushi	r
+1198 pushs	"b:"
+1200 pushd	1
+1202 ae_pushi	b
+1204 pushd	2
+1206 ae_pushi	b
+1208 pushd	3
+1210 ae_pushi	b
+1212 pushd	4
+1214 ae_pushi	b
+1216 pushint	6
+1218 print
+1220 pusha	i
+1222 a_pusha	b
+1224 set_al	1238
+1226 pushfm	"b["%lld"]="%s"\n"
+1228 pushi	i
+1230 pushi	i
+1232 ae_pushi	b
+1234 pushint	3
+1236 printf
+1238 aloop	1226
+1240 pop_al
+1241 pusha	i
+1243 pushd	1
+1245 assign
+1246 pop
+1247 jmp		1271
+1249 pushfm	"a["%lld"]="%-4s" b["%lld"]="%s"\n"
+1251 pushi	i
+1253 pushi	i
+1255 ae_pushi	a
+1257 pushi	i
+1259 pushi	i
+1261 ae_pushi	b
+1263 pushint	5
+1265 printf
+1267 pusha	i
+1269 pre_inc
+1270 pop
+1271 pushi	i
+1273 pushi	r
+1275 lte
+1276 jnz		1249
+1278 pusha	i
+1280 pushd	2
+1282 assign
+1283 pop
+1284 jmp		1332
+1286 pushi	i
+1288 ae_pushi	b
+1290 pushi	i
+1292 pushd	1
+1294 sub
+1295 ae_pushi	b
+1297 lt
+1298 jz		1328
+1300 pusha	errs
+1302 pre_inc
+1303 pop
+1304 pushfm	"Error: b["%llu"]="%s" < b["%llu"]="%s"\n"
+1306 pushi	i
+1308 pushi	i
+1310 ae_pushi	b
+1312 pushi	i
+1314 pushd	1
+1316 sub
+1317 pushi	i
+1319 pushd	1
+1321 sub
+1322 ae_pushi	b
+1324 pushint	5
+1326 printf
+1328 pusha	i
+1330 pre_inc
+1331 pop
+1332 pushi	i
+1334 pushi	r
+1336 lte
+1337 jnz		1286
+1339 pushs	""
+1341 pushint	1
+1343 print
+1345 a_pusha	a
+1347 del_a
+1348 pushs	"aaaa"
+1350 ae_pusha	a
+1352 pushs	"bbb"
+1354 assign
+1355 pop
+1356 pushs	"yyyy"
+1358 ae_pusha	a
+1360 pushs	"zzz"
+1362 assign
+1363 pop
+1364 pushs	"eeee"
+1366 ae_pusha	a
+1368 pushs	"fff"
+1370 assign
+1371 pop
+1372 pushs	"jjjj"
+1374 ae_pusha	a
+1376 pushs	"aaa"
+1378 assign
+1379 pop
+1380 pushs	"Before sort:"
+1382 pushint	1
+1384 print
+1386 pusha	i
+1388 a_pusha	a
+1390 set_al	1404
+1392 pushfm	"a["%s"]="%s"\n"
+1394 pushi	i
+1396 pushi	i
+1398 ae_pushi	a
+1400 pushint	3
+1402 printf
+1404 aloop	1392
+1406 pop_al
+1407 pusha	r
+1409 a_pusha	a
+1411 pushint	1
+1413 asort
+1415 assign
+1416 pop
+1417 pushs	"asort(a) returns"
+1419 pushi	r
+1421 pushint	2
+1423 print
+1425 pusha	i
+1427 a_pusha	a
+1429 set_al	1443
+1431 pushfm	"a["%s"]="%s"\n"
+1433 pushi	i
+1435 pushi	i
+1437 ae_pushi	a
+1439 pushint	3
+1441 printf
+1443 aloop	1431
+1445 pop_al
+1446 pusha	i
+1448 pushd	2
+1450 assign
+1451 pop
+1452 jmp		1500
+1454 pushi	i
+1456 ae_pushi	a
+1458 pushi	i
+1460 pushd	1
+1462 sub
+1463 ae_pushi	a
+1465 lt
+1466 jz		1496
+1468 pusha	errs
+1470 pre_inc
+1471 pop
+1472 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+1474 pushi	i
+1476 pushi	i
+1478 ae_pushi	a
+1480 pushi	i
+1482 pushd	1
+1484 sub
+1485 pushi	i
+1487 pushd	1
+1489 sub
+1490 ae_pushi	a
+1492 pushint	5
+1494 printf
+1496 pusha	i
+1498 pre_inc
+1499 pop
+1500 pushi	i
+1502 pushi	r
+1504 lte
+1505 jnz		1454
+1507 a_pusha	a
+1509 del_a
+1510 pushs	"aaaa"
+1512 ae_pusha	a
+1514 pushs	"bbb"
+1516 assign
+1517 pop
+1518 pushs	"yyyy"
+1520 ae_pusha	a
+1522 pushs	"zzz"
+1524 assign
+1525 pop
+1526 pushs	"eeee"
+1528 ae_pusha	a
+1530 pushs	"fff"
+1532 assign
+1533 pop
+1534 pushs	"jjjj"
+1536 ae_pusha	a
+1538 pushs	"aaa"
+1540 assign
+1541 pop
+1542 pushs	"Before sort:"
+1544 pushint	1
+1546 print
+1548 pusha	i
+1550 a_pusha	a
+1552 set_al	1566
+1554 pushfm	"a["%s"]="%s"\n"
+1556 pushi	i
+1558 pushi	i
+1560 ae_pushi	a
+1562 pushint	3
+1564 printf
+1566 aloop	1554
+1568 pop_al
+1569 pusha	r
+1571 a_pusha	a
+1573 pushint	1
+1575 asorti
+1577 assign
+1578 pop
+1579 pushs	"asorti(a) returns"
+1581 pushi	r
+1583 pushint	2
+1585 print
+1587 pusha	i
+1589 a_pusha	a
+1591 set_al	1605
+1593 pushfm	"a["%s"]="%s"\n"
+1595 pushi	i
+1597 pushi	i
+1599 ae_pushi	a
+1601 pushint	3
+1603 printf
+1605 aloop	1593
+1607 pop_al
+1608 pusha	i
+1610 pushd	2
+1612 assign
+1613 pop
+1614 jmp		1662
+1616 pushi	i
+1618 ae_pushi	a
+1620 pushi	i
+1622 pushd	1
+1624 sub
+1625 ae_pushi	a
+1627 lt
+1628 jz		1658
+1630 pusha	errs
+1632 pre_inc
+1633 pop
+1634 pushfm	"Error: a["%llu"]="%s" < a["%llu"]="%s"\n"
+1636 pushi	i
+1638 pushi	i
+1640 ae_pushi	a
+1642 pushi	i
+1644 pushd	1
+1646 sub
+1647 pushi	i
+1649 pushd	1
+1651 sub
+1652 ae_pushi	a
+1654 pushint	5
+1656 printf
+1658 pusha	i
+1660 pre_inc
+1661 pop
+1662 pushi	i
+1664 pushi	r
+1666 lte
+1667 jnz		1616
+1669 a_pusha	a
+1671 del_a
+1672 a_pusha	b
+1674 del_a
+1675 pushs	"aaaa"
+1677 ae_pusha	a
+1679 pushs	"bbb"
+1681 assign
+1682 pop
+1683 pushs	"yyyy"
+1685 ae_pusha	a
+1687 pushs	"zzz"
+1689 assign
+1690 pop
+1691 pushs	"eeee"
+1693 ae_pusha	a
+1695 pushs	"fff"
+1697 assign
+1698 pop
+1699 pushs	"jjjj"
+1701 ae_pusha	a
+1703 pushs	"aaa"
+1705 assign
+1706 pop
+1707 pushs	"Before sort:"
+1709 pushint	1
+1711 print
+1713 pusha	i
+1715 a_pusha	a
+1717 set_al	1731
+1719 pushfm	"a["%s"]="%s"\n"
+1721 pushi	i
+1723 pushi	i
+1725 ae_pushi	a
+1727 pushint	3
+1729 printf
+1731 aloop	1719
+1733 pop_al
+1734 pusha	r
+1736 a_pusha	b
+1738 a_pusha	a
+1740 pushint	2
+1742 asorti
+1744 assign
+1745 pop
+1746 pushs	"asorti(a,b) returns"
+1748 pushi	r
+1750 pushint	2
+1752 print
+1754 pusha	i
+1756 a_pusha	a
+1758 set_al	1772
+1760 pushfm	"a["%s"]="%s"\n"
+1762 pushi	i
+1764 pushi	i
+1766 ae_pushi	a
+1768 pushint	3
+1770 printf
+1772 aloop	1760
+1774 pop_al
+1775 pusha	i
+1777 a_pusha	b
+1779 set_al	1793
+1781 pushfm	"b["%s"]="%s"\n"
+1783 pushi	i
+1785 pushi	i
+1787 ae_pushi	b
+1789 pushint	3
+1791 printf
+1793 aloop	1781
+1795 pop_al
+1796 pusha	i
+1798 pushd	1
+1800 assign
+1801 pop
+1802 jmp		1826
+1804 pushfm	"a["%lld"]="%-6s" b["%lld"]="%s"\n"
+1806 pushi	i
+1808 pushi	i
+1810 ae_pushi	a
+1812 pushi	i
+1814 pushi	i
+1816 ae_pushi	b
+1818 pushint	5
+1820 printf
+1822 pusha	i
+1824 pre_inc
+1825 pop
+1826 pushi	i
+1828 pushi	r
+1830 lte
+1831 jnz		1804
+1833 pusha	i
+1835 pushd	2
+1837 assign
+1838 pop
+1839 jmp		1887
+1841 pushi	i
+1843 ae_pushi	b
+1845 pushi	i
+1847 pushd	1
+1849 sub
+1850 ae_pushi	b
+1852 lt
+1853 jz		1883
+1855 pusha	errs
+1857 pre_inc
+1858 pop
+1859 pushfm	"Error: b["%llu"]="%s" < b["%llu"]="%s"\n"
+1861 pushi	i
+1863 pushi	i
+1865 ae_pushi	b
+1867 pushi	i
+1869 pushd	1
+1871 sub
+1872 pushi	i
+1874 pushd	1
+1876 sub
+1877 ae_pushi	b
+1879 pushint	5
+1881 printf
+1883 pusha	i
+1885 pre_inc
+1886 pop
+1887 pushi	i
+1889 pushi	r
+1891 lte
+1892 jnz		1841
+1894 pusha	start_time
+1896 pushd	1
+1898 pushint	1
+1900 systime
+1902 assign
+1903 pop
+1904 pusha	maxi
+1906 pushd	1e+07
+1908 assign
+1909 pop
+1910 pusha	pos_median
+1912 pushi	maxi
+1914 pushd	1
+1916 add
+1917 pushd	2
+1919 div
+1920 int
+1922 assign
+1923 pop
+1924 pusha	i
+1926 pushd	1
+1928 assign
+1929 pop
+1930 jmp		1950
+1932 pushi	i
+1934 ae_pusha	arr
+1936 pushi	i
+1938 ae_pusha	arrq
+1940 call	prand	0
+1943 assign
+1944 assign
+1945 pop
+1946 pusha	i
+1948 pre_inc
+1949 pop
+1950 pushi	i
+1952 pushi	maxi
+1954 lte
+1955 jnz		1932
+1957 pusha	start_time
+1959 pushd	1
+1961 pushint	1
+1963 systime
+1965 assign
+1966 pop
+1967 a_pusha	arr
+1969 pushint	1
+1971 asort
+1973 pop
+1974 pusha	end_time
+1976 pushd	1
+1978 pushint	1
+1980 systime
+1982 assign
+1983 pop
+1984 pusha	asort_time
+1986 pushi	end_time
+1988 pushi	start_time
+1990 sub
+1991 assign
+1992 pop
+1993 pusha	r
+1995 pushi	pos_median
+1997 ae_pushi	arr
+1999 assign
+2000 pop
+2001 pushfm	"  asort of "%lld" numbers took "%.3f" secs, median is "%g"\n"
+2003 pushi	maxi
+2005 pushi	asort_time
+2007 pushi	r
+2009 pushint	4
+2011 pushs	"/dev/stderr"
+2013 pushint	-1
+2015 printf
+2017 pushi	r
+2019 pushd	0.4999
+2021 lt
+2022 test
+2023 ljnz	2031
+2025 pushi	r
+2027 pushd	0.5001
+2029 gt
+2030 test
+2031 jz		2043
+2033 pusha	errs
+2035 post_inc
+2036 pop
+2037 pushfm	"  Error - expected median to be 0.4999..0.5001\n"
+2039 pushint	1
+2041 printf
+2043 a_pusha	arr
+2045 alength
+2047 pushi	maxi
+2049 neq
+2050 jz		2068
+2052 pusha	errs
+2054 post_inc
+2055 pop
+2056 pushfm	"Number of elements in arr changed - should be "%lld" found "%lld"\n"
+2058 a_pusha	arr
+2060 alength
+2062 pushi	maxi
+2064 pushint	3
+2066 printf
+2068 pusha	i
+2070 pushd	2
+2072 assign
+2073 pop
+2074 jmp		2122
+2076 pushi	i
+2078 pushd	1
+2080 sub
+2081 ae_pushi	arr
+2083 pushi	i
+2085 ae_pushi	arr
+2087 gt
+2088 jz		2118
+2090 pusha	errs
+2092 post_inc
+2093 pop
+2094 pushfm	"Array not properly sorted arr["%lld"]="%g" arr["%lld"]="%g"\n"
+2096 pushi	i
+2098 pushd	1
+2100 sub
+2101 pushi	i
+2103 pushd	1
+2105 sub
+2106 ae_pushi	arr
+2108 pushi	i
+2110 pushi	i
+2112 ae_pushi	arr
+2114 pushint	5
+2116 printf
+2118 pusha	i
+2120 pre_inc
+2121 pop
+2122 pushi	i
+2124 pushi	maxi
+2126 lte
+2127 jnz		2076
+2129 pusha	start_time
+2131 pushd	1
+2133 pushint	1
+2135 systime
+2137 assign
+2138 pop
+2139 a_pusha	arrq
+2141 pushi	maxi
+2143 call	qsort	2
+2146 pop
+2147 pusha	end_time
+2149 pushd	1
+2151 pushint	1
+2153 systime
+2155 assign
+2156 pop
+2157 pusha	qsort_time
+2159 pushi	end_time
+2161 pushi	start_time
+2163 sub
+2164 assign
+2165 pop
+2166 pusha	rq
+2168 pushi	pos_median
+2170 ae_pushi	arrq
+2172 assign
+2173 pop
+2174 pushfm	"  qsort (written in awk) of same "%lld" numbers took "%.3f" secs, median is "%g"\n"
+2176 pushi	maxi
+2178 pushi	qsort_time
+2180 pushi	rq
+2182 pushint	4
+2184 pushs	"/dev/stderr"
+2186 pushint	-1
+2188 printf
+2190 pusha	i
+2192 pushd	1
+2194 assign
+2195 pop
+2196 jmp		2235
+2198 pushi	i
+2200 ae_pushi	arr
+2202 pushi	i
+2204 ae_pushi	arrq
+2206 neq
+2207 jz		2231
+2209 pusha	errs
+2211 post_inc
+2212 pop
+2213 pushfm	"Error: 2 sorts differ: arr["%lld"]="%g" arrq["%lld"]="%g"\n"
+2215 pushi	i
+2217 pushi	i
+2219 ae_pushi	arr
+2221 pushi	i
+2223 pushi	i
+2225 ae_pushi	arrq
+2227 pushint	5
+2229 printf
+2231 pusha	i
+2233 pre_inc
+2234 pop
+2235 pushi	i
+2237 pushi	maxi
+2239 lte
+2240 jnz		2198
+2242 pushfm	"  asort_test: "%llu" error(s) found\n"
+2244 pushi	errs
+2246 pushint	2
+2248 pushs	"/dev/stderr"
+2250 pushint	-1
+2252 printf
+2254 exit0

@@ -1,0 +1,13 @@
+END
+000 pushi	NR
+002 pushi	sum
+004 pushint	2
+006 print
+008 exit0
+MAIN
+000 omain
+001 pusha	sum
+003 nf_pushi
+004 add_asg
+005 pop
+006 ol_gl_nr

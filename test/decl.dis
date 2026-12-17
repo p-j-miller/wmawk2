@@ -1,0 +1,289 @@
+function decl
+000 l_pusha	0
+002 pushs	"[* ]+"
+004 call	gobble	1
+007 assign
+008 pop
+009 pushc	/ /
+011 pushc	repl	""
+013 l_pusha	0
+015 gsub
+017 pop
+018 l_pusha	2
+020 l_pushi	0
+022 length
+024 call	ptr_to	1
+027 assign
+028 pop
+029 pushs	"\\("
+031 call	gobble	1
+034 jz		064
+036 l_pusha	0
+038 call	decl	0
+041 assign
+042 pushs	""
+044 eq
+045 test
+046 ljnz	057
+048 pushs	"\\)"
+050 call	gobble	1
+053 pushs	""
+055 eq
+056 test
+057 jz		062
+059 pushs	""
+061 ret
+062 jmp		089
+064 l_pusha	0
+066 pushi	id
+068 call	gobble	1
+071 assign
+072 pushs	""
+074 eq
+075 jz		080
+077 pushs	""
+079 ret
+080 l_pusha	0
+082 l_pushi	0
+084 pushs	":"
+086 cat
+087 assign
+088 pop
+089 pushi	funct_mark
+091 call	gobble	1
+094 jz		107
+096 l_pusha	0
+098 l_pushi	0
+100 pushs	" function returning"
+102 cat
+103 assign
+104 pop
+105 jmp		145
+107 l_pusha	1
+109 pushi	array_mark
+111 call	gobble	1
+114 assign
+115 jz		143
+117 pushc	/ /
+119 pushc	repl	""
+121 l_pusha	1
+123 gsub
+125 pop
+126 l_pusha	0
+128 l_pushi	0
+130 pushs	" array"
+132 cat
+133 l_pushi	1
+135 cat
+136 pushs	" of"
+138 cat
+139 assign
+140 pop
+141 jmp		145
+143 jmp		147
+145 jmp		089
+147 l_pusha	0
+149 l_pushi	0
+151 pushs	" "
+153 cat
+154 l_pushi	2
+156 cat
+157 assign
+158 pop
+159 l_pushi	0
+161 ret
+162 ret0
+function ptr_to
+000 l_pusha	0
+002 l_pushi	0
+004 int
+006 assign
+007 pop
+008 l_pushi	0
+010 pushd	0
+012 lte
+013 jz		018
+015 pushs	""
+017 ret
+018 l_pusha	1
+020 pushs	"pointer to"
+022 assign
+023 pop
+024 l_pusha	0
+026 post_dec
+027 pop
+028 jmp		039
+030 l_pusha	1
+032 l_pushi	1
+034 pushs	" pointer to"
+036 cat
+037 assign
+038 pop
+039 l_pusha	0
+041 post_dec
+042 jnz		030
+044 l_pushi	1
+046 ret
+047 ret0
+function gobble
+000 pushc	/^ /
+002 pushc	repl	""
+004 pusha	line
+006 sub
+008 pop
+009 pushi	line
+011 pushs	"^"
+013 pushs	"("
+015 cat
+016 l_pushi	0
+018 cat
+019 pushs	")"
+021 cat
+022 match
+024 pop
+025 l_pusha	1
+027 pushi	line
+029 pushd	1
+031 pushi	RLENGTH
+033 pushint	3
+035 substr
+037 assign
+038 pop
+039 pusha	line
+041 pushi	line
+043 pushi	RLENGTH
+045 pushd	1
+047 add
+048 pushint	2
+050 substr
+052 assign
+053 pop
+054 l_pushi	1
+056 ret
+057 ret0
+BEGIN
+000 pusha	id
+002 pushs	"[_A-Za-z][_A-Za-z0-9]*"
+004 assign
+005 pop
+006 pusha	funct_mark
+008 pushs	"\\([ \x09]*\\)"
+010 assign
+011 pop
+012 pusha	array_mark
+014 pushs	"\\[[ \x09]*[_A-Za-z0-9]*[ \x09]*\\]"
+016 assign
+017 pop
+018 pusha	type0
+020 pushs	"int|char|short|long|double|float|void"
+022 assign
+023 pop
+024 pusha	type1
+026 pushs	"[_A-Z][_A-Z0-9]*"
+028 assign
+029 pop
+030 pusha	type2
+032 pushs	"[_A-Za-z][_A-Za-z0-9]*_t"
+034 assign
+035 pop
+036 pusha	types
+038 pushs	"("
+040 pushi	type0
+042 cat
+043 pushs	"|"
+045 cat
+046 pushi	type1
+048 cat
+049 pushs	"|"
+051 cat
+052 pushi	type2
+054 cat
+055 pushs	")"
+057 cat
+058 assign
+059 pop
+060 jmain
+MAIN
+000 omain
+001 pushc	/\/\\*([^*]|\\*[^\/])*(\\*\/|$)/
+003 pushc	repl	" "
+005 f_pusha	$0
+007 gsub
+009 pop
+010 pushc	/[ \\t]+/
+012 pushc	repl	" "
+014 f_pusha	$0
+016 gsub
+018 pop
+019 pusha	line
+021 pushi	$0
+023 assign
+024 pop
+025 pusha	scope
+027 pushs	"extern|static"
+029 call	gobble	1
+032 assign
+033 pop
+034 pusha	type
+036 pushs	"(struct|union|enum) "
+038 call	gobble	1
+041 assign
+042 jz		058
+044 pusha	type
+046 pushi	type
+048 pushi	id
+050 call	gobble	1
+053 cat
+054 assign
+055 pop
+056 jmp		073
+058 pusha	type
+060 pushs	"(un)?signed "
+062 call	gobble	1
+065 pushi	types
+067 call	gobble	1
+070 cat
+071 assign
+072 pop
+073 pushi	type
+075 not
+076 jz		079
+078 next
+079 pusha	x
+081 call	decl	0
+084 assign
+085 test
+086 ljz		094
+088 pushs	";"
+090 call	gobble	1
+093 test
+094 jz		142
+096 pusha	x
+098 pushi	x
+100 pushs	" "
+102 cat
+103 pushi	type
+105 cat
+106 assign
+107 pop
+108 pushi	scope
+110 jz		127
+112 pusha	x
+114 pushi	x
+116 pushs	" ("
+118 cat
+119 pushi	scope
+121 cat
+122 pushs	")"
+124 cat
+125 assign
+126 pop
+127 pushc	/  +/
+129 pushc	repl	" "
+131 pusha	x
+133 gsub
+135 pop
+136 pushi	x
+138 pushint	1
+140 print
+142 ol_gl

@@ -1,0 +1,1083 @@
+function strftime_awk
+000 l_pushi	0
+002 pushd	0
+004 lt
+005 jz		010
+007 pushs	"0000-00-00 00:00:00.000000"
+009 ret
+010 l_pusha	1
+012 l_pushi	0
+014 assign
+015 pop
+016 l_pusha	7
+018 l_pushi	1
+020 pushd	60
+022 mod
+023 assign
+024 pop
+025 l_pusha	1
+027 l_pushi	7
+029 sub_asg
+030 pop
+031 l_pusha	1
+033 pushd	60
+035 div_asg
+036 pop
+037 l_pusha	6
+039 l_pushi	1
+041 pushd	60
+043 mod
+044 assign
+045 pop
+046 l_pusha	1
+048 l_pushi	6
+050 sub_asg
+051 pop
+052 l_pusha	1
+054 pushd	60
+056 div_asg
+057 pop
+058 l_pusha	5
+060 l_pushi	1
+062 pushd	24
+064 mod
+065 assign
+066 pop
+067 l_pusha	1
+069 l_pushi	5
+071 sub_asg
+072 pop
+073 l_pusha	1
+075 pushd	24
+077 div_asg
+078 pop
+079 l_pusha	1
+081 pushd	2.44059e+06
+083 add_asg
+084 pop
+085 l_pusha	8
+087 l_pushi	1
+089 pushd	1.86722e+06
+091 sub
+092 pushd	36524.2
+094 div
+095 int
+097 assign
+098 pop
+099 l_pusha	8
+101 l_pushi	1
+103 pushd	1
+105 add
+106 l_pushi	8
+108 add
+109 l_pushi	8
+111 pushd	4
+113 div
+114 int
+116 sub
+117 assign
+118 pop
+119 l_pusha	9
+121 l_pushi	8
+123 pushd	1524
+125 add
+126 assign
+127 pop
+128 l_pusha	10
+130 l_pushi	9
+132 pushd	122.1
+134 sub
+135 pushd	365.25
+137 div
+138 int
+140 assign
+141 pop
+142 l_pusha	11
+144 pushd	365.25
+146 l_pushi	10
+148 mul
+149 int
+151 assign
+152 pop
+153 l_pusha	12
+155 l_pushi	9
+157 l_pushi	11
+159 sub
+160 pushd	30.6001
+162 div
+163 int
+165 assign
+166 pop
+167 l_pusha	4
+169 l_pushi	9
+171 l_pushi	11
+173 sub
+174 pushd	30.6001
+176 l_pushi	12
+178 mul
+179 int
+181 sub
+182 assign
+183 pop
+184 l_pusha	3
+186 l_pushi	12
+188 pushd	14
+190 lt
+191 jz		200
+193 l_pushi	12
+195 pushd	1
+197 sub
+198 jmp		205
+200 l_pushi	12
+202 pushd	13
+204 sub
+205 assign
+206 pop
+207 l_pusha	2
+209 l_pushi	3
+211 pushd	2
+213 gt
+214 jz		223
+216 l_pushi	10
+218 pushd	4716
+220 sub
+221 jmp		228
+223 l_pushi	10
+225 pushd	4715
+227 sub
+228 assign
+229 pop
+230 pushfm	%0.4lld"-"%0.2lld"-"%0.2lld" "%0.2lld":"%0.2lld":"%09.6f
+232 l_pushi	2
+234 l_pushi	3
+236 l_pushi	4
+238 l_pushi	5
+240 l_pushi	6
+242 l_pushi	7
+244 pushint	7
+246 sprintf
+248 ret
+249 ret0
+function mktime_awk
+000 l_pushi	0
+002 la_pusha	1
+004 pushc	/[ :-]/
+006 split
+008 pop
+009 pushd	1
+011 lae_pushi	1
+013 pushd	1970
+015 lt
+016 jz		022
+018 pushd	1
+020 uminus
+021 ret
+022 pushd	2
+024 lae_pushi	1
+026 pushd	2
+028 lte
+029 jz		045
+031 pushd	1
+033 lae_pusha	1
+035 post_dec
+036 pop
+037 pushd	2
+039 lae_pusha	1
+041 pushd	12
+043 add_asg
+044 pop
+045 l_pusha	2
+047 pushd	1
+049 lae_pushi	1
+051 pushd	100
+053 div
+054 int
+056 assign
+057 pop
+058 l_pusha	2
+060 pushd	2
+062 l_pushi	2
+064 sub
+065 l_pushi	2
+067 pushd	4
+069 div
+070 int
+072 add
+073 assign
+074 pop
+075 l_pusha	2
+077 pushd	365.25
+079 pushd	1
+081 lae_pushi	1
+083 mul
+084 int
+086 pushd	30.6001
+088 pushd	2
+090 lae_pushi	1
+092 pushd	1
+094 add
+095 mul
+096 int
+098 add
+099 pushd	3
+101 lae_pushi	1
+103 add
+104 l_pushi	2
+106 add
+107 pushd	719593
+109 sub
+110 assign
+111 pop
+112 l_pushi	2
+114 pushd	86400
+116 mul
+117 pushd	4
+119 lae_pushi	1
+121 pushd	3600
+123 mul
+124 add
+125 pushd	5
+127 lae_pushi	1
+129 pushd	60
+131 mul
+132 add
+133 pushd	6
+135 lae_pushi	1
+137 add
+138 ret
+139 ret0
+BEGIN
+000 pusha	errs
+002 pushd	0
+004 assign
+005 pop
+006 pushfm	"\nEPOCH (1 sec resolution):\n"
+008 pushint	1
+010 printf
+012 pusha	t
+014 pushd	0
+016 assign
+017 pop
+018 pusha	st
+020 pushi	t
+022 call	strftime_awk	1
+025 assign
+026 pop
+027 pushs	" date/time now is:"
+029 pushi	st
+031 pushint	2
+033 print
+035 pusha	t1
+037 pushi	st
+039 call	mktime_awk	1
+042 assign
+043 pop
+044 pushfm	" t="%.6f"\n strftime_awk() returned "%s"\n mktime_awk() returned "%.6f"\n"
+046 pushi	t
+048 pushi	st
+050 pushi	t1
+052 pushint	4
+054 printf
+056 pushi	t
+058 pushi	t1
+060 neq
+061 jz		073
+063 pusha	errs
+065 post_inc
+066 pop
+067 pushs	" Error: value from systime() and from mktime_awk() should be equal"
+069 pushint	1
+071 print
+073 pushi	st
+075 pushs	"1970-01-01 00:00:00.000000"
+077 neq
+078 jz		090
+080 pusha	errs
+082 post_inc
+083 pop
+084 pushs	" Error: date-time should be 1970-01-01 00:00:00.000000"
+086 pushint	1
+088 print
+090 pushfm	"\n2024-09-11 20:07:31.021 (1ms resolution):\n"
+092 pushint	1
+094 printf
+096 pusha	t
+098 pushd	1.72609e+09
+100 assign
+101 pop
+102 pusha	st
+104 pushi	t
+106 call	strftime_awk	1
+109 assign
+110 pop
+111 pushs	" date/time now is:"
+113 pushi	st
+115 pushint	2
+117 print
+119 pusha	t1
+121 pushi	st
+123 call	mktime_awk	1
+126 assign
+127 pop
+128 pushfm	" t="%.6f"\n strftime_awk() returned "%s"\n mktime_awk() returned "%.6f"\n"
+130 pushi	t
+132 pushi	st
+134 pushi	t1
+136 pushint	4
+138 printf
+140 pushi	t
+142 pushi	t1
+144 neq
+145 jz		157
+147 pusha	errs
+149 post_inc
+150 pop
+151 pushs	" Error: value from systime() and from mktime_awk() should be equal"
+153 pushint	1
+155 print
+157 pushi	st
+159 pushs	"2024-09-11 20:07:31.021000"
+161 neq
+162 jz		174
+164 pusha	errs
+166 post_inc
+167 pop
+168 pushs	" Error: date-time should be 2024-09-11 20:07:31.021000"
+170 pushint	1
+172 print
+174 pushfm	"\n2024-09-11 20:07:31.021234 (1us resolution):\n"
+176 pushint	1
+178 printf
+180 pusha	t
+182 pushd	1.72609e+09
+184 assign
+185 pop
+186 pusha	st
+188 pushi	t
+190 call	strftime_awk	1
+193 assign
+194 pop
+195 pushs	" date/time now is:"
+197 pushi	st
+199 pushint	2
+201 print
+203 pusha	t1
+205 pushi	st
+207 call	mktime_awk	1
+210 assign
+211 pop
+212 pushfm	" t="%.6f"\n strftime_awk() returned "%s"\n mktime_awk() returned "%.6f"\n"
+214 pushi	t
+216 pushi	st
+218 pushi	t1
+220 pushint	4
+222 printf
+224 pushi	t
+226 pushi	t1
+228 neq
+229 jz		241
+231 pusha	errs
+233 post_inc
+234 pop
+235 pushs	" Error: value from systime() and from mktime_awk() should be equal"
+237 pushint	1
+239 print
+241 pushi	st
+243 pushs	"2024-09-11 20:07:31.021234"
+245 neq
+246 jz		258
+248 pusha	errs
+250 post_inc
+251 pop
+252 pushs	" Error: date-time should be 2024-09-11 20:07:31.021234"
+254 pushint	1
+256 print
+258 pushfm	"\n"
+260 pushint	1
+262 printf
+264 pushs	"Testing strftime() built in function"
+266 pushint	1
+268 print
+270 pusha	local_tz
+272 pushs	"%Z"
+274 pushint	1
+276 strftime
+278 assign
+279 pop
+280 pusha	local_tz
+282 pushs	"%Z"
+284 pushint	1
+286 strftime
+288 pushd	1
+290 pushd	3
+292 pushint	3
+294 substr
+296 assign
+297 pop
+298 pushi	local_tz
+300 pushs	"GMT"
+302 eq
+303 jz		612
+305 pushs	" Local time zone =GMT"
+307 pushint	1
+309 pushs	"/dev/stderr"
+311 pushint	-1
+313 print
+315 pusha	st
+317 pushs	"%c %Z %S.%f"
+319 pushd	1.72609e+09
+321 pushd	0
+323 pushint	3
+325 strftime
+327 assign
+328 pop
+329 pusha	st_ok
+331 pushs	"Wed Sep 11 21:07:31 2024 GMT Summer Time 31.021234"
+333 assign
+334 pop
+335 pushi	st
+337 pushi	st_ok
+339 neq
+340 jz		358
+342 pusha	errs
+344 post_inc
+345 pop
+346 pushs	"Error 1 value from strftime()="
+348 pushi	st
+350 pushs	"not what was expected="
+352 pushi	st_ok
+354 pushint	4
+356 print
+358 pusha	st
+360 pushs	"%c %Z %S.%f"
+362 pushd	1.72609e+09
+364 pushint	2
+366 strftime
+368 assign
+369 pop
+370 pushi	st
+372 pushi	st_ok
+374 neq
+375 jz		393
+377 pusha	errs
+379 post_inc
+380 pop
+381 pushs	"Error 2 value from strftime()="
+383 pushi	st
+385 pushs	"not what was expected="
+387 pushi	st_ok
+389 pushint	4
+391 print
+393 pusha	st
+395 pushs	""
+397 pushd	1.72609e+09
+399 pushd	0
+401 pushint	3
+403 strftime
+405 assign
+406 pop
+407 pusha	st_ok
+409 pushs	"Wed Sep 11 21:07:31 GMT Summer Time 2024"
+411 assign
+412 pop
+413 pushi	st
+415 pushi	st_ok
+417 neq
+418 jz		436
+420 pusha	errs
+422 post_inc
+423 pop
+424 pushs	"Error 3 value from strftime()="
+426 pushi	st
+428 pushs	"not what was expected="
+430 pushi	st_ok
+432 pushint	4
+434 print
+436 pusha	st
+438 pushs	""
+440 pushd	1.72609e+09
+442 pushint	2
+444 strftime
+446 assign
+447 pop
+448 pushi	st
+450 pushi	st_ok
+452 neq
+453 jz		471
+455 pusha	errs
+457 post_inc
+458 pop
+459 pushs	"Error 4 value from strftime()="
+461 pushi	st
+463 pushs	"not what was expected="
+465 pushi	st_ok
+467 pushint	4
+469 print
+471 pusha	st
+473 pushs	""
+475 pushd	1.72609e+09
+477 pushd	1
+479 pushint	3
+481 strftime
+483 assign
+484 pop
+485 pusha	st_ok
+487 pushs	"Wed Sep 11 20:07:31 UTC 2024"
+489 assign
+490 pop
+491 pushi	st
+493 pushi	st_ok
+495 neq
+496 jz		514
+498 pusha	errs
+500 post_inc
+501 pop
+502 pushs	"Error 5 value from strftime()="
+504 pushi	st
+506 pushs	"not what was expected="
+508 pushi	st_ok
+510 pushint	4
+512 print
+514 pusha	st
+516 pushs	"%c %Z %S.%f"
+518 pushd	1.72609e+09
+520 pushd	1
+522 pushint	3
+524 strftime
+526 assign
+527 pop
+528 pusha	st_ok
+530 pushs	"Wed Sep 11 20:07:31 2024 UTC 31.021234"
+532 assign
+533 pop
+534 pushi	st
+536 pushi	st_ok
+538 neq
+539 jz		557
+541 pusha	errs
+543 post_inc
+544 pop
+545 pushs	"Error 6 value from strftime()="
+547 pushi	st
+549 pushs	"not what was expected="
+551 pushi	st_ok
+553 pushint	4
+555 print
+557 pusha	st
+559 pushs	"%c %Z %S.%f"
+561 pushd	1.72609e+09
+563 pushd	365
+565 pushd	24
+567 mul
+568 pushd	3600
+570 mul
+571 pushd	2
+573 div
+574 sub
+575 pushint	2
+577 strftime
+579 assign
+580 pop
+581 pusha	st_ok
+583 pushs	"Wed Mar 13 08:07:31 2024 GMT Standard Time 31.021234"
+585 assign
+586 pop
+587 pushi	st
+589 pushi	st_ok
+591 neq
+592 jz		610
+594 pusha	errs
+596 post_inc
+597 pop
+598 pushs	"Error 7 value from strftime()="
+600 pushi	st
+602 pushs	"not what was expected="
+604 pushi	st_ok
+606 pushint	4
+608 print
+610 jmp		708
+612 pushs	"Local time zone is"
+614 pushi	local_tz
+616 pushs	"which is not GMT so only able to test UTC time"
+618 pushint	3
+620 print
+622 pusha	st
+624 pushs	""
+626 pushd	1.72609e+09
+628 pushd	1
+630 pushint	3
+632 strftime
+634 assign
+635 pop
+636 pusha	st_ok
+638 pushs	"Wed Sep 11 20:07:31 UTC 2024"
+640 assign
+641 pop
+642 pushi	st
+644 pushi	st_ok
+646 neq
+647 jz		665
+649 pusha	errs
+651 post_inc
+652 pop
+653 pushs	"Error 5 value from strftime()="
+655 pushi	st
+657 pushs	"not what was expected="
+659 pushi	st_ok
+661 pushint	4
+663 print
+665 pusha	st
+667 pushs	"%c %Z %S.%f"
+669 pushd	1.72609e+09
+671 pushd	1
+673 pushint	3
+675 strftime
+677 assign
+678 pop
+679 pusha	st_ok
+681 pushs	"Wed Sep 11 20:07:31 2024 UTC 31.021234"
+683 assign
+684 pop
+685 pushi	st
+687 pushi	st_ok
+689 neq
+690 jz		708
+692 pusha	errs
+694 post_inc
+695 pop
+696 pushs	"Error 6 value from strftime()="
+698 pushi	st
+700 pushs	"not what was expected="
+702 pushi	st_ok
+704 pushint	4
+706 print
+708 pusha	t
+710 pushd	1.72609e+09
+712 pushd	365
+714 pushd	24
+716 mul
+717 pushd	3600
+719 mul
+720 pushd	2
+722 div
+723 sub
+724 assign
+725 pop
+726 pusha	st
+728 pushs	"%F %T.%f"
+730 pushi	t
+732 pushd	1
+734 pushint	3
+736 strftime
+738 assign
+739 pop
+740 pusha	sta
+742 pushi	t
+744 call	strftime_awk	1
+747 assign
+748 pop
+749 pushi	st
+751 pushi	sta
+753 neq
+754 jz		772
+756 pusha	errs
+758 post_inc
+759 pop
+760 pushs	"Error 10 value from strftime()="
+762 pushi	st
+764 pushs	"not what was expected from strftime_awk="
+766 pushi	sta
+768 pushint	4
+770 print
+772 pusha	t1
+774 pushi	st
+776 call	mktime_awk	1
+779 assign
+780 pop
+781 pushi	t
+783 pushi	t1
+785 neq
+786 jz		804
+788 pusha	errs
+790 post_inc
+791 pop
+792 pushs	" Error 11: value d from mktime_awk() ="
+794 pushi	t1
+796 pushs	"should be equal to"
+798 pushi	t
+800 pushint	4
+802 print
+804 pushs	"Testing mktime() built in function"
+806 pushint	1
+808 print
+810 pusha	st
+812 pushs	"%Y %m %d %H %M %S"
+814 pushi	t
+816 pushd	1
+818 pushint	3
+820 strftime
+822 assign
+823 pop
+824 pusha	t1
+826 pushi	st
+828 pushint	1
+830 mktime
+832 assign
+833 pop
+834 pushi	t
+836 int
+838 pushi	t1
+840 neq
+841 jz		859
+843 pusha	errs
+845 post_inc
+846 pop
+847 pushs	" Error 12: value d from built in mktime() ="
+849 pushi	t1
+851 pushs	"should be equal to"
+853 pushi	t
+855 pushint	4
+857 print
+859 pusha	st
+861 pushs	"%Y %m %d %H %M %S.%f"
+863 pushi	t
+865 pushd	1
+867 pushint	3
+869 strftime
+871 assign
+872 pop
+873 pusha	t1
+875 pushi	st
+877 pushint	1
+879 mktime
+881 assign
+882 pop
+883 pushi	t
+885 pushi	t1
+887 neq
+888 jz		906
+890 pusha	errs
+892 post_inc
+893 pop
+894 pushs	" Error 13: value d from built in mktime() ="
+896 pushi	t1
+898 pushs	"should be equal to"
+900 pushi	t
+902 pushint	4
+904 print
+906 pusha	t1
+908 pushi	st
+910 pushs	" -1"
+912 cat
+913 pushint	1
+915 mktime
+917 assign
+918 pop
+919 pushi	t
+921 pushi	t1
+923 neq
+924 jz		942
+926 pusha	errs
+928 post_inc
+929 pop
+930 pushs	" Error 14: value d from built in mktime() ="
+932 pushi	t1
+934 pushs	"should be equal to"
+936 pushi	t
+938 pushint	4
+940 print
+942 pusha	t1
+944 pushi	st
+946 pushs	" 0"
+948 cat
+949 pushint	1
+951 mktime
+953 assign
+954 pop
+955 pushi	t
+957 pushi	t1
+959 neq
+960 jz		978
+962 pusha	errs
+964 post_inc
+965 pop
+966 pushs	" Error 15: value d from built in mktime() ="
+968 pushi	t1
+970 pushs	"should be equal to"
+972 pushi	t
+974 pushint	4
+976 print
+978 pusha	t1
+980 pushi	st
+982 pushs	" 1"
+984 cat
+985 pushint	1
+987 mktime
+989 assign
+990 pop
+991 pushi	t
+993 pushi	t1
+995 pushd	3600
+997 add
+998 neq
+999 jz		1017
+1001 pusha	errs
+1003 post_inc
+1004 pop
+1005 pushs	" Error 16: value d from built in mktime() ="
+1007 pushi	t1
+1009 pushs	"should be equal to"
+1011 pushi	t
+1013 pushint	4
+1015 print
+1017 pusha	t1
+1019 pushi	st
+1021 pushs	"%Y %m %d %H %M %S.%f"
+1023 pushint	2
+1025 mktime
+1027 assign
+1028 pop
+1029 pushi	t
+1031 pushi	t1
+1033 neq
+1034 jz		1052
+1036 pusha	errs
+1038 post_inc
+1039 pop
+1040 pushs	" Error 17: value d from built in mktime() ="
+1042 pushi	t1
+1044 pushs	"should be equal to"
+1046 pushi	t
+1048 pushint	4
+1050 print
+1052 pusha	t1
+1054 pushi	st
+1056 pushs	"%Y %m %d %H %M %S"
+1058 pushint	2
+1060 mktime
+1062 assign
+1063 pop
+1064 pushd	1
+1066 uminus
+1067 pushi	t1
+1069 neq
+1070 jz		1089
+1072 pusha	errs
+1074 post_inc
+1075 pop
+1076 pushs	" Error 18: value d from built in mktime() ="
+1078 pushi	t1
+1080 pushs	"should be equal to"
+1082 pushd	1
+1084 uminus
+1085 pushint	4
+1087 print
+1089 pusha	st_ok
+1091 pushs	"Thu Jan 11 21:07:31 2024 GMT 31.021234"
+1093 assign
+1094 pop
+1095 pusha	t1
+1097 pushi	st_ok
+1099 pushs	"%c %Z %S.%f"
+1101 pushint	2
+1103 mktime
+1105 assign
+1106 pop
+1107 pusha	st
+1109 pushs	"%c %Z %S.%f"
+1111 pushi	t1
+1113 pushd	0
+1115 pushint	3
+1117 strftime
+1119 assign
+1120 pop
+1121 pushi	st
+1123 pushi	st_ok
+1125 neq
+1126 jz		1144
+1128 pusha	errs
+1130 post_inc
+1131 pop
+1132 pushs	" Error 19: strftime returned"
+1134 pushi	tt
+1136 pushs	"should be equal to"
+1138 pushi	st_ok
+1140 pushint	4
+1142 print
+1144 pusha	st_ok
+1146 pushs	"Wed Sep 11 21:07:31 2024 BST 31.021234"
+1148 assign
+1149 pop
+1150 pusha	t1
+1152 pushi	st_ok
+1154 pushs	"%c %Z %S.%f"
+1156 pushint	2
+1158 mktime
+1160 assign
+1161 pop
+1162 pusha	st
+1164 pushs	"%c %Z %S.%f"
+1166 pushi	t1
+1168 pushd	0
+1170 pushint	3
+1172 strftime
+1174 assign
+1175 pop
+1176 pushi	st
+1178 pushi	st_ok
+1180 neq
+1181 jz		1199
+1183 pusha	errs
+1185 post_inc
+1186 pop
+1187 pushs	" Error 20: strftime returned"
+1189 pushi	tt
+1191 pushs	"should be equal to"
+1193 pushi	st_ok
+1195 pushint	4
+1197 print
+1199 pusha	st_ok
+1201 pushs	"Thu Jan 11 21:07:31 2024 PST 31.021234"
+1203 assign
+1204 pop
+1205 pusha	t1
+1207 pushi	st_ok
+1209 pushs	"%c %Z %S.%f"
+1211 pushint	2
+1213 mktime
+1215 assign
+1216 pop
+1217 pusha	st
+1219 pushs	"%c %Z %S.%f"
+1221 pushi	t1
+1223 pushd	0
+1225 pushint	3
+1227 strftime
+1229 assign
+1230 pop
+1231 pushi	st
+1233 pushi	st_ok
+1235 neq
+1236 jz		1254
+1238 pusha	errs
+1240 post_inc
+1241 pop
+1242 pushs	" Error 20: strftime returned"
+1244 pushi	tt
+1246 pushs	"should be equal to"
+1248 pushi	st_ok
+1250 pushint	4
+1252 print
+1254 pusha	st_ok
+1256 pushs	"Wed Sep 11 21:07:31 2024 PST 31.021234"
+1258 assign
+1259 pop
+1260 pusha	t1
+1262 pushi	st_ok
+1264 pushs	"%c %Z %S.%f"
+1266 pushint	2
+1268 mktime
+1270 assign
+1271 pop
+1272 pusha	st
+1274 pushs	"%c %Z %S.%f"
+1276 pushi	t1
+1278 pushd	0
+1280 pushint	3
+1282 strftime
+1284 assign
+1285 pop
+1286 pushi	st
+1288 pushi	st_ok
+1290 neq
+1291 jz		1309
+1293 pusha	errs
+1295 post_inc
+1296 pop
+1297 pushs	" Error 20: strftime returned"
+1299 pushi	tt
+1301 pushs	"should be equal to"
+1303 pushi	st_ok
+1305 pushint	4
+1307 print
+1309 pusha	st_ok
+1311 pushs	"Thu Jan 11 21:07:31 2024 UTC 31.021234"
+1313 assign
+1314 pop
+1315 pusha	t1
+1317 pushi	st_ok
+1319 pushs	"%c %Z %S.%f"
+1321 pushint	2
+1323 mktime
+1325 assign
+1326 pop
+1327 pusha	st
+1329 pushs	"%c %Z %S.%f"
+1331 pushi	t1
+1333 pushd	0
+1335 pushint	3
+1337 strftime
+1339 assign
+1340 pop
+1341 pushi	st
+1343 pushi	st_ok
+1345 neq
+1346 jz		1364
+1348 pusha	errs
+1350 post_inc
+1351 pop
+1352 pushs	" Error 20: strftime returned"
+1354 pushi	tt
+1356 pushs	"should be equal to"
+1358 pushi	st_ok
+1360 pushint	4
+1362 print
+1364 pusha	st_ok
+1366 pushs	"Wed Sep 11 21:07:31 2024 UTC 31.021234"
+1368 assign
+1369 pop
+1370 pusha	t1
+1372 pushi	st_ok
+1374 pushs	"%c %Z %S.%f"
+1376 pushint	2
+1378 mktime
+1380 assign
+1381 pop
+1382 pusha	st
+1384 pushs	"%c %Z %S.%f"
+1386 pushi	t1
+1388 pushd	0
+1390 pushint	3
+1392 strftime
+1394 assign
+1395 pop
+1396 pushi	st
+1398 pushi	st_ok
+1400 neq
+1401 jz		1419
+1403 pusha	errs
+1405 post_inc
+1406 pop
+1407 pushs	" Error 20: strftime returned"
+1409 pushi	tt
+1411 pushs	"should be equal to"
+1413 pushi	st_ok
+1415 pushint	4
+1417 print
+1419 pushi	errs
+1421 pushd	0
+1423 eq
+1424 jz		1437
+1426 pushs	"All tests passed"
+1428 pushint	1
+1430 print
+1432 pushd	0
+1434 exit
+1435 jmp		1448
+1437 pushi	errs
+1439 pushs	"errors found"
+1441 pushint	2
+1443 print
+1445 pushd	1
+1447 exit
+1448 exit0

@@ -1,0 +1,4 @@
+wmawk2: sprintf.bawk: line 10: wrong number of arguments to sprintf, needs 2, has 1
+wmawk2: sprintf.bawk: line 12: wrong number of arguments to sprintf, needs 3, has 1
+wmawk2: sprintf.bawk: line 13: wrong number of arguments to sprintf, needs 3, has 2
+wmawk2: sprintf.bawk: line 15: wrong number of arguments to sprintf, needs 3, has 4

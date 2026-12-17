@@ -1,0 +1,14 @@
+END
+000 pushfm	%lld","%lld"\n"
+002 pushi	NR
+004 pushi	sum
+006 pushint	3
+008 printf
+010 exit0
+MAIN
+000 omain
+001 pusha	sum
+003 nf_pushi
+004 add_asg
+005 pop
+006 ol_gl_nr

@@ -1,0 +1,1558 @@
+function u8substr
+000 l_pusha	3
+002 pushd	1
+004 assign
+005 pop
+006 l_pusha	5
+008 pushd	1
+010 assign
+011 pop
+012 jmp		039
+014 l_pusha	6
+016 l_pushi	0
+018 l_pushi	3
+020 pushint	2
+022 substr
+024 call	lenu8chr	1
+027 assign
+028 pop
+029 l_pusha	3
+031 l_pushi	6
+033 add_asg
+034 pop
+035 l_pusha	5
+037 pre_inc
+038 pop
+039 l_pushi	3
+041 pushi/pi_load	s
+043 length
+045 lte
+046 test
+047 ljz		055
+049 l_pushi	5
+051 l_pushi	1
+053 lt
+054 test
+055 jnz		014
+057 l_pushi	2
+059 pushd	0
+061 add
+062 pushd	1
+064 lt
+065 jz		076
+067 l_pushi	0
+069 l_pushi	3
+071 pushint	2
+073 substr
+075 ret
+076 l_pusha	4
+078 l_pushi	3
+080 assign
+081 pop
+082 l_pusha	5
+084 pushd	1
+086 assign
+087 pop
+088 jmp		115
+090 l_pusha	6
+092 l_pushi	0
+094 l_pushi	4
+096 pushint	2
+098 substr
+100 call	lenu8chr	1
+103 assign
+104 pop
+105 l_pusha	4
+107 l_pushi	6
+109 add_asg
+110 pop
+111 l_pusha	5
+113 pre_inc
+114 pop
+115 l_pushi	4
+117 pushi/pi_load	s
+119 length
+121 lte
+122 test
+123 ljz		131
+125 l_pushi	5
+127 l_pushi	2
+129 lte
+130 test
+131 jnz		090
+133 l_pushi	0
+135 l_pushi	3
+137 l_pushi	4
+139 l_pushi	3
+141 sub
+142 pushint	3
+144 substr
+146 ret
+147 ret0
+function lenu8chr
+000 lpushi/lpi_load	lenu8chr 0
+002 length
+004 pushd	1
+006 lt
+007 jz		012
+009 pushd	0
+011 ret
+012 l_pushi	0
+014 call	ord	1
+017 pushd	128
+019 lt
+020 jz		025
+022 pushd	1
+024 ret
+025 l_pusha	1
+027 pushd	2
+029 assign
+030 pop
+031 jmp		075
+033 l_pusha	2
+035 l_pushi	0
+037 l_pushi	1
+039 pushd	1
+041 pushint	3
+043 substr
+045 ae_pushi	_ord_
+047 assign
+048 pop
+049 l_pushi	2
+051 pushd	192
+053 gte
+054 test
+055 ljnz	063
+057 l_pushi	2
+059 pushd	128
+061 lt
+062 test
+063 jz		071
+065 l_pushi	1
+067 pushd	1
+069 sub
+070 ret
+071 l_pusha	1
+073 pre_inc
+074 pop
+075 l_pushi	1
+077 lpushi/lpi_load	lenu8chr 0
+079 length
+081 lte
+082 jnz		033
+084 l_pushi	1
+086 pushd	1
+088 sub
+089 ret
+090 ret0
+function u8length
+000 l_pusha	3
+002 pushd	0
+004 assign
+005 pop
+006 pushs	" "
+008 a_pusha	_ord_
+010 a_test
+011 not
+012 jz		020
+014 pushs	""
+016 call	ord	1
+019 pop
+020 l_pusha	1
+022 pushd	1
+024 assign
+025 pop
+026 jmp		068
+028 l_pusha	2
+030 l_pushi	0
+032 l_pushi	1
+034 pushd	1
+036 pushint	3
+038 substr
+040 ae_pushi	_ord_
+042 assign
+043 pop
+044 l_pushi	2
+046 pushd	192
+048 gte
+049 test
+050 ljnz	058
+052 l_pushi	2
+054 pushd	128
+056 lt
+057 test
+058 jz		064
+060 l_pusha	3
+062 pre_inc
+063 pop
+064 l_pusha	1
+066 pre_inc
+067 pop
+068 l_pushi	1
+070 lpushi/lpi_load	u8length 0
+072 length
+074 lte
+075 jnz		028
+077 l_pushi	3
+079 ret
+080 ret0
+function chr
+000 pushfm	%c
+002 l_pushi	0
+004 pushd	0
+006 add
+007 pushint	2
+009 sprintf
+011 ret
+012 ret0
+function ord
+000 pushs	" "
+002 a_pusha	_ord_
+004 a_test
+005 not
+006 jz		050
+008 l_pusha	1
+010 pushd	0
+012 assign
+013 pop
+014 jmp		034
+016 pushfm	%c
+018 l_pushi	1
+020 pushint	2
+022 sprintf
+024 ae_pusha	_ord_
+026 l_pushi	1
+028 assign
+029 pop
+030 l_pusha	1
+032 post_inc
+033 pop
+034 l_pushi	1
+036 pushd	255
+038 lte
+039 jnz		016
+041 pushs	""
+043 ae_pusha	_ord_
+045 pushd	1
+047 uminus
+048 assign
+049 pop
+050 l_pushi	0
+052 pushd	1
+054 pushd	1
+056 pushint	3
+058 substr
+060 ae_pushi	_ord_
+062 ret
+063 ret0
+BEGIN
+000 pushs	"should print Dollar,Pound,Euro:$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac"
+002 pushint	1
+004 print
+006 pushs	"should print Dollar,Pound,Euro:$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac"
+008 pushint	1
+010 pushs	"out2-$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac.txt"
+012 pushint	-1
+014 print
+016 pushs	"type out2-$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac.txt"
+018 system
+020 pop
+021 pushs	"dir /B out2-$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac.*"
+023 system
+025 pop
+026 pushs	"type out2-$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac.txt"
+028 pusha	variable
+030 pushint	-4
+032 getline
+034 pop
+035 pushs	"output of pipe was:"
+037 pushi	variable
+039 pushint	2
+041 print
+043 pushs	"Command line arguments are:"
+045 pushint	1
+047 print
+049 pusha	j
+051 pushd	1
+053 assign
+054 pop
+055 jmp		073
+057 pushfm	" ARGV["%llu"]="%s"\n"
+059 pushi	j
+061 pushi	j
+063 ae_pushi	ARGV
+065 pushint	3
+067 printf
+069 pusha	j
+071 pre_inc
+072 pop
+073 pushi	j
+075 pushi	ARGC
+077 lt
+078 jnz		057
+080 pushs	"environment variable is:"
+082 pushint	1
+084 print
+086 pusha	i
+088 a_pusha	ENVIRON
+090 set_al	111
+092 pushi	i
+094 pushs	"wmawk2-env"
+096 eq
+097 jz		111
+099 pushfm	" ENVIRON["%s"]="%s"\n"
+101 pushi	i
+103 pushi	i
+105 ae_pushi	ENVIRON
+107 pushint	3
+109 printf
+111 aloop	092
+113 pop_al
+114 pusha	errs
+116 pushd	0
+118 assign
+119 pop
+120 pusha	n
+122 pushd	0
+124 assign
+125 pop
+126 jmp		144
+128 pusha	t
+130 pushi	t
+132 pushi	n
+134 call	chr	1
+137 cat
+138 assign
+139 pop
+140 pusha	n
+142 post_inc
+143 pop
+144 pushi	n
+146 pushd	256
+148 lt
+149 jnz		128
+151 pusha	n
+153 pushd	0
+155 assign
+156 pop
+157 jmp		230
+159 pushi	t
+161 pushi	n
+163 pushd	1
+165 add
+166 pushd	1
+168 pushint	3
+170 substr
+172 call	ord	1
+175 pushi	n
+177 neq
+178 jz		226
+180 pusha	errs
+182 post_inc
+183 pop
+184 pushfm	"Error at n="%llu" (0x"%llx") ord() returned "%llu" (0x"%llx")\n"
+186 pushi	n
+188 pushi	n
+190 pushi	t
+192 pushi	n
+194 pushd	1
+196 add
+197 pushd	1
+199 pushint	3
+201 substr
+203 call	ord	1
+206 pushi	t
+208 pushi	n
+210 pushd	1
+212 add
+213 pushd	1
+215 pushint	3
+217 substr
+219 call	ord	1
+222 pushint	5
+224 printf
+226 pusha	n
+228 pre_inc
+229 pop
+230 pushi	n
+232 pushd	256
+234 lt
+235 jnz		159
+237 pusha	var
+239 pushs	""
+241 assign
+242 pop
+243 pusha	ovar
+245 pushi	var
+247 call	ord	1
+250 assign
+251 pop
+252 pushfm	"ord(\""%s"\"="%lld" (0x"%llx") [ this is a zero length string ]\n"
+254 pushi	var
+256 pushi	ovar
+258 pushi	ovar
+260 pushint	4
+262 printf
+264 pushi	ovar
+266 pushd	1
+268 uminus
+269 neq
+270 jz		282
+272 pusha	errs
+274 post_inc
+275 pop
+276 pushfm	"   Above is incorrect!\n"
+278 pushint	1
+280 printf
+282 pusha	var
+284 pushs	"a"
+286 assign
+287 pop
+288 pusha	ovar
+290 pushi	var
+292 call	ord	1
+295 assign
+296 pop
+297 pushfm	"ord(\""%s"\"="%lld" (0x"%llx") : %c gives "%c"\n"
+299 pushi	var
+301 pushi	ovar
+303 pushi	ovar
+305 pushi	ovar
+307 pushint	5
+309 printf
+311 pushi	ovar
+313 pushd	97
+315 neq
+316 test
+317 ljnz	331
+319 pushfm	%c
+321 pushi	ovar
+323 pushint	2
+325 sprintf
+327 pushi	var
+329 neq
+330 test
+331 jz		343
+333 pusha	errs
+335 post_inc
+336 pop
+337 pushfm	"   Above is incorrect!\n"
+339 pushint	1
+341 printf
+343 pusha	var
+345 pushs	"Z"
+347 assign
+348 pop
+349 pusha	ovar
+351 pushi	var
+353 call	ord	1
+356 assign
+357 pop
+358 pushfm	"ord(\""%s"\"="%lld" (0x"%llx") : %c gives "%c"\n"
+360 pushi	var
+362 pushi	ovar
+364 pushi	ovar
+366 pushi	ovar
+368 pushint	5
+370 printf
+372 pushi	ovar
+374 pushd	90
+376 neq
+377 test
+378 ljnz	392
+380 pushfm	%c
+382 pushi	ovar
+384 pushint	2
+386 sprintf
+388 pushi	var
+390 neq
+391 test
+392 jz		404
+394 pusha	errs
+396 post_inc
+397 pop
+398 pushfm	"   Above is incorrect!\n"
+400 pushint	1
+402 printf
+404 pusha	var
+406 pushs	"0"
+408 assign
+409 pop
+410 pusha	ovar
+412 pushi	var
+414 call	ord	1
+417 assign
+418 pop
+419 pushfm	"ord(\""%s"\"="%lld" (0x"%llx") : %c gives "%c"\n"
+421 pushi	var
+423 pushi	ovar
+425 pushi	ovar
+427 pushi	ovar
+429 pushint	5
+431 printf
+433 pushi	ovar
+435 pushd	48
+437 neq
+438 test
+439 ljnz	453
+441 pushfm	%c
+443 pushi	ovar
+445 pushint	2
+447 sprintf
+449 pushi	var
+451 neq
+452 test
+453 jz		465
+455 pusha	errs
+457 post_inc
+458 pop
+459 pushfm	"   Above is incorrect!\n"
+461 pushint	1
+463 printf
+465 pusha	var
+467 pushs	"9"
+469 assign
+470 pop
+471 pusha	ovar
+473 pushi	var
+475 call	ord	1
+478 assign
+479 pop
+480 pushfm	"ord(\""%s"\"="%lld" (0x"%llx") : %c gives "%c"\n"
+482 pushi	var
+484 pushi	ovar
+486 pushi	ovar
+488 pushi	ovar
+490 pushint	5
+492 printf
+494 pushi	ovar
+496 pushd	57
+498 neq
+499 test
+500 ljnz	514
+502 pushfm	%c
+504 pushi	ovar
+506 pushint	2
+508 sprintf
+510 pushi	var
+512 neq
+513 test
+514 jz		526
+516 pusha	errs
+518 post_inc
+519 pop
+520 pushfm	"   Above is incorrect!\n"
+522 pushint	1
+524 printf
+526 a_pusha	_ord_
+528 del_a
+529 pusha	s
+531 pushs	"1234"
+533 assign
+534 pop
+535 pushfm	"u8length(\""%s"\") returns "%lld", length(\""%s"\") returns "%lld"\n"
+537 pushi	s
+539 pushi	s
+541 call	u8length	1
+544 pushi	s
+546 pushi	s
+548 length
+550 pushint	5
+552 printf
+554 a_pusha	_ord_
+556 del_a
+557 pusha	i
+559 pushd	1
+561 assign
+562 pop
+563 pusha	cnt
+565 pushd	0
+567 assign
+568 pop
+569 jmp		677
+571 pusha	l
+573 pushi	s
+575 pushi	i
+577 pushint	2
+579 substr
+581 call	lenu8chr	1
+584 assign
+585 pop
+586 pusha	c
+588 pushi	s
+590 pushi	i
+592 pushi	l
+594 pushint	3
+596 substr
+598 assign
+599 pop
+600 pushfm	" Character "%lld" = \""%s"\" at index "%lld" length "%lld"\n"
+602 pusha	cnt
+604 pre_inc
+605 pushi	c
+607 pushi	i
+609 pushi	l
+611 pushint	5
+613 printf
+615 pushi	c
+617 pushi	s
+619 pushi	cnt
+621 pushd	1
+623 call	u8substr	3
+626 neq
+627 jz		652
+629 pusha	errs
+631 post_inc
+632 pop
+633 pushfm	" Error: lenu8char()[=\""%s"\"] and u8substr() [=\""%s"\"] disagree on the "%lld" character\n"
+635 pushi	c
+637 pushi	s
+639 pushi	cnt
+641 pushd	1
+643 call	u8substr	3
+646 pushi	cnt
+648 pushint	4
+650 printf
+652 pushi	l
+654 pushd	1
+656 neq
+657 jz		671
+659 pusha	errs
+661 post_inc
+662 pop
+663 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+665 pushi	l
+667 pushint	2
+669 printf
+671 pusha	i
+673 pushi	l
+675 add_asg
+676 pop
+677 pushi	i
+679 pushi	s
+681 length
+683 lte
+684 jnz		571
+686 pushi	cnt
+688 pushi	s
+690 call	u8length	1
+693 neq
+694 jz		713
+696 pusha	errs
+698 post_inc
+699 pop
+700 pushfm	"Error: number of characters from u8length="%lld" while number of characters from sum lenu8chr() is "%lld"\n"
+702 pushi	s
+704 call	u8length	1
+707 pushi	cnt
+709 pushint	3
+711 printf
+713 pusha	s
+715 pushs	"$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac123$\xffffffc2\xffffffa3\xffffffe2\xffffff82\xffffffac"
+717 assign
+718 pop
+719 pushfm	"u8length(\""%s"\") returns "%lld", length(\""%s"\") returns "%lld"\n"
+721 pushi	s
+723 pushi	s
+725 call	u8length	1
+728 pushi	s
+730 pushi	s
+732 length
+734 pushint	5
+736 printf
+738 pushi	s
+740 call	u8length	1
+743 pushd	9
+745 neq
+746 jz		765
+748 pusha	errs
+750 post_inc
+751 pop
+752 pushfm	"Error: expected utf8 length of \""%s"\" to be 9 (got "%lld")\n"
+754 pushi	s
+756 pushi	s
+758 call	u8length	1
+761 pushint	3
+763 printf
+765 pushi	s
+767 length
+769 pushd	15
+771 neq
+772 jz		790
+774 pusha	errs
+776 post_inc
+777 pop
+778 pushfm	"Error: expected (byte) length() of \""%s"\" to be 15 (got "%lld")\n"
+780 pushi	s
+782 pushi	s
+784 length
+786 pushint	3
+788 printf
+790 pushi	s
+792 length
+794 pushd	9
+796 eq
+797 jz		811
+799 pusha	errs
+801 post_inc
+802 pop
+803 pushfm	"  it appears that length(\""%s"\") has returned the number of utf8 characters not the number of bytes\n"
+805 pushi	s
+807 pushint	2
+809 printf
+811 pusha	i
+813 pushd	1
+815 assign
+816 pop
+817 pusha	cnt
+819 pushd	0
+821 assign
+822 pop
+823 jmp		1416
+825 pusha	l
+827 pushi	s
+829 pushi	i
+831 pushint	2
+833 substr
+835 call	lenu8chr	1
+838 assign
+839 pop
+840 pusha	c
+842 pushi	s
+844 pushi	i
+846 pushi	l
+848 pushint	3
+850 substr
+852 assign
+853 pop
+854 pushfm	" Character "%lld" = \""%s"\" at index "%lld" length "%lld"\n"
+856 pusha	cnt
+858 pre_inc
+859 pushi	c
+861 pushi	i
+863 pushi	l
+865 pushint	5
+867 printf
+869 pushi	c
+871 pushi	s
+873 pushi	cnt
+875 pushd	1
+877 call	u8substr	3
+880 neq
+881 jz		906
+883 pusha	errs
+885 post_inc
+886 pop
+887 pushfm	"Error: lenu8char()[=\""%s"\"] and u8substr() [=\""%s"\"] disagree on the "%lld" character\n"
+889 pushi	c
+891 pushi	s
+893 pushi	cnt
+895 pushd	1
+897 call	u8substr	3
+900 pushi	cnt
+902 pushint	4
+904 printf
+906 pushi	cnt
+908 pushd	1
+910 eq
+911 test
+912 ljz		920
+914 pushi	l
+916 pushd	1
+918 neq
+919 test
+920 jz		934
+922 pusha	errs
+924 post_inc
+925 pop
+926 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+928 pushi	l
+930 pushint	2
+932 printf
+934 pushi	cnt
+936 pushd	1
+938 eq
+939 test
+940 ljz		948
+942 pushi	c
+944 pushs	"$"
+946 neq
+947 test
+948 jz		962
+950 pusha	errs
+952 post_inc
+953 pop
+954 pushfm	" Error: character is wrong got "%s" should be $\n"
+956 pushi	c
+958 pushint	2
+960 printf
+962 pushi	cnt
+964 pushd	2
+966 eq
+967 test
+968 ljz		976
+970 pushi	l
+972 pushd	2
+974 neq
+975 test
+976 jz		990
+978 pusha	errs
+980 post_inc
+981 pop
+982 pushfm	" Error: length is wrong got "%lld" should be 2\n"
+984 pushi	l
+986 pushint	2
+988 printf
+990 pushi	cnt
+992 pushd	2
+994 eq
+995 test
+996 ljz		1004
+998 pushi	c
+1000 pushs	"\xffffffc2\xffffffa3"
+1002 neq
+1003 test
+1004 jz		1018
+1006 pusha	errs
+1008 post_inc
+1009 pop
+1010 pushfm	" Error: character is wrong got "%s" should be \xffffffc2\xffffffa3\n"
+1012 pushi	c
+1014 pushint	2
+1016 printf
+1018 pushi	cnt
+1020 pushd	3
+1022 eq
+1023 test
+1024 ljz		1032
+1026 pushi	l
+1028 pushd	3
+1030 neq
+1031 test
+1032 jz		1046
+1034 pusha	errs
+1036 post_inc
+1037 pop
+1038 pushfm	" Error: length is wrong got "%lld" should be 3\n"
+1040 pushi	l
+1042 pushint	2
+1044 printf
+1046 pushi	cnt
+1048 pushd	3
+1050 eq
+1051 test
+1052 ljz		1060
+1054 pushi	c
+1056 pushs	"\xffffffe2\xffffff82\xffffffac"
+1058 neq
+1059 test
+1060 jz		1074
+1062 pusha	errs
+1064 post_inc
+1065 pop
+1066 pushfm	" Error: character is wrong got "%s" should be \xffffffe2\xffffff82\xffffffac\n"
+1068 pushi	c
+1070 pushint	2
+1072 printf
+1074 pushi	cnt
+1076 pushd	4
+1078 eq
+1079 test
+1080 ljz		1088
+1082 pushi	l
+1084 pushd	1
+1086 neq
+1087 test
+1088 jz		1102
+1090 pusha	errs
+1092 post_inc
+1093 pop
+1094 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+1096 pushi	l
+1098 pushint	2
+1100 printf
+1102 pushi	cnt
+1104 pushd	4
+1106 eq
+1107 test
+1108 ljz		1116
+1110 pushi	c
+1112 pushs	"1"
+1114 neq
+1115 test
+1116 jz		1130
+1118 pusha	errs
+1120 post_inc
+1121 pop
+1122 pushfm	" Error: character is wrong got "%s" should be 1\n"
+1124 pushi	c
+1126 pushint	2
+1128 printf
+1130 pushi	cnt
+1132 pushd	5
+1134 eq
+1135 test
+1136 ljz		1144
+1138 pushi	l
+1140 pushd	1
+1142 neq
+1143 test
+1144 jz		1158
+1146 pusha	errs
+1148 post_inc
+1149 pop
+1150 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+1152 pushi	l
+1154 pushint	2
+1156 printf
+1158 pushi	cnt
+1160 pushd	5
+1162 eq
+1163 test
+1164 ljz		1172
+1166 pushi	c
+1168 pushs	"2"
+1170 neq
+1171 test
+1172 jz		1186
+1174 pusha	errs
+1176 post_inc
+1177 pop
+1178 pushfm	" Error: character is wrong got "%s" should be 2\n"
+1180 pushi	c
+1182 pushint	2
+1184 printf
+1186 pushi	cnt
+1188 pushd	6
+1190 eq
+1191 test
+1192 ljz		1200
+1194 pushi	l
+1196 pushd	1
+1198 neq
+1199 test
+1200 jz		1214
+1202 pusha	errs
+1204 post_inc
+1205 pop
+1206 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+1208 pushi	l
+1210 pushint	2
+1212 printf
+1214 pushi	cnt
+1216 pushd	6
+1218 eq
+1219 test
+1220 ljz		1228
+1222 pushi	c
+1224 pushs	"3"
+1226 neq
+1227 test
+1228 jz		1242
+1230 pusha	errs
+1232 post_inc
+1233 pop
+1234 pushfm	" Error: character is wrong got "%s" should be 3\n"
+1236 pushi	c
+1238 pushint	2
+1240 printf
+1242 pushi	cnt
+1244 pushd	7
+1246 eq
+1247 test
+1248 ljz		1256
+1250 pushi	l
+1252 pushd	1
+1254 neq
+1255 test
+1256 jz		1270
+1258 pusha	errs
+1260 post_inc
+1261 pop
+1262 pushfm	" Error: length is wrong got "%lld" should be 1\n"
+1264 pushi	l
+1266 pushint	2
+1268 printf
+1270 pushi	cnt
+1272 pushd	7
+1274 eq
+1275 test
+1276 ljz		1284
+1278 pushi	c
+1280 pushs	"$"
+1282 neq
+1283 test
+1284 jz		1298
+1286 pusha	errs
+1288 post_inc
+1289 pop
+1290 pushfm	" Error: character is wrong got "%s" should be $\n"
+1292 pushi	c
+1294 pushint	2
+1296 printf
+1298 pushi	cnt
+1300 pushd	8
+1302 eq
+1303 test
+1304 ljz		1312
+1306 pushi	l
+1308 pushd	2
+1310 neq
+1311 test
+1312 jz		1326
+1314 pusha	errs
+1316 post_inc
+1317 pop
+1318 pushfm	" Error: length is wrong got "%lld" should be 2\n"
+1320 pushi	l
+1322 pushint	2
+1324 printf
+1326 pushi	cnt
+1328 pushd	8
+1330 eq
+1331 test
+1332 ljz		1340
+1334 pushi	c
+1336 pushs	"\xffffffc2\xffffffa3"
+1338 neq
+1339 test
+1340 jz		1354
+1342 pusha	errs
+1344 post_inc
+1345 pop
+1346 pushfm	" Error: character is wrong got "%s" should be \xffffffc2\xffffffa3\n"
+1348 pushi	c
+1350 pushint	2
+1352 printf
+1354 pushi	cnt
+1356 pushd	9
+1358 eq
+1359 test
+1360 ljz		1368
+1362 pushi	l
+1364 pushd	3
+1366 neq
+1367 test
+1368 jz		1382
+1370 pusha	errs
+1372 post_inc
+1373 pop
+1374 pushfm	" Error: length is wrong got "%lld" should be 3\n"
+1376 pushi	l
+1378 pushint	2
+1380 printf
+1382 pushi	cnt
+1384 pushd	9
+1386 eq
+1387 test
+1388 ljz		1396
+1390 pushi	c
+1392 pushs	"\xffffffe2\xffffff82\xffffffac"
+1394 neq
+1395 test
+1396 jz		1410
+1398 pusha	errs
+1400 post_inc
+1401 pop
+1402 pushfm	" Error: character is wrong got "%s" should be \xffffffe2\xffffff82\xffffffac\n"
+1404 pushi	c
+1406 pushint	2
+1408 printf
+1410 pusha	i
+1412 pushi	l
+1414 add_asg
+1415 pop
+1416 pushi	i
+1418 pushi	s
+1420 length
+1422 lte
+1423 jnz		825
+1425 pushi	cnt
+1427 pushi	s
+1429 call	u8length	1
+1432 neq
+1433 jz		1452
+1435 pusha	errs
+1437 post_inc
+1438 pop
+1439 pushfm	"Error: number of characters from u8length="%lld" while number of characters from sum lenu8chr() is "%lld"\n"
+1441 pushi	s
+1443 call	u8length	1
+1446 pushi	cnt
+1448 pushint	3
+1450 printf
+1452 pusha	s
+1454 pushs	"\xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1\xffffffe1\xffffffb6\xffffff89\xffffffc3\xffffffab\xffffffe1\xffffffb6\xffffff86"
+1456 assign
+1457 pop
+1458 pushfm	"u8length(\""%s"\") returns "%lld", length(\""%s"\") returns "%lld"\n"
+1460 pushi	s
+1462 pushi	s
+1464 call	u8length	1
+1467 pushi	s
+1469 pushi	s
+1471 length
+1473 pushint	5
+1475 printf
+1477 pushi	s
+1479 call	u8length	1
+1482 pushd	5
+1484 neq
+1485 jz		1504
+1487 pusha	errs
+1489 post_inc
+1490 pop
+1491 pushfm	"Error: expected utf8 length of \""%s"\" to be 5 (got "%lld")\n"
+1493 pushi	s
+1495 pushi	s
+1497 call	u8length	1
+1500 pushint	3
+1502 printf
+1504 pushi	s
+1506 length
+1508 pushd	13
+1510 neq
+1511 jz		1529
+1513 pusha	errs
+1515 post_inc
+1516 pop
+1517 pushfm	"Error: expected (byte) length() of \""%s"\" to be 13 (got "%lld")\n"
+1519 pushi	s
+1521 pushi	s
+1523 length
+1525 pushint	3
+1527 printf
+1529 pushi	s
+1531 length
+1533 pushd	5
+1535 eq
+1536 jz		1550
+1538 pusha	errs
+1540 post_inc
+1541 pop
+1542 pushfm	"  it appears that length(\""%s"\") has returned the number of utf8 characters not the number of bytes\n"
+1544 pushi	s
+1546 pushint	2
+1548 printf
+1550 pusha	i
+1552 pushd	1
+1554 assign
+1555 pop
+1556 pusha	cnt
+1558 pushd	0
+1560 assign
+1561 pop
+1562 jmp		1651
+1564 pusha	l
+1566 pushi	s
+1568 pushi	i
+1570 pushint	2
+1572 substr
+1574 call	lenu8chr	1
+1577 assign
+1578 pop
+1579 pusha	c
+1581 pushi	s
+1583 pushi	i
+1585 pushi	l
+1587 pushint	3
+1589 substr
+1591 assign
+1592 pop
+1593 pushfm	" Character "%lld" = \""%s"\" at index "%lld" length "%lld"\n"
+1595 pusha	cnt
+1597 pre_inc
+1598 pushi	c
+1600 pushi	i
+1602 pushi	l
+1604 pushint	5
+1606 printf
+1608 pushi	c
+1610 pushi	s
+1612 pushi	cnt
+1614 pushd	1
+1616 call	u8substr	3
+1619 neq
+1620 jz		1645
+1622 pusha	errs
+1624 post_inc
+1625 pop
+1626 pushfm	"Error: lenu8char()[=\""%s"\"] and u8substr() [=\""%s"\"] disagree on the "%lld" character\n"
+1628 pushi	c
+1630 pushi	s
+1632 pushi	cnt
+1634 pushd	1
+1636 call	u8substr	3
+1639 pushi	cnt
+1641 pushint	4
+1643 printf
+1645 pusha	i
+1647 pushi	l
+1649 add_asg
+1650 pop
+1651 pushi	i
+1653 pushi	s
+1655 length
+1657 lte
+1658 jnz		1564
+1660 pushi	cnt
+1662 pushi	s
+1664 call	u8length	1
+1667 neq
+1668 jz		1687
+1670 pusha	errs
+1672 post_inc
+1673 pop
+1674 pushfm	"Error: number of characters from u8length="%lld" while number of characters from sum lenu8chr() is "%lld"\n"
+1676 pushi	s
+1678 call	u8length	1
+1681 pushi	cnt
+1683 pushint	3
+1685 printf
+1687 pusha	s
+1689 pushs	""
+1691 assign
+1692 pop
+1693 pushfm	"u8length(\""%s"\") returns "%lld", length(\""%s"\") returns "%lld", lenu8chr(\""%s"\") returns "%lld" \n"
+1695 pushi	s
+1697 pushi	s
+1699 call	u8length	1
+1702 pushi	s
+1704 pushi	s
+1706 length
+1708 pushi	s
+1710 pushi	s
+1712 call	lenu8chr	1
+1715 pushint	7
+1717 printf
+1719 pushi	s
+1721 call	u8length	1
+1724 pushd	0
+1726 neq
+1727 jz		1733
+1729 pusha	errs
+1731 post_inc
+1732 pop
+1733 pushi	s
+1735 length
+1737 pushd	0
+1739 neq
+1740 jz		1746
+1742 pusha	errs
+1744 post_inc
+1745 pop
+1746 pushi	s
+1748 call	lenu8chr	1
+1751 pushd	0
+1753 neq
+1754 jz		1760
+1756 pusha	errs
+1758 post_inc
+1759 pop
+1760 pusha	i
+1762 pushd	1
+1764 assign
+1765 pop
+1766 pusha	cnt
+1768 pushd	0
+1770 assign
+1771 pop
+1772 jmp		1861
+1774 pusha	l
+1776 pushi	s
+1778 pushi	i
+1780 pushint	2
+1782 substr
+1784 call	lenu8chr	1
+1787 assign
+1788 pop
+1789 pusha	c
+1791 pushi	s
+1793 pushi	i
+1795 pushi	l
+1797 pushint	3
+1799 substr
+1801 assign
+1802 pop
+1803 pushfm	" Character "%lld" = \""%s"\" at index "%lld" length "%lld"\n"
+1805 pusha	cnt
+1807 pre_inc
+1808 pushi	c
+1810 pushi	i
+1812 pushi	l
+1814 pushint	5
+1816 printf
+1818 pushi	c
+1820 pushi	s
+1822 pushi	cnt
+1824 pushd	1
+1826 call	u8substr	3
+1829 neq
+1830 jz		1855
+1832 pusha	errs
+1834 post_inc
+1835 pop
+1836 pushfm	"Error: lenu8char()[=\""%s"\"] and u8substr() [=\""%s"\"] disagree on the "%lld" character\n"
+1838 pushi	c
+1840 pushi	s
+1842 pushi	cnt
+1844 pushd	1
+1846 call	u8substr	3
+1849 pushi	cnt
+1851 pushint	4
+1853 printf
+1855 pusha	i
+1857 pushi	l
+1859 add_asg
+1860 pop
+1861 pushi	i
+1863 pushi	s
+1865 length
+1867 lte
+1868 jnz		1774
+1870 pushi	cnt
+1872 pushi	s
+1874 call	u8length	1
+1877 neq
+1878 jz		1897
+1880 pusha	errs
+1882 post_inc
+1883 pop
+1884 pushfm	"Error: number of characters from u8length="%lld" while number of characters from sum lenu8chr() is "%lld"\n"
+1886 pushi	s
+1888 call	u8length	1
+1891 pushi	cnt
+1893 pushint	3
+1895 printf
+1897 pushfm	"length(15*35)="%lld" u8length(15*35)="%lld" : both are expected to be 3 as 15*35=525\n"
+1899 pushd	15
+1901 pushd	35
+1903 mul
+1904 length
+1906 pushd	15
+1908 pushd	35
+1910 mul
+1911 call	u8length	1
+1914 pushint	3
+1916 printf
+1918 pushd	15
+1920 pushd	35
+1922 mul
+1923 length
+1925 pushd	3
+1927 neq
+1928 jz		1934
+1930 pusha	errs
+1932 post_inc
+1933 pop
+1934 pushd	15
+1936 pushd	35
+1938 mul
+1939 call	u8length	1
+1942 pushd	3
+1944 neq
+1945 jz		1951
+1947 pusha	errs
+1949 post_inc
+1950 pop
+1951 pusha	s
+1953 pushs	"\xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1\xffffffe1\xffffffb6\xffffff89\xffffffc3\xffffffab\xffffffe1\xffffffb6\xffffff86"
+1955 assign
+1956 pop
+1957 pusha	us
+1959 pushd	0
+1961 assign
+1962 pop
+1963 jmp		2242
+1965 pushfm	"u8substr(\""%s"\",start="%lld") returns \""%s"\"\n"
+1967 pushi	s
+1969 pushi	us
+1971 pushi	s
+1973 pushi	us
+1975 call	u8substr	2
+1978 pushint	4
+1980 printf
+1982 pusha	ul
+1984 pushd	0
+1986 assign
+1987 pop
+1988 jmp		2222
+1990 pushfm	"u8substr(\""%s"\",start="%lld",length="%lld") returns \""%s"\"\n"
+1992 pushi	s
+1994 pushi	us
+1996 pushi	ul
+1998 pushi	s
+2000 pushi	us
+2002 pushi	ul
+2004 call	u8substr	3
+2007 pushint	5
+2009 printf
+2011 pushi	$0
+2013 length
+2015 pushd	2
+2017 eq
+2018 jz		2218
+2020 pushi	start
+2022 pushd	0
+2024 eq
+2025 test
+2026 ljz		2041
+2028 pushi	s
+2030 pushi	us
+2032 pushi	ul
+2034 call	u8substr	3
+2037 pushs	"\xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1"
+2039 neq
+2040 test
+2041 jz		2053
+2043 pusha	errs
+2045 post_inc
+2046 pop
+2047 pushfm	"  Error: should be \xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1\n"
+2049 pushint	1
+2051 printf
+2053 pushi	start
+2055 pushd	1
+2057 eq
+2058 test
+2059 ljz		2074
+2061 pushi	s
+2063 pushi	us
+2065 pushi	ul
+2067 call	u8substr	3
+2070 pushs	"\xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1"
+2072 neq
+2073 test
+2074 jz		2086
+2076 pusha	errs
+2078 post_inc
+2079 pop
+2080 pushfm	"  Error: should be \xffffffe1\xffffffb8\xffffffbc\xffffffc6\xffffffa1\n"
+2082 pushint	1
+2084 printf
+2086 pushi	start
+2088 pushd	2
+2090 eq
+2091 test
+2092 ljz		2107
+2094 pushi	s
+2096 pushi	us
+2098 pushi	ul
+2100 call	u8substr	3
+2103 pushs	"\xffffffc6\xffffffa1\xffffffe1\xffffffb6\xffffff89"
+2105 neq
+2106 test
+2107 jz		2119
+2109 pusha	errs
+2111 post_inc
+2112 pop
+2113 pushfm	"  Error: should be \xffffffc6\xffffffa1\xffffffe1\xffffffb6\xffffff89\n"
+2115 pushint	1
+2117 printf
+2119 pushi	start
+2121 pushd	3
+2123 eq
+2124 test
+2125 ljz		2140
+2127 pushi	s
+2129 pushi	us
+2131 pushi	ul
+2133 call	u8substr	3
+2136 pushs	"\xffffffe1\xffffffb6\xffffff89\xffffffc3\xffffffab"
+2138 neq
+2139 test
+2140 jz		2152
+2142 pusha	errs
+2144 post_inc
+2145 pop
+2146 pushfm	"  Error: should be \xffffffe1\xffffffb6\xffffff89\xffffffc3\xffffffab\n"
+2148 pushint	1
+2150 printf
+2152 pushi	start
+2154 pushd	4
+2156 eq
+2157 test
+2158 ljz		2173
+2160 pushi	s
+2162 pushi	us
+2164 pushi	ul
+2166 call	u8substr	3
+2169 pushs	"\xffffffc3\xffffffab\xffffffe1\xffffffb6\xffffff86"
+2171 neq
+2172 test
+2173 jz		2185
+2175 pusha	errs
+2177 post_inc
+2178 pop
+2179 pushfm	"  Error: should be \xffffffc3\xffffffab\xffffffe1\xffffffb6\xffffff86\n"
+2181 pushint	1
+2183 printf
+2185 pushi	start
+2187 pushd	5
+2189 eq
+2190 test
+2191 ljz		2206
+2193 pushi	s
+2195 pushi	us
+2197 pushi	ul
+2199 call	u8substr	3
+2202 pushs	"\xffffffe1\xffffffb6\xffffff86"
+2204 neq
+2205 test
+2206 jz		2218
+2208 pusha	errs
+2210 post_inc
+2211 pop
+2212 pushfm	"  Error: should be \xffffffe1\xffffffb6\xffffff86\n"
+2214 pushint	1
+2216 printf
+2218 pusha	ul
+2220 pre_inc
+2221 pop
+2222 pushi	ul
+2224 pushi	s
+2226 call	u8length	1
+2229 pushi	us
+2231 sub
+2232 pushd	2
+2234 add
+2235 lte
+2236 jnz		1990
+2238 pusha	us
+2240 pre_inc
+2241 pop
+2242 pushi	us
+2244 pushi	s
+2246 call	u8length	1
+2249 pushd	1
+2251 add
+2252 lte
+2253 jnz		1965
+2255 pushi	errs
+2257 pushd	0
+2259 eq
+2260 jz		2283
+2262 pushfm	"  Unicode Test finished - no errors found\n"
+2264 pushint	1
+2266 pushs	"/dev/stderr"
+2268 pushint	-1
+2270 printf
+2272 pushfm	"Unicode Test finished - no errors found\n"
+2274 pushint	1
+2276 printf
+2278 pushd	0
+2280 exit
+2281 jmp		2306
+2283 pushfm	"  Unicode Test finished - "%lld" errors found in tests\n"
+2285 pushi	errs
+2287 pushint	2
+2289 pushs	"/dev/stderr"
+2291 pushint	-1
+2293 printf
+2295 pushfm	"Unicode Test finished -"%lld" errors found in tests\n"
+2297 pushi	errs
+2299 pushint	2
+2301 printf
+2303 pushd	1
+2305 exit
+2306 exit0

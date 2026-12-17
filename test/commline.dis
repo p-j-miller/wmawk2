@@ -1,0 +1,18 @@
+BEGIN
+000 pusha	i
+002 pushd	0
+004 assign
+005 pop
+006 jmp		020
+008 pushfm	"i="%lld"\n"
+010 pushi	i
+012 pushint	2
+014 printf
+016 pusha	i
+018 pre_inc
+019 pop
+020 pushi	i
+022 pushd	10
+024 lt
+025 jnz		008
+027 exit0

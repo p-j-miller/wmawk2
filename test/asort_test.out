@@ -1,0 +1,61 @@
+4 a: 3 5 7 9
+4 b:    
+4 a: 5 3 9 7
+4 b: 3 5 7 9
+4 a: cc ee gg ii
+4 b: 3 5 7 9
+4 a: ee cc ii gg
+4 b: cc ee gg ii
+4 a: 3 7 ee ii
+4 b: cc ee gg ii
+4 a: 3 7 ee ii
+4 b: cc ee gg ii
+4 a: ee 3 ii 7
+4 b: 3 7 ee ii
+b[1]=3
+b[2]=7
+b[3]=ee
+b[4]=ii
+a[1]=ee   b[1]=3
+a[2]=3    b[2]=7
+a[3]=ii   b[3]=ee
+a[4]=7    b[4]=ii
+
+Before sort:
+a[yyyy]=zzz
+a[jjjj]=aaa
+a[eeee]=fff
+a[aaaa]=bbb
+asort(a) returns 4
+a[1]=aaa
+a[2]=bbb
+a[3]=fff
+a[4]=zzz
+Before sort:
+a[yyyy]=zzz
+a[jjjj]=aaa
+a[eeee]=fff
+a[aaaa]=bbb
+asorti(a) returns 4
+a[1]=aaaa
+a[2]=eeee
+a[3]=jjjj
+a[4]=yyyy
+Before sort:
+a[yyyy]=zzz
+a[jjjj]=aaa
+a[eeee]=fff
+a[aaaa]=bbb
+asorti(a,b) returns 4
+a[yyyy]=zzz
+a[jjjj]=aaa
+a[eeee]=fff
+a[aaaa]=bbb
+b[1]=aaaa
+b[2]=eeee
+b[3]=jjjj
+b[4]=yyyy
+a[1]=       b[1]=aaaa
+a[2]=       b[2]=eeee
+a[3]=       b[3]=jjjj
+a[4]=       b[4]=yyyy

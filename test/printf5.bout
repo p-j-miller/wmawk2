@@ -1,0 +1,4 @@
+wmawk2: printf5.bawk: line 9: wrong number of arguments to printf, needs 2, has 1
+wmawk2: printf5.bawk: line 11: wrong number of arguments to printf, needs 3, has 1
+wmawk2: printf5.bawk: line 12: wrong number of arguments to printf, needs 3, has 2
+wmawk2: printf5.bawk: line 14: wrong number of arguments to printf, needs 3, has 4

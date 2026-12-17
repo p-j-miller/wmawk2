@@ -1,5 +1,6 @@
 	# Written by Peter Miller 7/5/2026
 	# this version for use in wmawk2test.bat only checks values that should be accurate between wmawk2 versions
+	# Updated 4/11/2026 to fix 2 minor issues found by wmawk2 v3 in printf format's
 	
 	# Copyright (c) 2026 Peter Miller
 	# Permission is hereby granted, free of charge, to any person obtaining a copy of
@@ -84,7 +85,7 @@ BEGIN { # test program from awk library -  execute as wmawk2 -f unicode.awk -f u
 	  if(length(s)!=15) 
 		{errs++;printf("Error: expected (byte) length() of \"%s\" to be 15 (got %d)\n", s,length(s)) }
 	  if(length(s)==9) 
-		{errs++;printf("  it appears that length(\"%s\") has returned the number of utf8 characters not the number of bytes\n")  }
+		{errs++;printf("  it appears that length(\"%s\") has returned the number of utf8 characters not the number of bytes\n",s)  }
 	  i=1; cnt=0
 	  while(i<=length(s))
 		{l=lenu8chr(substr(s,i)) # length of next character
@@ -120,7 +121,7 @@ BEGIN { # test program from awk library -  execute as wmawk2 -f unicode.awk -f u
 	  if(length(s)!=13) 
 		{errs++;printf("Error: expected (byte) length() of \"%s\" to be 13 (got %d)\n", s,length(s)) }
 	  if(length(s)==5) 
-		{errs++;printf("  it appears that length(\"%s\") has returned the number of utf8 characters not the number of bytes\n")  }	  
+		{errs++;printf("  it appears that length(\"%s\") has returned the number of utf8 characters not the number of bytes\n",s)  }	  
 	  i=1; cnt=0
 	  while(i<=length(s))
 		{l=lenu8chr(substr(s,i)) # length of next character

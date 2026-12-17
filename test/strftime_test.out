@@ -17,4 +17,6 @@ EPOCH (1 sec resolution):
  strftime_awk() returned 2024-09-11 20:07:31.021234
  mktime_awk() returned 1726085251.021234
 
+Testing strftime() built in function
+Testing mktime() built in function
 All tests passed

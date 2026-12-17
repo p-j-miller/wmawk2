@@ -1,0 +1,290 @@
+function num_word
+000 pushfm	%3lld" "%s
+002 l_pushi	0
+004 l_pushi	1
+006 pushint	3
+008 sprintf
+010 ret
+011 ret0
+function compare
+000 l_pusha	2
+002 l_pushi	0
+004 pushd	0
+006 add
+007 l_pushi	1
+009 pushd	0
+011 add
+012 sub
+013 assign
+014 pop
+015 l_pushi	2
+017 pushd	0
+019 eq
+020 jz		073
+022 l_pushi	0
+024 la_pusha	3
+026 pushi	@fs_shadow
+028 split
+030 pop
+031 l_pusha	0
+033 pushd	2
+035 lae_pushi	3
+037 assign
+038 pop
+039 l_pushi	1
+041 la_pusha	3
+043 pushi	@fs_shadow
+045 split
+047 pop
+048 l_pusha	1
+050 pushd	2
+052 lae_pushi	3
+054 assign
+055 pop
+056 l_pushi	1
+058 l_pushi	0
+060 lt
+061 jz		067
+063 pushd	1
+065 uminus
+066 ret
+067 l_pushi	0
+069 l_pushi	1
+071 lt
+072 ret
+073 l_pushi	2
+075 ret
+076 ret0
+function down_heap
+000 pushd	2
+002 l_pushi	0
+004 mul
+005 ae_pushi	heap
+007 pushd	2
+009 l_pushi	0
+011 mul
+012 pushd	1
+014 add
+015 ae_pushi	heap
+017 call	compare	2
+020 pushd	0
+022 lte
+023 jz		036
+025 l_pusha	1
+027 pushd	2
+029 l_pushi	0
+031 mul
+032 assign
+033 pop
+034 jmp		048
+036 l_pusha	1
+038 pushd	2
+040 l_pushi	0
+042 mul
+043 pushd	1
+045 add
+046 assign
+047 pop
+048 l_pushi	0
+050 ae_pushi	heap
+052 l_pushi	1
+054 ae_pushi	heap
+056 call	compare	2
+059 pushd	0
+061 lte
+062 jz		065
+064 ret0
+065 l_pusha	2
+067 l_pushi	1
+069 ae_pushi	heap
+071 assign
+072 pop
+073 l_pushi	1
+075 ae_pusha	heap
+077 l_pushi	0
+079 ae_pushi	heap
+081 assign
+082 pop
+083 l_pushi	0
+085 ae_pusha	heap
+087 l_pushi	2
+089 assign
+090 pop
+091 l_pusha	0
+093 l_pushi	1
+095 assign
+096 pop
+097 jmp		000
+099 ret0
+BEGIN
+000 f_pusha	RS
+002 pushs	"[^a-zA-Z]+"
+004 f_assign
+005 pop
+006 pusha	BIG
+008 pushs	"999999:"
+010 assign
+011 pop
+012 jmain
+END
+000 pushs	""
+002 a_pusha	cnt
+004 a_del
+005 pusha	j
+007 pushd	1
+009 assign
+010 pop
+011 pusha	i
+013 a_pusha	cnt
+015 set_al	047
+017 pushi	j
+019 ae_pusha	heap
+021 pushi	i
+023 ae_pushi	cnt
+025 pushi	i
+027 call	num_word	2
+030 assign
+031 pop
+032 pushi	i
+034 a_pusha	cnt
+036 a_del
+037 pusha	j
+039 pre_inc
+040 pushd	21
+042 eq
+043 jz		047
+045 jmp		049
+047 aloop	017
+049 pop_al
+050 pusha	i
+052 pushi	j
+054 assign
+055 pop
+056 jmp		070
+058 pushi	i
+060 ae_pusha	heap
+062 pushi	BIG
+064 assign
+065 pop
+066 pusha	i
+068 post_inc
+069 pop
+070 pushi	i
+072 pushd	43
+074 lt
+075 jnz		058
+077 pusha	h_empty
+079 pushi	j
+081 assign
+082 pop
+083 pusha	i
+085 pushi	h_empty
+087 pushd	1
+089 sub
+090 assign
+091 pop
+092 jmp		104
+094 pushi	i
+096 call	down_heap	1
+099 pop
+100 pusha	i
+102 post_dec
+103 pop
+104 pushi	i
+106 pushd	0
+108 gt
+109 jnz		094
+111 pusha	i
+113 a_pusha	cnt
+115 set_al	158
+117 pusha	j
+119 pushi	i
+121 ae_pushi	cnt
+123 pushi	i
+125 call	num_word	2
+128 assign
+129 pop
+130 pushi	j
+132 pushd	1
+134 ae_pushi	heap
+136 call	compare	2
+139 pushd	0
+141 gt
+142 jz		158
+144 pushd	1
+146 ae_pusha	heap
+148 pushi	j
+150 assign
+151 pop
+152 pushd	1
+154 call	down_heap	1
+157 pop
+158 aloop	117
+160 pop_al
+161 pusha	h_empty
+163 post_dec
+164 pop
+165 pusha	i
+167 pushd	20
+169 assign
+170 pop
+171 jmp		212
+173 pusha	i
+175 post_dec
+176 ae_pusha	buffer
+178 pushd	1
+180 ae_pushi	heap
+182 assign
+183 pop
+184 pushd	1
+186 ae_pusha	heap
+188 pushi	h_empty
+190 ae_pushi	heap
+192 assign
+193 pop
+194 pushi	h_empty
+196 ae_pusha	heap
+198 pushi	BIG
+200 assign
+201 pop
+202 pushd	1
+204 call	down_heap	1
+207 pop
+208 pusha	h_empty
+210 post_dec
+211 pop
+212 pushi	h_empty
+214 pushd	1
+216 gt
+217 jnz		173
+219 pusha	i
+221 post_dec
+222 ae_pusha	buffer
+224 pushd	1
+226 ae_pushi	heap
+228 assign
+229 pop
+230 pusha	j
+232 pushd	1
+234 assign
+235 pop
+236 jmp		250
+238 pushi	j
+240 ae_pushi	buffer
+242 pushint	1
+244 print
+246 pusha	j
+248 post_inc
+249 pop
+250 pushi	j
+252 pushd	20
+254 lte
+255 jnz		238
+257 exit0
+MAIN
+000 omain
+001 pushi	$0
+003 ae_pusha	cnt
+005 post_inc
+006 pop
+007 ol_gl

@@ -1,0 +1,1521 @@
+function init
+000 pushd	0
+002 ae_pusha	test_nos
+004 pushd	1.79769e+308
+006 uminus
+007 assign
+008 pop
+009 pushd	1
+011 ae_pusha	test_nos
+013 pushd	9.0072e+15
+015 uminus
+016 assign
+017 pop
+018 pushd	2
+020 ae_pusha	test_nos
+022 pushd	1e+07
+024 uminus
+025 assign
+026 pop
+027 pushd	3
+029 ae_pusha	test_nos
+031 pushd	1e+07
+033 uminus
+034 assign
+035 pop
+036 pushd	4
+038 ae_pusha	test_nos
+040 pushd	1
+042 uminus
+043 assign
+044 pop
+045 pushd	5
+047 ae_pusha	test_nos
+049 pushd	0
+051 assign
+052 pop
+053 pushd	6
+055 ae_pusha	test_nos
+057 pushd	1
+059 assign
+060 pop
+061 pushd	7
+063 ae_pusha	test_nos
+065 pushd	1e+08
+067 assign
+068 pop
+069 pushd	8
+071 ae_pusha	test_nos
+073 pushd	1e+08
+075 assign
+076 pop
+077 pushd	9
+079 ae_pusha	test_nos
+081 pushd	9.0072e+15
+083 assign
+084 pop
+085 pushd	10
+087 ae_pusha	test_nos
+089 pushd	1.79769e+308
+091 assign
+092 pop
+093 pushd	11
+095 ae_pusha	test_nos
+097 pushd	4.94066e-324
+099 assign
+100 pop
+101 pushd	12
+103 ae_pusha	test_nos
+105 pushd	2.22507e-308
+107 assign
+108 pop
+109 pushd	12
+111 ae_pusha	test_nos
+113 pushd	1
+115 pushd	2.22045e-16
+117 add
+118 assign
+119 pop
+120 pushd	13
+122 ae_pusha	test_nos
+124 pushd	4.94066e-324
+126 assign
+127 pop
+128 pushd	14
+130 ae_pusha	test_nos
+132 pushd	2.22507e-308
+134 assign
+135 pop
+136 pushd	15
+138 ae_pusha	test_nos
+140 pushd	1
+142 pushd	2.22045e-16
+144 add
+145 assign
+146 pop
+147 pushd	16
+149 ae_pusha	test_nos
+151 pushd	0.6
+153 assign
+154 pop
+155 pushd	17
+157 ae_pusha	test_nos
+159 pushd	0.997
+161 assign
+162 pop
+163 pushd	18
+165 ae_pusha	test_nos
+167 pushd	517.5
+169 assign
+170 pop
+171 pushd	19
+173 ae_pusha	test_nos
+175 pushd	67.6875
+177 assign
+178 pop
+179 pusha	max_test_nos
+181 pushd	19
+183 assign
+184 pop
+185 ret0
+function prand
+000 pushi	rand_value
+002 pushd	0
+004 lte
+005 jz		013
+007 pusha	rand_value
+009 pushd	2.14748e+09
+011 assign
+012 pop
+013 pusha	rand_value
+015 pushi	rand_value
+017 pushd	185852
+019 mul
+020 pushd	3.43597e+10
+022 mod
+023 int
+025 assign
+026 pop
+027 pushi	rand_value
+029 pushd	3.43597e+10
+031 div
+032 ret
+033 ret0
+BEGIN
+000 call	init	0
+003 pop
+004 pusha	start_t
+006 pushd	1
+008 pushint	1
+010 systime
+012 assign
+013 pop
+014 pusha	i
+016 pushd	0
+018 assign
+019 pop
+020 jmp		1714
+022 pushi	i
+024 pushd	100000
+026 mod
+027 pushd	0
+029 eq
+030 jz		042
+032 pushfm	"*"
+034 pushint	1
+036 pushs	"/dev/stderr"
+038 pushint	-1
+040 printf
+042 pusha	t
+044 pushi	i
+046 pushi	max_test_nos
+048 lte
+049 jz		057
+051 pushi	i
+053 ae_pushi	test_nos
+055 jmp		066
+057 call	prand	0
+060 pushd	2e+10
+062 mul
+063 pushd	1e+10
+065 sub
+066 assign
+067 pop
+068 pusha	c
+070 pushi	t
+072 pushs	""
+074 add
+075 assign
+076 pop
+077 pusha	sd
+079 pushfm	%lld
+081 pushi	t
+083 pushint	2
+085 sprintf
+087 assign
+088 pop
+089 pusha	su
+091 pushfm	%llu
+093 pushi	t
+095 pushint	2
+097 sprintf
+099 assign
+100 pop
+101 pusha	se
+103 pushfm	%e
+105 pushi	t
+107 pushint	2
+109 sprintf
+111 assign
+112 pop
+113 pusha	se0
+115 pushfm	%.0e
+117 pushi	t
+119 pushint	2
+121 sprintf
+123 assign
+124 pop
+125 pusha	se1
+127 pushfm	%.1e
+129 pushi	t
+131 pushint	2
+133 sprintf
+135 assign
+136 pop
+137 pusha	se2
+139 pushfm	%.2e
+141 pushi	t
+143 pushint	2
+145 sprintf
+147 assign
+148 pop
+149 pusha	se3
+151 pushfm	%.3e
+153 pushi	t
+155 pushint	2
+157 sprintf
+159 assign
+160 pop
+161 pusha	se4
+163 pushfm	%.4e
+165 pushi	t
+167 pushint	2
+169 sprintf
+171 assign
+172 pop
+173 pusha	se5
+175 pushfm	%.5e
+177 pushi	t
+179 pushint	2
+181 sprintf
+183 assign
+184 pop
+185 pusha	se6
+187 pushfm	%.6e
+189 pushi	t
+191 pushint	2
+193 sprintf
+195 assign
+196 pop
+197 pusha	se7
+199 pushfm	%.7e
+201 pushi	t
+203 pushint	2
+205 sprintf
+207 assign
+208 pop
+209 pusha	se8
+211 pushfm	%.8e
+213 pushi	t
+215 pushint	2
+217 sprintf
+219 assign
+220 pop
+221 pusha	se9
+223 pushfm	%.9e
+225 pushi	t
+227 pushint	2
+229 sprintf
+231 assign
+232 pop
+233 pusha	se10
+235 pushfm	%.10e
+237 pushi	t
+239 pushint	2
+241 sprintf
+243 assign
+244 pop
+245 pusha	se11
+247 pushfm	%.11e
+249 pushi	t
+251 pushint	2
+253 sprintf
+255 assign
+256 pop
+257 pusha	se12
+259 pushfm	%.12e
+261 pushi	t
+263 pushint	2
+265 sprintf
+267 assign
+268 pop
+269 pusha	se13
+271 pushfm	%.13e
+273 pushi	t
+275 pushint	2
+277 sprintf
+279 assign
+280 pop
+281 pusha	se14
+283 pushfm	%.14e
+285 pushi	t
+287 pushint	2
+289 sprintf
+291 assign
+292 pop
+293 pusha	se15
+295 pushfm	%.15e
+297 pushi	t
+299 pushint	2
+301 sprintf
+303 assign
+304 pop
+305 pusha	se16
+307 pushfm	%.16e
+309 pushi	t
+311 pushint	2
+313 sprintf
+315 assign
+316 pop
+317 pusha	sf
+319 pushfm	%f
+321 pushi	t
+323 pushint	2
+325 sprintf
+327 assign
+328 pop
+329 pusha	sf0
+331 pushfm	%.0f
+333 pushi	t
+335 pushint	2
+337 sprintf
+339 assign
+340 pop
+341 pusha	sf1
+343 pushfm	%.1f
+345 pushi	t
+347 pushint	2
+349 sprintf
+351 assign
+352 pop
+353 pusha	sf2
+355 pushfm	%.2f
+357 pushi	t
+359 pushint	2
+361 sprintf
+363 assign
+364 pop
+365 pusha	sf3
+367 pushfm	%.3f
+369 pushi	t
+371 pushint	2
+373 sprintf
+375 assign
+376 pop
+377 pusha	sf4
+379 pushfm	%.4f
+381 pushi	t
+383 pushint	2
+385 sprintf
+387 assign
+388 pop
+389 pusha	sf5
+391 pushfm	%.5f
+393 pushi	t
+395 pushint	2
+397 sprintf
+399 assign
+400 pop
+401 pusha	sf6
+403 pushfm	%.6f
+405 pushi	t
+407 pushint	2
+409 sprintf
+411 assign
+412 pop
+413 pusha	sf7
+415 pushfm	%.7f
+417 pushi	t
+419 pushint	2
+421 sprintf
+423 assign
+424 pop
+425 pusha	sf8
+427 pushfm	%.8f
+429 pushi	t
+431 pushint	2
+433 sprintf
+435 assign
+436 pop
+437 pusha	sf9
+439 pushfm	%.9f
+441 pushi	t
+443 pushint	2
+445 sprintf
+447 assign
+448 pop
+449 pusha	sf10
+451 pushfm	%.10f
+453 pushi	t
+455 pushint	2
+457 sprintf
+459 assign
+460 pop
+461 pusha	sf11
+463 pushfm	%.11f
+465 pushi	t
+467 pushint	2
+469 sprintf
+471 assign
+472 pop
+473 pusha	sf12
+475 pushfm	%.12f
+477 pushi	t
+479 pushint	2
+481 sprintf
+483 assign
+484 pop
+485 pusha	sf13
+487 pushfm	%.13f
+489 pushi	t
+491 pushint	2
+493 sprintf
+495 assign
+496 pop
+497 pusha	sf14
+499 pushfm	%.14f
+501 pushi	t
+503 pushint	2
+505 sprintf
+507 assign
+508 pop
+509 pusha	sf15
+511 pushfm	%.15f
+513 pushi	t
+515 pushint	2
+517 sprintf
+519 assign
+520 pop
+521 pusha	sf16
+523 pushfm	%.16f
+525 pushi	t
+527 pushint	2
+529 sprintf
+531 assign
+532 pop
+533 pusha	sf17
+535 pushfm	%.17f
+537 pushi	t
+539 pushint	2
+541 sprintf
+543 assign
+544 pop
+545 pusha	sg
+547 pushfm	%g
+549 pushi	t
+551 pushint	2
+553 sprintf
+555 assign
+556 pop
+557 pusha	sg0
+559 pushfm	%.0g
+561 pushi	t
+563 pushint	2
+565 sprintf
+567 assign
+568 pop
+569 pusha	sg1
+571 pushfm	%.1g
+573 pushi	t
+575 pushint	2
+577 sprintf
+579 assign
+580 pop
+581 pusha	sg2
+583 pushfm	%.2g
+585 pushi	t
+587 pushint	2
+589 sprintf
+591 assign
+592 pop
+593 pusha	sg3
+595 pushfm	%.3g
+597 pushi	t
+599 pushint	2
+601 sprintf
+603 assign
+604 pop
+605 pusha	sg4
+607 pushfm	%.4g
+609 pushi	t
+611 pushint	2
+613 sprintf
+615 assign
+616 pop
+617 pusha	sg5
+619 pushfm	%.5g
+621 pushi	t
+623 pushint	2
+625 sprintf
+627 assign
+628 pop
+629 pusha	sg6
+631 pushfm	%.6g
+633 pushi	t
+635 pushint	2
+637 sprintf
+639 assign
+640 pop
+641 pusha	sg7
+643 pushfm	%.7g
+645 pushi	t
+647 pushint	2
+649 sprintf
+651 assign
+652 pop
+653 pusha	sg8
+655 pushfm	%.8g
+657 pushi	t
+659 pushint	2
+661 sprintf
+663 assign
+664 pop
+665 pusha	sg9
+667 pushfm	%.9g
+669 pushi	t
+671 pushint	2
+673 sprintf
+675 assign
+676 pop
+677 pusha	sg10
+679 pushfm	%.10g
+681 pushi	t
+683 pushint	2
+685 sprintf
+687 assign
+688 pop
+689 pusha	sg11
+691 pushfm	%.11g
+693 pushi	t
+695 pushint	2
+697 sprintf
+699 assign
+700 pop
+701 pusha	sg12
+703 pushfm	%.12g
+705 pushi	t
+707 pushint	2
+709 sprintf
+711 assign
+712 pop
+713 pusha	sg13
+715 pushfm	%.13g
+717 pushi	t
+719 pushint	2
+721 sprintf
+723 assign
+724 pop
+725 pusha	sg14
+727 pushfm	%.14g
+729 pushi	t
+731 pushint	2
+733 sprintf
+735 assign
+736 pop
+737 pusha	sg15
+739 pushfm	%.15g
+741 pushi	t
+743 pushint	2
+745 sprintf
+747 assign
+748 pop
+749 pusha	sg16
+751 pushfm	%.16g
+753 pushi	t
+755 pushint	2
+757 sprintf
+759 assign
+760 pop
+761 pusha	sg17
+763 pushfm	%.17g
+765 pushi	t
+767 pushint	2
+769 sprintf
+771 assign
+772 pop
+773 pusha	s1e
+775 pushfm	%1e
+777 pushi	t
+779 pushint	2
+781 sprintf
+783 assign
+784 pop
+785 pusha	s1g
+787 pushfm	%1g
+789 pushi	t
+791 pushint	2
+793 sprintf
+795 assign
+796 pop
+797 pusha	sE
+799 pushfm	%E
+801 pushi	t
+803 pushint	2
+805 sprintf
+807 assign
+808 pop
+809 pusha	sE1
+811 pushfm	%.1E
+813 pushi	t
+815 pushint	2
+817 sprintf
+819 assign
+820 pop
+821 pusha	sE10
+823 pushfm	%.10E
+825 pushi	t
+827 pushint	2
+829 sprintf
+831 assign
+832 pop
+833 pusha	sE16
+835 pushfm	%.16E
+837 pushi	t
+839 pushint	2
+841 sprintf
+843 assign
+844 pop
+845 pusha	sG
+847 pushfm	%G
+849 pushi	t
+851 pushint	2
+853 sprintf
+855 assign
+856 pop
+857 pusha	sG1
+859 pushfm	%.1G
+861 pushi	t
+863 pushint	2
+865 sprintf
+867 assign
+868 pop
+869 pusha	sG10
+871 pushfm	%.10G
+873 pushi	t
+875 pushint	2
+877 sprintf
+879 assign
+880 pop
+881 pusha	sG17
+883 pushfm	%.17G
+885 pushi	t
+887 pushint	2
+889 sprintf
+891 assign
+892 pop
+893 pushi	se16
+895 pushd	0
+897 add
+898 pushi	t
+900 neq
+901 jz		923
+903 pusha	errs
+905 post_inc
+906 pop
+907 pushfm	"Error: se16="%s" != t("%.16e" - "%.17g")\n"
+909 pushi	se16
+911 pushi	t
+913 pushi	t
+915 pushint	4
+917 pushs	"/dev/stderr"
+919 pushint	-2
+921 printf
+923 pushi	sg17
+925 pushd	0
+927 add
+928 pushi	t
+930 neq
+931 jz		953
+933 pusha	errs
+935 post_inc
+936 pop
+937 pushfm	"Error: sg17="%s" != t("%.16e" - "%.17g")\n"
+939 pushi	sg17
+941 pushi	t
+943 pushi	t
+945 pushint	4
+947 pushs	"/dev/stderr"
+949 pushint	-2
+951 printf
+953 pushi	t
+955 pushd	1
+957 gte
+958 test
+959 ljz		970
+961 pushi	sf17
+963 pushd	0
+965 add
+966 pushi	t
+968 neq
+969 test
+970 jz		994
+972 pusha	errs
+974 post_inc
+975 pop
+976 pushfm	"Error: sf17="%s" != t("%.16e" - "%.17g", "%.17f")\n"
+978 pushi	sf17
+980 pushi	t
+982 pushi	t
+984 pushi	t
+986 pushint	5
+988 pushs	"/dev/stderr"
+990 pushint	-2
+992 printf
+994 pushs	"print"
+996 pushi	i
+998 pushi	t
+1000 pushi	c
+1002 pushi	sd
+1004 pushi	su
+1006 pushs	"SE"
+1008 pushi	se
+1010 pushi	se0
+1012 pushi	se1
+1014 pushi	se2
+1016 pushi	se3
+1018 pushi	se4
+1020 pushi	se5
+1022 pushi	se6
+1024 pushi	se7
+1026 pushi	se8
+1028 pushi	se9
+1030 pushi	se10
+1032 pushi	se11
+1034 pushi	se12
+1036 pushi	se13
+1038 pushi	se14
+1040 pushi	se15
+1042 pushi	se16
+1044 pushs	"SF"
+1046 pushi	sf
+1048 pushi	sf0
+1050 pushi	sf1
+1052 pushi	sf2
+1054 pushi	sf3
+1056 pushi	sf4
+1058 pushi	sf5
+1060 pushi	sf6
+1062 pushi	sf7
+1064 pushi	sf8
+1066 pushi	sf9
+1068 pushi	sf10
+1070 pushi	sf11
+1072 pushi	sf12
+1074 pushi	sf13
+1076 pushi	sf14
+1078 pushi	sf15
+1080 pushi	sf16
+1082 pushi	sf17
+1084 pushs	"SG"
+1086 pushi	sg
+1088 pushi	sg0
+1090 pushi	sg1
+1092 pushi	sg2
+1094 pushi	sg3
+1096 pushi	sg4
+1098 pushi	sg5
+1100 pushi	sg6
+1102 pushi	sg7
+1104 pushi	sg8
+1106 pushi	sg9
+1108 pushi	sg10
+1110 pushi	sg11
+1112 pushi	sg12
+1114 pushi	sg13
+1116 pushi	sg14
+1118 pushi	sg15
+1120 pushi	sg16
+1122 pushi	sg17
+1124 pushs	"not acc"
+1126 pushi	s1e
+1128 pushi	s1g
+1130 pushi	sE
+1132 pushi	sE1
+1134 pushi	sE10
+1136 pushi	sE16
+1138 pushi	sG
+1140 pushi	sG1
+1142 pushi	sG10
+1144 pushi	sG17
+1146 pushint	76
+1148 print
+1150 pushfm	"printf "%lld" : \""%s"\" "
+1152 pushi	i
+1154 pushi	c
+1156 pushint	3
+1158 printf
+1160 pushfm	%lld" "
+1162 pushi	t
+1164 pushint	2
+1166 printf
+1168 pushfm	%llu" "
+1170 pushi	t
+1172 pushint	2
+1174 printf
+1176 pushfm	"e: "%e" "
+1178 pushi	t
+1180 pushint	2
+1182 printf
+1184 pushfm	%.0e" "
+1186 pushi	t
+1188 pushint	2
+1190 printf
+1192 pushfm	%.1e" "
+1194 pushi	t
+1196 pushint	2
+1198 printf
+1200 pushfm	%.2e" "
+1202 pushi	t
+1204 pushint	2
+1206 printf
+1208 pushfm	%.3e" "
+1210 pushi	t
+1212 pushint	2
+1214 printf
+1216 pushfm	%.4e" "
+1218 pushi	t
+1220 pushint	2
+1222 printf
+1224 pushfm	%.5e" "
+1226 pushi	t
+1228 pushint	2
+1230 printf
+1232 pushfm	%.6e" "
+1234 pushi	t
+1236 pushint	2
+1238 printf
+1240 pushfm	%.7e" "
+1242 pushi	t
+1244 pushint	2
+1246 printf
+1248 pushfm	%.8e" "
+1250 pushi	t
+1252 pushint	2
+1254 printf
+1256 pushfm	%.9e" "
+1258 pushi	t
+1260 pushint	2
+1262 printf
+1264 pushfm	%.10e" "
+1266 pushi	t
+1268 pushint	2
+1270 printf
+1272 pushfm	%.11e" "
+1274 pushi	t
+1276 pushint	2
+1278 printf
+1280 pushfm	%.12e" "
+1282 pushi	t
+1284 pushint	2
+1286 printf
+1288 pushfm	%.13e" "
+1290 pushi	t
+1292 pushint	2
+1294 printf
+1296 pushfm	%.14e" "
+1298 pushi	t
+1300 pushint	2
+1302 printf
+1304 pushfm	%.15e" "
+1306 pushi	t
+1308 pushint	2
+1310 printf
+1312 pushfm	%.16e" "
+1314 pushi	t
+1316 pushint	2
+1318 printf
+1320 pushfm	"f: "%f" "
+1322 pushi	t
+1324 pushint	2
+1326 printf
+1328 pushfm	%.0f" "
+1330 pushi	t
+1332 pushint	2
+1334 printf
+1336 pushfm	%.1f" "
+1338 pushi	t
+1340 pushint	2
+1342 printf
+1344 pushfm	%.2f" "
+1346 pushi	t
+1348 pushint	2
+1350 printf
+1352 pushfm	%.3f" "
+1354 pushi	t
+1356 pushint	2
+1358 printf
+1360 pushfm	%.4f" "
+1362 pushi	t
+1364 pushint	2
+1366 printf
+1368 pushfm	%.5f" "
+1370 pushi	t
+1372 pushint	2
+1374 printf
+1376 pushfm	%.6f" "
+1378 pushi	t
+1380 pushint	2
+1382 printf
+1384 pushfm	%.7f" "
+1386 pushi	t
+1388 pushint	2
+1390 printf
+1392 pushfm	%.8f" "
+1394 pushi	t
+1396 pushint	2
+1398 printf
+1400 pushfm	%.9f" "
+1402 pushi	t
+1404 pushint	2
+1406 printf
+1408 pushfm	%.10f" "
+1410 pushi	t
+1412 pushint	2
+1414 printf
+1416 pushfm	%.11f" "
+1418 pushi	t
+1420 pushint	2
+1422 printf
+1424 pushfm	%.12f" "
+1426 pushi	t
+1428 pushint	2
+1430 printf
+1432 pushfm	%.13f" "
+1434 pushi	t
+1436 pushint	2
+1438 printf
+1440 pushfm	%.14f" "
+1442 pushi	t
+1444 pushint	2
+1446 printf
+1448 pushfm	%.15f" "
+1450 pushi	t
+1452 pushint	2
+1454 printf
+1456 pushfm	%.16f" "
+1458 pushi	t
+1460 pushint	2
+1462 printf
+1464 pushfm	%.17f" "
+1466 pushi	t
+1468 pushint	2
+1470 printf
+1472 pushfm	"g: "%g" "
+1474 pushi	t
+1476 pushint	2
+1478 printf
+1480 pushfm	%.0g" "
+1482 pushi	t
+1484 pushint	2
+1486 printf
+1488 pushfm	%.1g" "
+1490 pushi	t
+1492 pushint	2
+1494 printf
+1496 pushfm	%.2g" "
+1498 pushi	t
+1500 pushint	2
+1502 printf
+1504 pushfm	%.3g" "
+1506 pushi	t
+1508 pushint	2
+1510 printf
+1512 pushfm	%.4g" "
+1514 pushi	t
+1516 pushint	2
+1518 printf
+1520 pushfm	%.5g" "
+1522 pushi	t
+1524 pushint	2
+1526 printf
+1528 pushfm	%.6g" "
+1530 pushi	t
+1532 pushint	2
+1534 printf
+1536 pushfm	%.7g" "
+1538 pushi	t
+1540 pushint	2
+1542 printf
+1544 pushfm	%.8g" "
+1546 pushi	t
+1548 pushint	2
+1550 printf
+1552 pushfm	%.9g" "
+1554 pushi	t
+1556 pushint	2
+1558 printf
+1560 pushfm	%.10g" "
+1562 pushi	t
+1564 pushint	2
+1566 printf
+1568 pushfm	%.11g" "
+1570 pushi	t
+1572 pushint	2
+1574 printf
+1576 pushfm	%.12g" "
+1578 pushi	t
+1580 pushint	2
+1582 printf
+1584 pushfm	%.13g" "
+1586 pushi	t
+1588 pushint	2
+1590 printf
+1592 pushfm	%.14g" "
+1594 pushi	t
+1596 pushint	2
+1598 printf
+1600 pushfm	%.15g" "
+1602 pushi	t
+1604 pushint	2
+1606 printf
+1608 pushfm	%.16g" "
+1610 pushi	t
+1612 pushint	2
+1614 printf
+1616 pushfm	%.17g" "
+1618 pushi	t
+1620 pushint	2
+1622 printf
+1624 pushfm	"not acc: "%1e" "
+1626 pushi	t
+1628 pushint	2
+1630 printf
+1632 pushfm	%1g" "
+1634 pushi	t
+1636 pushint	2
+1638 printf
+1640 pushfm	%E" "
+1642 pushi	t
+1644 pushint	2
+1646 printf
+1648 pushfm	%.1E" "
+1650 pushi	t
+1652 pushint	2
+1654 printf
+1656 pushfm	%.10E" "
+1658 pushi	t
+1660 pushint	2
+1662 printf
+1664 pushfm	%.16E" "
+1666 pushi	t
+1668 pushint	2
+1670 printf
+1672 pushfm	%G" "
+1674 pushi	t
+1676 pushint	2
+1678 printf
+1680 pushfm	%.1G" "
+1682 pushi	t
+1684 pushint	2
+1686 printf
+1688 pushfm	%.10G" "
+1690 pushi	t
+1692 pushint	2
+1694 printf
+1696 pushfm	%.17G" "
+1698 pushi	t
+1700 pushint	2
+1702 printf
+1704 pushfm	"\n"
+1706 pushint	1
+1708 printf
+1710 pusha	i
+1712 pre_inc
+1713 pop
+1714 pushi	i
+1716 pushi	max_test_nos
+1718 pushd	1e+06
+1720 add
+1721 lte
+1722 jnz		022
+1724 pusha	s
+1726 pushs	"zzz"
+1728 assign
+1729 pop
+1730 pushfm	"aaa =100%\n"
+1732 pushint	1
+1734 printf
+1736 pushfm	"aaa\n"
+1738 pushint	1
+1740 printf
+1742 pushs	"aaa"
+1744 pushs	"100\n"
+1746 cat
+1747 pushint	1
+1749 printf1
+1751 pushs	"aaa"
+1753 pushs	"100%%\n"
+1755 cat
+1756 pushint	1
+1758 printf1
+1760 pushfm	"aaa \""%s"\" bbb\n"
+1762 pushi	s
+1764 pushint	2
+1766 printf
+1768 pushs	"aaa "
+1770 pushs	"%s"
+1772 cat
+1773 pushs	" bbb\n"
+1775 cat
+1776 pushi	s
+1778 pushint	2
+1780 printf1
+1782 pushfm	"aaa =100%\n"
+1784 pushint	1
+1786 printf
+1788 pushfm	"aaa\n"
+1790 pushint	1
+1792 printf
+1794 pushs	"aaa"
+1796 pushs	"100\n"
+1798 cat
+1799 pushint	1
+1801 printf1
+1803 pushs	"aaa"
+1805 pushs	"100%%\n"
+1807 cat
+1808 pushint	1
+1810 printf1
+1812 pushfm	"aaa \""%s"\" bbb\n"
+1814 pushi	s
+1816 pushint	2
+1818 printf
+1820 pushs	"aaa "
+1822 pushs	"%s"
+1824 cat
+1825 pushs	" bbb\n"
+1827 cat
+1828 pushi	s
+1830 pushint	2
+1832 printf1
+1834 pusha	sp
+1836 pushfm	"aaa =100%\n"
+1838 pushint	1
+1840 sprintf
+1842 assign
+1843 pop
+1844 pusha	se
+1846 pushs	"aaa =100%\n"
+1848 assign
+1849 pop
+1850 pushi	sp
+1852 pushi	se
+1854 neq
+1855 jz		1871
+1857 pusha	errs
+1859 pre_inc
+1860 pop
+1861 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+1863 pushi	sp
+1865 pushi	se
+1867 pushint	3
+1869 printf
+1871 pushi	sp
+1873 pushint	1
+1875 print
+1877 pusha	sp
+1879 pushfm	"aaa\n"
+1881 pushint	1
+1883 sprintf
+1885 assign
+1886 pop
+1887 pusha	se
+1889 pushs	"aaa\n"
+1891 assign
+1892 pop
+1893 pushi	sp
+1895 pushi	se
+1897 neq
+1898 jz		1914
+1900 pusha	errs
+1902 pre_inc
+1903 pop
+1904 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+1906 pushi	sp
+1908 pushi	se
+1910 pushint	3
+1912 printf
+1914 pushi	sp
+1916 pushint	1
+1918 print
+1920 pusha	sp
+1922 pushs	"aaa"
+1924 pushs	"100\n"
+1926 cat
+1927 pushint	1
+1929 sprintf1
+1931 assign
+1932 pop
+1933 pusha	se
+1935 pushs	"aaa100\n"
+1937 assign
+1938 pop
+1939 pushi	sp
+1941 pushi	se
+1943 neq
+1944 jz		1960
+1946 pusha	errs
+1948 pre_inc
+1949 pop
+1950 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+1952 pushi	sp
+1954 pushi	se
+1956 pushint	3
+1958 printf
+1960 pushi	sp
+1962 pushint	1
+1964 print
+1966 pusha	sp
+1968 pushs	"aaa"
+1970 pushs	"100%%\n"
+1972 cat
+1973 pushint	1
+1975 sprintf1
+1977 assign
+1978 pop
+1979 pusha	se
+1981 pushs	"aaa100%\n"
+1983 assign
+1984 pop
+1985 pushi	sp
+1987 pushi	se
+1989 neq
+1990 jz		2006
+1992 pusha	errs
+1994 pre_inc
+1995 pop
+1996 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+1998 pushi	sp
+2000 pushi	se
+2002 pushint	3
+2004 printf
+2006 pushi	sp
+2008 pushint	1
+2010 print
+2012 pusha	sp
+2014 pushfm	"aaa \""%s"\" bbb\n"
+2016 pushi	s
+2018 pushint	2
+2020 sprintf
+2022 assign
+2023 pop
+2024 pusha	se
+2026 pushs	"aaa \"zzz\" bbb\n"
+2028 assign
+2029 pop
+2030 pushi	sp
+2032 pushi	se
+2034 neq
+2035 jz		2051
+2037 pusha	errs
+2039 pre_inc
+2040 pop
+2041 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+2043 pushi	sp
+2045 pushi	se
+2047 pushint	3
+2049 printf
+2051 pushi	sp
+2053 pushint	1
+2055 print
+2057 pusha	sp
+2059 pushs	"aaa "
+2061 pushs	"%s"
+2063 cat
+2064 pushs	" bbb\n"
+2066 cat
+2067 pushi	s
+2069 pushint	2
+2071 sprintf1
+2073 assign
+2074 pop
+2075 pusha	se
+2077 pushs	"aaa zzz bbb\n"
+2079 assign
+2080 pop
+2081 pushi	sp
+2083 pushi	se
+2085 neq
+2086 jz		2102
+2088 pusha	errs
+2090 pre_inc
+2091 pop
+2092 pushfm	"Error sp=\""%s"\" expected \""%s"\"\n"
+2094 pushi	sp
+2096 pushi	se
+2098 pushint	3
+2100 printf
+2102 pushi	sp
+2104 pushint	1
+2106 print
+2108 pusha	a
+2110 pushs	"aaa"
+2112 assign
+2113 pop
+2114 pusha	b
+2116 pushs	"bb"
+2118 assign
+2119 pop
+2120 pusha	c
+2122 pushs	"c"
+2124 assign
+2125 pop
+2126 pushfm	"zzz"
+2128 pushint	1
+2130 pushs	"/dev/stdout"
+2132 pushint	-1
+2134 printf
+2136 pushi	a
+2138 pushint	1
+2140 pushs	"/dev/stdout"
+2142 pushint	-1
+2144 printf1
+2146 pushfm	%s
+2148 pushi	a
+2150 pushint	2
+2152 pushs	"/dev/stdout"
+2154 pushint	-1
+2156 printf
+2158 pushfm	%s" "%s
+2160 pushi	a
+2162 pushi	b
+2164 pushint	3
+2166 pushs	"/dev/stdout"
+2168 pushint	-1
+2170 printf
+2172 pushfm	"\n"
+2174 pushint	1
+2176 printf
+2178 pushfm	"zzz"
+2180 pushint	1
+2182 pushs	"/dev/stdout"
+2184 pushint	-1
+2186 printf
+2188 pushi	a
+2190 pushint	1
+2192 pushs	"/dev/stdout"
+2194 pushint	-1
+2196 printf1
+2198 pushfm	%s
+2200 pushi	a
+2202 pushint	2
+2204 pushs	"/dev/stdout"
+2206 pushint	-1
+2208 printf
+2210 pushfm	%s" "%s
+2212 pushi	a
+2214 pushi	b
+2216 pushint	3
+2218 pushs	"/dev/stdout"
+2220 pushint	-1
+2222 printf
+2224 pushfm	"\n"
+2226 pushint	1
+2228 printf
+2230 pushfm	"zzz"
+2232 pushint	1
+2234 pushs	"/dev/stdout"
+2236 pushint	-2
+2238 printf
+2240 pushi	a
+2242 pushint	1
+2244 pushs	"/dev/stdout"
+2246 pushint	-2
+2248 printf1
+2250 pushfm	%s
+2252 pushi	a
+2254 pushint	2
+2256 pushs	"/dev/stdout"
+2258 pushint	-2
+2260 printf
+2262 pushfm	%s" "%s
+2264 pushi	a
+2266 pushi	b
+2268 pushint	3
+2270 pushs	"/dev/stdout"
+2272 pushint	-2
+2274 printf
+2276 pushfm	"\n"
+2278 pushint	1
+2280 printf
+2282 pushfm	"zzz"
+2284 pushint	1
+2286 pushs	"/dev/stdout"
+2288 pushint	-2
+2290 printf
+2292 pushi	a
+2294 pushint	1
+2296 pushs	"/dev/stdout"
+2298 pushint	-2
+2300 printf1
+2302 pushfm	%s
+2304 pushi	a
+2306 pushint	2
+2308 pushs	"/dev/stdout"
+2310 pushint	-2
+2312 printf
+2314 pushfm	%s" "%s
+2316 pushi	a
+2318 pushi	b
+2320 pushint	3
+2322 pushs	"/dev/stdout"
+2324 pushint	-2
+2326 printf
+2328 pushfm	"\n"
+2330 pushint	1
+2332 printf
+2334 pushs	"zzz"
+2336 pushi	a
+2338 gt
+2339 jz		2345
+2341 pushi	b
+2343 jmp		2347
+2345 pushi	c
+2347 pushint	1
+2349 pushs	"/dev/stdout"
+2351 pushint	-1
+2353 printf1
+2355 pushi	a
+2357 pushi	b
+2359 gt
+2360 jz		2366
+2362 pushi	c
+2364 jmp		2368
+2366 pushs	"zzz"
+2368 pushint	1
+2370 pushs	"/dev/stdout"
+2372 pushint	-1
+2374 printf1
+2376 pushfm	%s
+2378 pushi	a
+2380 pushi	b
+2382 gt
+2383 pushint	2
+2385 pushs	"/dev/stdout"
+2387 pushint	-1
+2389 printf
+2391 pushfm	%s" "%s
+2393 pushi	a
+2395 pushi	b
+2397 gt
+2398 pushi	b
+2400 pushi	c
+2402 gt
+2403 pushint	3
+2405 pushs	"/dev/stdout"
+2407 pushint	-1
+2409 printf
+2411 pushfm	%s" "%s
+2413 pushd	1
+2415 pushd	2
+2417 gt
+2418 pushd	3
+2420 pushint	3
+2422 pushs	"/dev/stdout"
+2424 pushint	-1
+2426 printf
+2428 pushfm	"\n"
+2430 pushint	1
+2432 printf
+2434 pusha	end_t
+2436 pushd	1
+2438 pushint	1
+2440 systime
+2442 assign
+2443 pop
+2444 pushs	"test finished"
+2446 pushi	errs
+2448 pushd	0
+2450 add
+2451 pushs	"errors found"
+2453 pushint	3
+2455 print
+2457 pushint	0
+2459 pushs	"/dev/stderr"
+2461 pushint	-1
+2463 print
+2465 pushs	"test finished in"
+2467 pushi	end_t
+2469 pushi	start_t
+2471 sub
+2472 pushs	"seconds"
+2474 pushi	errs
+2476 pushd	0
+2478 add
+2479 pushs	"errors found"
+2481 pushint	5
+2483 pushs	"/dev/stderr"
+2485 pushint	-1
+2487 print
+2489 pushi	errs
+2491 pushd	0
+2493 add
+2494 pushd	0
+2496 eq
+2497 jz		2504
+2499 pushd	0
+2501 exit
+2502 jmp		2507
+2504 pushd	1
+2506 exit
+2507 exit0

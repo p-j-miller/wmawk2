@@ -1,0 +1,21 @@
+BEGIN
+000 pusha	x
+002 pushd	100
+004 assign
+005 pop
+006 pusha	y
+008 pushi	x
+010 assign
+011 pop
+012 pusha	x
+014 pushd	1000
+016 mul_asg
+017 pop
+018 pushi	y
+020 pushi	x
+022 neq
+023 jnz		006
+025 pushs	"loop terminated"
+027 pushint	1
+029 print
+031 exit0

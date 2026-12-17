@@ -198,6 +198,81 @@ BEGIN{ # tests changes in wmawk2 2v1 using fpfmt etc
 		 printf("%.17G ",t) # not accelerated
 		 printf("\n")	
 		}
+	# now check various ways printf/sprintf can be called (with both constant and calculated formats - constant formats are compiled at compile run, calculated have to be processed at run-time)
+	s="zzz"
+	printf "aaa =100%%\n" # single constant arg, no brackets %% should be converted to a single %
+	printf "aaa\n" # single constant arg, no brackets 
+	printf "aaa" "100\n" # string cat - still 1 arg to printf
+	printf "aaa" "100%%\n" # again %% should be converted to %
+	printf "aaa \"%s\" bbb\n",s # 2 args 1st constant
+	printf "aaa " "%s" " bbb\n",s # 2 args 1st calculated (string cat)
+	# now repeat with args in (..)
+	printf( "aaa =100%%\n" )# single constant arg, no brackets %% should be converted to a single %
+	printf( "aaa\n") # single constant arg, no brackets 
+	printf( "aaa" "100\n" )# string cat - still 1 arg to printf
+	printf( "aaa" "100%%\n") # again %% should be converted to %
+	printf( "aaa \"%s\" bbb\n",s )# 2 args 1st constant
+	printf( "aaa " "%s" " bbb\n",s )# 2 args 1st calculated (string cat)	
+	# do it all again for sprintf - here brackets are required - use print to make results visible
+	sp= sprintf( "aaa =100%%\n" )# single constant arg, no brackets %% should be converted to a single %
+	se="aaa =100%\n" # expected result
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	print sp
+	sp= sprintf( "aaa\n") # single constant arg, no brackets 
+	se="aaa\n"
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	print sp
+	sp= sprintf( "aaa" "100\n" )# string cat - still 1 arg to printf
+	se="aaa100\n"
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	print sp
+	sp= sprintf( "aaa" "100%%\n") # again %% should be converted to %
+	se="aaa100%\n"
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	print sp
+	sp= sprintf( "aaa \"%s\" bbb\n",s )# 2 args 1st constant
+	se="aaa \"zzz\" bbb\n"
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	print sp
+	sp= sprintf( "aaa " "%s" " bbb\n",s )# 2 args 1st calculated (string cat)	
+	se="aaa zzz bbb\n"
+	if(sp!=se) {++errs; printf("Error sp=\"%s\" expected \"%s\"\n",sp,se); }
+	 print sp
+ 	 # now some tests with output redirection to a "file"
+     a="aaa"
+     b="bb"
+     c="c"	 
+	 printf "zzz" >"/dev/stdout"
+	 printf a >"/dev/stdout"
+	 printf "%s",a >"/dev/stdout"
+	 printf "%s %s",a,b >"/dev/stdout"
+	 printf "\n"
+	 
+	 printf("zzz") >"/dev/stdout"
+	 printf(a) >"/dev/stdout"
+	 printf("%s",a )  >"/dev/stdout"
+	 printf("%s %s",a,b)  >"/dev/stdout"
+	 printf "\n"
+	 
+	 printf "zzz" >>"/dev/stdout"
+	 printf a >>"/dev/stdout"
+	 printf "%s",a >>"/dev/stdout"
+	 printf "%s %s",a,b >>"/dev/stdout"
+	 printf "\n"
+	 
+	 printf("zzz") >>"/dev/stdout"
+	 printf(a) >>"/dev/stdout"	 
+	 printf("%s",a )  >>"/dev/stdout"
+	 printf("%s %s",a,b)  >>"/dev/stdout" 
+	 printf "\n"
+	
+	 printf("zzz">a?b:c) >"/dev/stdout"
+	 printf(a>b?c:"zzz") >"/dev/stdout"	
+	 printf("%s",a>b) >"/dev/stdout"
+	 printf("%s %s",a>b,b>c)  >"/dev/stdout"
+	 printf "%s %s",(1>2),3 >"/dev/stdout"
+	 printf "\n"
+	 # all done
 	 end_t=systime(1)		
 	 print "test finished",errs+0,"errors found" # cannot print time to file as we using file compare to check results and different times would cause this to fail
 	 print >"/dev/stderr"

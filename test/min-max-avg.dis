@@ -1,0 +1,89 @@
+BEGIN
+000 pusha	start_t
+002 pushd	1
+004 pushint	1
+006 systime
+008 assign
+009 pop
+010 pusha	col
+012 pushd	6
+014 assign
+015 pop
+016 jmain
+END
+000 pusha	end_t
+002 pushd	1
+004 pushint	1
+006 systime
+008 assign
+009 pop
+010 pushfm	%lld" lines read, for column "%lld" min="%.10g" average="%.10g" max="%.10g"\n"
+012 pushi	NR
+014 pushi	col
+016 pushi	min
+018 pushi	avg
+020 pushi	max
+022 pushint	6
+024 printf
+026 pushfm	" execution time was "%g" secs\n"
+028 pushi	end_t
+030 pushi	start_t
+032 sub
+033 pushint	2
+035 pushs	"/dev/stderr"
+037 pushint	-1
+039 printf
+041 exit0
+MAIN
+000 omain
+001 pusha	val
+003 pushi	col
+005 fe_pushi
+006 pushd	0
+008 add
+009 assign
+010 pop
+011 pushi	NR
+013 pushd	1
+015 eq
+016 jz		038
+018 pusha	min
+020 pushi	val
+022 assign
+023 pop
+024 pusha	max
+026 pushi	val
+028 assign
+029 pop
+030 pusha	avg
+032 pushi	val
+034 assign
+035 pop
+036 jmp		079
+038 pushi	val
+040 pushi	min
+042 lt
+043 jz		051
+045 pusha	min
+047 pushi	val
+049 assign
+050 pop
+051 pushi	val
+053 pushi	max
+055 gt
+056 jz		064
+058 pusha	max
+060 pushi	val
+062 assign
+063 pop
+064 pusha	avg
+066 pushi	val
+068 pushi	NR
+070 div
+071 pushi	avg
+073 pushi	NR
+075 div
+076 sub
+077 add_asg
+078 pop
+079 ol_gl_nr

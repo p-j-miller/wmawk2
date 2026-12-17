@@ -1,0 +1,7 @@
+BEGIN
+000 pushd	8
+002 uminus
+003 log
+005 pushint	1
+007 print
+009 exit0
