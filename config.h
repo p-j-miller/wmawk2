@@ -37,9 +37,28 @@ version 2v5
 	- added STDC_MATHERR to this file (was previously missing)
 	- improved cr_math_lib handling of sqrt - use internal function where its accurate (as this is  faster - 20secs vs 25 secs for first step of test-sqrt.awk) 
 
+version 3v0
+	- added Bit-Manipulation functions to match gawk 3.1
+	All operate on 32 bit variables stored (exactly) as wmawk2 doubles - this may be different to gwak 3.1 which uses a C unsigned long which can vary with compiler/target
+	and(v1,v2)
+	or(v1,v2)
+	xor(v1,v2)
+	compl(v1)
+	lshift(v1,count)
+	rshift(v1,count)
+	strtonum(str)  - allows Octal (0...) Hex (0x...) or floating point numbers to be converted to an MAWK2 number
+	
+	Octal constants now allowed in scripts (all digits must be 0-7 starting with a 0)
+	tolower() and toupper() used to assume 0 terminated strings, changed to allow 0 characters in strings
+	added BINMODE to allow files to be opened in binary mode rather than text mode (can be set via environment variable WMAWK2BINMODE, internal variable BINMODE, or via command line -W binmode=x x=1 for in, 2 for out or 3 for both in binary mode
+		=> also increased FILEBUFSIZE  	to 32768 as that is new optimum for whole test suite
+	open for read (unicode.c) now sets _O_SEQUENTIAL flag when opening file for reading (_O_RDONLY) 
+	ASORT define added, if defined then add WMAWK2 asort and asorti functions - uses parallel qsort from https://github.com/p-j-miller/yasort-and-yamedian 
+	More invalid printf fmt's are detected at compile time rather than runtime (eg printf "%s" ) - now if format is a constant string it will be be checked at compile time (and the format string will also be compiled)
+	NAN should be unordered (except when sorting!) - fixed.
 	
  */
-#define MAWK_EXTRA_VERSION_INFO "Windows Github Version 2.5 x64 by Peter Miller" /* define for additional text in --version. Date/time built, compiler used etc will be added when compiled */
+#define MAWK_EXTRA_VERSION_INFO "Windows Github Version 3.0 x64 by Peter Miller" /* define for additional text in --version. Date/time built, compiler used etc will be added when compiled */
 
 #define USE_CR_MATHS_FUNS /* if defined use cr_xxx maths functions - should give bitwise exact results whatever compier/OS/processor type is used, but might be a little slower than default functions. Used for power(**),sqrt,log,exp,sin,cos,atan2 */
 
@@ -48,6 +67,17 @@ version 2v5
 #define MAWK_SYSTIME /* if defined add systime() function that returns seconds since epoch as per mawk 1.3.4 and gawk - but this is an extension not defined in POSIX awk ) */
 
 #define MAWK_HEX_CONSTANTS /* if defined allow hex constants is 0x9abcd123, note if this is NOT defined this would be the string concatitation of 0 and the variable x9abcd123 (by default "") giving "0" which is probably not what was intended! */
+
+#define MAWK_BIT_FUNS /* if defined add  Bit-Manipulation functions to match gawk 3.1 */
+
+#define MAWK_ASORT /* if defined add asort function as per gawk 3.1 */
+
+// #define QSORT /* if defined sort for (in in array) loops - default is "random" order */
+
+#ifdef _WIN32
+ #define USE_BINMODE /* if defined allow files to be opened in binary mode rather than text mode */
+ #define DEFAULT_BINMODE 1 /* specify default value for BINMODE, 1 means we use it for input setting RS="\r?\n" sothat reads for "DOS" and UNIX format files both still work as previoulsy */
+#endif
 
 #ifdef USE_FAST_STRTOD 
 double fast_strtod(const char *s,char ** endptr); /* in atof.c */

@@ -71,7 +71,7 @@ file_find(STRING* sval, int type)
 	 switch (p->type = type)
 	 {
 	    case F_TRUNC:
-#if MSDOS
+#ifdef USE_BINMODE
 	       ostr = (binmode() & 2) ? "wb" : "w" ;
 #else
 	       ostr = "w" ;
@@ -81,7 +81,7 @@ file_find(STRING* sval, int type)
 	       break ;
 
 	    case F_APPEND:
-#if MSDOS
+#ifdef USE_BINMODE
 	       ostr = (binmode() & 2) ? "ab" : "a" ;
 #else
 	       ostr = "a" ;
@@ -100,7 +100,12 @@ file_find(STRING* sval, int type)
 
 	    case PIPE_OUT:
 	        {
-		    FILE* outp = popen(name,"w") ;
+#ifdef USE_BINMODE
+	         ostr = (binmode() & 2) ? "wb" : "w" ;
+#else
+	         ostr = "w" ;
+#endif	        
+		    FILE* outp = popen(name,ostr) ;
 		    if (outp == 0) goto out_failure ;
 		    p->ptr = outp ;
 		    flush_all_output() ;
@@ -420,14 +425,15 @@ enlarge_output_buffer(fp)
       mawk_exit(2) ;
    }
 }
-
+#endif /* MSDOS */
+#ifdef USE_BINMODE
 void
 stdout_init(void)
 {
-   if (!isatty(1))  enlarge_output_buffer(stdout) ;
+   // if (!isatty(1))  enlarge_output_buffer(stdout) ;
    if (binmode() & 2)
    {
-      setmode(1,O_BINARY) ; setmode(2,O_BINARY) ;
+      _setmode(1,O_BINARY) ; _setmode(2,O_BINARY) ;
    }
 }
-#endif /* MSDOS */
+#endif /* USE_BINMODE */

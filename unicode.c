@@ -28,13 +28,13 @@ It also redefines the following functions to suppport utf8 strings:
  2.2 26/7/2024 - fgets() added and stdin set to correct mode before calling umain() 
  2.3 4/8/2024  - use fputs() rather than puts() in test code below for pipes to avoid extra newlines being inserted in output
  2.4 5/8/2024  - when opening FILE * (fopen or popen) for reading need to use _setmode() to correctly read utf8 characters
- 2v5 6/8
- 2v6 6/8
+
+ 16/10/2026 	- open for read now sets _O_SEQUENTIAL flag when opening file for reading (_O_RDONLY) [ this flag is not supported for Linux]
  
 */
 
 /*----------------------------------------------------------------------------
- * Copyright (c) 2024 Peter Miller
+ * Copyright (c) 2024,2026 Peter Miller
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -144,6 +144,8 @@ int open( const char *u8filename, int oflag ,...)
  	 pmode=va_arg(ap, int); // get pmode
  	 va_end(ap); // must be called before open() terminates (once we have called va_start() )
  	}	
+ if(oflag & _O_RDONLY )
+ 	oflag|=_O_SEQUENTIAL; // PMi 16/10/2026 - optimise caching for sequential reads [ this option is not available in Linux ]
  fo= _wopen(wfilename, oflag,pmode);
  free(wfilename);
  return fo;

@@ -32,26 +32,43 @@ print_version(void)
 {
 
    printf(version_string, PATCH_STRING, DATE_STRING) ;
+   printf("This program is free software; you can redistribute it and/or modify\n");
+   printf("it under the terms of the GNU General Public License, version 3, 2007,\n");
+   printf("see http://www.gnu.org/licenses/.\n");
+   printf("\nThis program is distributed in the hope that it will be useful,\n");
+   printf("but WITHOUT ANY WARRANTY; without even the implied warranty of\n");
+   printf("MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n");
+   printf("GNU General Public License for more details.\n\n");
+   
 #ifdef MAWK_EXTRA_VERSION_INFO
 	printf("%s.\nCompiled on %s at %s\n",MAWK_EXTRA_VERSION_INFO,__DATE__,__TIME__); /* announce this version has some modifications by Peter Miller */
 #endif	
 #ifdef USE_FAST_STRTOD 
-	printf(" Built using fast_strtod()\n");
+	printf(" Built using fast_strtod() from https://github.com/p-j-miller/atof\n");
 #endif	
 #ifdef YA_SP_SPRINTF_DEFAULT
-	printf(" Built using ya_sprintf\n");
+	printf(" Built using ya_sprintf from https://github.com/p-j-miller/ya-sprintf\n");
 #endif
 #ifdef MAWK_SYSTIME 
-	printf(" Built to include systime() function\n");
+	printf(" Built to include timestamp functions (systime, mktime, strftime) using functions from https://github.com/p-j-miller/date-time\n");
+#endif	
+#ifdef MAWK_BIT_FUNS
+	printf(" Built to include  Bit-Manipulation functions and(), or(), xor(), strtonum(), etc.\n");
+#endif
+#ifdef MAWK_ASORT 
+	printf(" Built to include asort & asorti functions using parallel qsort from https://github.com/p-j-miller/yasort-and-yamedian \n");
 #endif	
 #ifdef MAWK_HEX_CONSTANTS
-	printf(" Built to allow hex constants like 0xabc123F or 0XaBc123\n");
+	printf(" Built to allow hex constants like 0xabc123F or 0XaBc123 and Octal constants like 0123 (starting with a zero and only digits 0-7)\n");
 #endif
 #ifdef USE_INTERNAL_RNG /* if not defined uses rand() and srand() from stdlib - the internal one is in rand.c which has a period of 2^127 */
  #include "rand.h" /* needed as this changes RAND_MAX */
 	printf(" Built to use internal random number generator (not stdlib one) with RAND_MAX=%u\n",RAND_MAX);
 #else
 	printf(" Built to use the stdlib random number generator which has RAND_MAX=%u\n",RAND_MAX);
+#endif
+#ifdef USE_BINMODE
+	printf(" Built to include support for BINMODE. Default value for BINMODE=%d (%s %s)\n",DEFAULT_BINMODE,(DEFAULT_BINMODE&1?"input=binary":"input=text"),(DEFAULT_BINMODE&2?"output=binary":"output=text") );
 #endif
 #ifdef FILEBUFSIZE
 	printf(" Built to use file buffers of size %u bytes\n",FILEBUFSIZE);
@@ -60,7 +77,7 @@ print_version(void)
  	printf(" Built with Unicode (utf8) support enabled for command line, environment variables, filenames and system/pipe commands\n");
 #endif 
 #ifdef USE_CR_MATHS_FUNS
-	printf(" Built to use (very accurate) cr_xxx maths functions for power(^),sqrt,log,exp,sin,cos,atan2\n");
+	printf(" Built to use (very accurate) cr_xxx maths functions from https://github.com/p-j-miller/ya_crmath_lib for power(^),sqrt,log,exp,sin,cos,atan2\n");
 #endif
 #if defined(__VERSION__) && defined( __GNUC__)
     printf(" Compiled with gnuc version %s ",__VERSION__);

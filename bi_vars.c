@@ -39,7 +39,7 @@ static const char *bi_var_names[NUM_BI_VAR] = {
 "RLENGTH" ,
 "RSTART" ,
 "SUBSEP"
-#if MSDOS
+#ifdef USE_BINMODE
 , "BINMODE"
 #endif
 } ;
@@ -50,8 +50,11 @@ void  bi_vars_init(void)
 { register int i ;
   register SYMTAB *s ;
 
-
-  for ( i = 0 ; i < NUM_BI_VAR ; i++ )
+#ifdef USE_BINMODE
+  for ( i = 0 ; i < (traditional_flag?NUM_BI_VAR-1:NUM_BI_VAR) ; i++ ) // PMi - don't add BINMODE if traditional_flag is set
+#else
+  for ( i = 0 ; i < NUM_BI_VAR ; i++ ) 
+#endif  
   { s = insert( bi_var_names[i] ) ;
     s->type = i <= 1 ? ST_NR : ST_VAR ;
     s->stval.cp = bi_vars + i ;
@@ -78,7 +81,8 @@ void  bi_vars_init(void)
   NR->type = FNR->type = C_DOUBLE ;
   /* dval is already 0.0 */
 
-#if  MSDOS
-  BINMODE->type = C_DOUBLE ;
+#ifdef USE_BINMODE
+  if(!traditional_flag)
+  	BINMODE->type = C_DOUBLE ;
 #endif
 }

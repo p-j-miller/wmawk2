@@ -154,15 +154,15 @@ da(INST* start, FILE* fp)
 	    {
 	       case C_RE:
 	           {
-		       const STRING* sval = re_uncompile(cp->ptr) ;
-#if defined(_WIN32) || defined(_WIN64)
-			   fprintf(fp, "pushc\t0x%p\t", cp->ptr) ;
-#else		       
-		       fprintf(fp, "pushc\t0x%lx\t", (long) cp->ptr) ;
+		        const STRING* sval = re_uncompile(cp->ptr) ;
+#if 1 
+				fprintf(fp, "pushc\t") ;
+#else /* original code - prints a pointer which changes every execution */
+			    fprintf(fp, "pushc\t0x%p\t", cp->ptr) ;
 #endif		       
-		       visible_string(fp,sval,'/') ;
-		       fputc('\n',fp) ;
-		    }
+		        visible_string(fp,sval,'/') ;
+		        fputc('\n',fp) ;
+		       }
 		  break ;
 
 	       case C_SPACE:
@@ -219,13 +219,13 @@ da(INST* start, FILE* fp)
 	 case _MATCH1:
 	    {
 	        const STRING* sval = re_uncompile(p->ptr) ;
-#if defined(_WIN32) || defined(_WIN64)
+#if 1
+			fprintf(fp, "match%d\t",
+		    p[-1].op == _MATCH1) ;
+#else /* orig code - prints a pointer which varies every run */
 			fprintf(fp, "match%d\t0x%p\t",
-		    p[-1].op == _MATCH1,  p->ptr) ;
-#else	        
-	        fprintf(fp, "match%d\t0x%lx\t",
-		    p[-1].op == _MATCH1, (long) p->ptr) ;
-#endif		    
+		    p[-1].op == _MATCH1,  p->ptr) ;	
+#endif	    
 		visible_string(fp, sval, '/') ;
 		fputc('\n', fp) ;
 	    }

@@ -61,6 +61,10 @@ ALoop* make_aloop(ARRAY, CELL*) ;
 void aloop_free(ALoop*) ;
 int aloop_next(ALoop*) ;
 
+#if defined(MAWK_ASORT)
+void make_asort(ARRAY Ain, ARRAY Asorted) ;
+ALoop* make_isort(ARRAY A) ;
+#endif
 
 #endif /* ARRAY_H */
 

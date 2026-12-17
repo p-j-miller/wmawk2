@@ -28,6 +28,9 @@ you agree to not name that product mawk.
 /* This file handles input files.  Opening, closing,
    buffering and (most important) splitting files into
    records, FINgets().
+   
+   Note that for unicode characters from the console to be read correctly under Windows, the fgets() function in unicode.c must be called - read() does not work.
+   This means that when stdin is the concole ( i.e. isatty() returns true) we call fgets() which is inherently line buffered.
 */
 
 #define  K256    (1024*256) 
@@ -48,9 +51,13 @@ FINdopen(int fd, int main_flag)
    fin->flags = main_flag ? (MAIN_FLAG | START_FLAG) : START_FLAG ;
    fin->end = fin->start = fin->buff = (char *) emalloc(FINBUFFSZ) ;
    fin->buffsz = FINBUFFSZ ;
-
-   if ((isatty(fd) && rs_shadow.type == SEP_CHAR && rs_shadow.c == '\n')
+#ifdef _WIN32
+   if ((isatty(fd) /*&& rs_shadow.type == SEP_CHAR && rs_shadow.c == '\n' */ ) /* with Windows we cannot depend on RS as we must use fgets() for unicode to work on the console */
        || (interactive_flag && fd == 0) )
+#else
+   if ((isatty(fd) && rs_shadow.type == SEP_CHAR && rs_shadow.c == '\n'  )
+       || (interactive_flag && fd == 0) )
+#endif       
    {
       /* interactive, i.e., line buffer this file */
       if (fd == 0)  fin->fp = stdin ;
@@ -84,7 +91,7 @@ FINopen(const char* filename, int main_flag)
    int fd ;
    int oflag = O_RDONLY ;
 
-#if  MSDOS
+#ifdef USE_BINMODE
    int bm = binmode() & 1 ;
    if (bm)  oflag |= O_BINARY ;
 #endif
@@ -92,8 +99,8 @@ FINopen(const char* filename, int main_flag)
    if ((filename[0] == '-' && filename[1] == 0) ||
        strcmp(filename,"/dev/stdin") == 0 )
    {
-#if  MSDOS
-      if (bm)  setmode(0, O_BINARY) ;
+#ifdef USE_BINMODE
+      if (bm && !isatty(0))  _setmode(0, O_BINARY) ;
 #endif
       return FINdopen(0, main_flag) ;
    }
@@ -108,7 +115,14 @@ FIN*
 FINpopen(const char* command)
 {
     FIN* ret = 0 ;
+#ifdef USE_BINMODE
+	FILE* fp;
+    int bm = binmode() & 1 ;
+    if (bm) fp = popen(command, "rb") ;
+    else fp = popen(command, "r") ;
+#else    
     FILE* fp = popen(command, "r") ;
+#endif    
     if (fp) {
         ret = FINdopen(fileno(fp), 0) ;
 	ret->fp = fp ;
@@ -399,6 +413,7 @@ enlarge_fin_buffer(FIN* fin)
 
   Note a return of less than size indicates EOF
  *--------------*/
+
 size_t
 fillbuff(int fd, char* target, size_t size)
 {
@@ -406,6 +421,7 @@ fillbuff(int fd, char* target, size_t size)
     size_t entry_size = size ;
 
     while (size>0) {
+    	// printf("fillbuff(fd=%d, entry_size=%zu, size=%zu)\n",fd,entry_size,size);
         switch (r = read(fd, target, size)) {
 	    case -1:
 	        errmsg(errno, "read error") ;
@@ -453,11 +469,11 @@ open_main(void)
 {
    CELL argc ;
 
-#if  MSDOS
+#ifdef USE_BINMODE
    int k = binmode() ;
 
-   if (k & 1)  setmode(0, O_BINARY) ;
-   if ( k & 2 ) { setmode(1,O_BINARY) ; setmode(2,O_BINARY) ; }
+   if ((k & 1) && !isatty(0))  _setmode(0, O_BINARY) ;// only setmode if not a tty
+   if ( k & 2 ) { _setmode(1,O_BINARY) ; _setmode(2,O_BINARY) ; }
 #endif
 
    cellcpy(&argc, ARGC) ;

@@ -27,7 +27,7 @@ you agree to not name that product mawk.
 #include "field.h"
 
 
-static void  process_cmdline(int, char **) ;
+static void  process_cmdline(int,int, char **) ;
 static void  set_ARGV(int, char **, int) ;
 static void  bad_option(const char *) ;
 static void  no_program(void) ;
@@ -70,23 +70,26 @@ initialize(int argc, char** argv)
    SET_PROGNAME() ;
 
    buffer_init() ;
-
-#if 0 /* now has to be done after we have processed command line as may set traditional_flag */
+   process_cmdline(1,argc, argv) ;// 1st pass of command line - this mainly just deals with the traditional flag
+#if 1 /* this was commented out till v3.0, to make traditional_flag work, however that broke setting variables on the command line */
    bi_vars_init() ;		 /* load the builtin variables */
    bi_funct_init() ;		 /* load the builtin functions */
    kw_init() ;			 /* load the keywords */
    field_init() ;
 #endif
-#if   MSDOS
+#ifdef USE_BINMODE
    {
-      char *p = getenv("MAWKBINMODE") ;
+      char *p = getenv("WMAWK2BINMODE") ;
 
       if (p)  set_binmode(atoi(p)) ;
+ #ifdef DEFAULT_BINMODE      
+      else set_binmode(DEFAULT_BINMODE);// if user has not set from environment variable, then use default value from config.h 
+ #endif      
    }
 #endif
 
 
-   process_cmdline(argc, argv) ;
+   process_cmdline(2,argc, argv) ;// 2nd pass of command line - this does most of the work 
 
    code_init() ;
    signal(SIGFPE, catch_fpe) ;
@@ -118,9 +121,11 @@ no_program(void)
 
 #define optarg optarg_			/* remove conflict with optarg in <getopt.h> */
 
-
+/* 1st pass of command line is done very early and basically just looks for traditional flag, 2nd pass does the real work 
+   Added Peter Miller for 3v0 as previously setting variables from the command line was broken 
+*/
 static void
-process_cmdline(int argc, char** argv)
+process_cmdline(int pass, int argc, char** argv)
 {
    int i, nextarg ;
    char *optarg ;
@@ -130,48 +135,48 @@ process_cmdline(int argc, char** argv)
    for (i = 1; i < argc && argv[i][0] == '-'; i = nextarg)
    {
       if (argv[i][1] == 0)	/* -  alone */
-      {
-	 if (!pfile_name) no_program() ;
-	 break ;		 /* the for loop */
-      }
+	      {
+		 	if (!pfile_name && pass==2) no_program() ;
+		 	break ;		 /* the for loop */
+	      }
       /* safe to look at argv[i][2] */
 
       /* handle two arguments that are now widely supported in most free and open-source software  */
       if (strncmp(argv[i], "--v", 3) == 0 ||
           strncmp(argv[i], "--V", 3) == 0)
-      {
-          /* --version  */
-	  print_version();
-	  /* no return */
-      }
+	      {
+	          /* --version  - done on pass 1 */
+		   print_version();
+		   /* no return */
+	      }
 
       if (strncmp(argv[i], "--h", 3) == 0 ||
           strncmp(argv[i], "--H", 3) == 0)
-      {
-          /* --help */
-	  print_help();
-	  /* no return */
-      }
+	      {
+	          /* --help  - done on pass 1 */
+		   print_help();
+		   /* no return */
+	      }
 
       if (argv[i][2] == 0)
       {
-	 if (i == argc - 1 && argv[i][1] != '-')
-	 {
-	    if (strchr("WFvf", argv[i][1]))
-	    {
-	       errmsg(0, "option %s lacks argument", argv[i]) ;
-	       mawk_exit(2) ;
-	    }
-	    bad_option(argv[i]) ;
-	 }
-
-	 optarg = argv[i + 1] ;
-	 nextarg = i + 2 ;
+		 if (i == argc - 1 && argv[i][1] != '-')
+		 {
+		    if (strchr("WFvf", argv[i][1]))
+		    {
+		       errmsg(0, "option %s lacks argument", argv[i]) ;
+		       mawk_exit(2) ;
+		    }
+		    bad_option(argv[i]) ;
+		 }
+	
+		 optarg = argv[i + 1] ;
+		 nextarg = i + 2 ;
       }
       else  /* argument glued to option */
       {
-	 optarg = &argv[i][2] ;
-	 nextarg = i + 1 ;
+		 optarg = &argv[i][2] ;
+		 nextarg = i + 1 ;
       }
 
       switch (argv[i][1])
@@ -182,7 +187,7 @@ process_cmdline(int argc, char** argv)
 	       optarg[0] += 'A' - 'a' ;
 	    if (optarg[0] == 'V')  print_version() ;
 	    if (optarg[0] == 'H')  print_help() ;
-	    else if (optarg[0] == 'D')
+	    else if (pass==2 && optarg[0] == 'D')
 	    {
 	       dump_code_flag = 1 ;
 	    }
@@ -190,26 +195,25 @@ process_cmdline(int argc, char** argv)
 	    {
 	       /* obsolete, silently ignore */
 	    }
-#if  MSDOS
-	    else if (optarg[0] == 'B')
+#ifdef USE_BINMODE
+	    else if (pass==2 && optarg[0] == 'B')
 	    {
 	       char *p = strchr(optarg, '=') ;
 	       int x = p ? atoi(p + 1) : 0 ;
-
 	       set_binmode(x) ;
 	    }
 #endif
-	    else if (optarg[0] == 'P')
+	    else if (pass==2 && optarg[0] == 'P')
 	    {
 	       posix_space_flag = 1 ;
 	       posix_repl_scan_flag = 1 ;
 	    }
 	    else if (optarg[0] == 'E')
-	    {
+	    {  if(pass==1) goto no_more_opts ;
 	       if ( pfile_name )
 	       {
-		  errmsg(0, "-W exec is incompatible with -f") ;
-		  mawk_exit(2) ;
+			  errmsg(0, "-W exec is incompatible with -f") ;
+			  mawk_exit(2) ;
 	       }
 	       else if ( nextarg == argc ) no_program() ;
 
@@ -217,67 +221,76 @@ process_cmdline(int argc, char** argv)
 	       i = nextarg + 1 ;
 	       goto no_more_opts ;
 	    }
-	    else if (optarg[0] == 'I')
+	    else if (pass==2 && optarg[0] == 'I')
 	    {
 	       interactive_flag = 1 ;
 	       setbuf(stdout,(char*)0) ;
 	    }
 	    else if (optarg[0] == 'T') /* added 15-9-2024 PJM */
 	    {  
-	       traditional_flag = 1 ;
+	       traditional_flag = 1 ; // must do this in pass 1
 	    }	    
-	    else  errmsg(0, "unknown option: -W %s", optarg) ;
+	    else if(pass==2) errmsg(0, "unknown option: -W %s", optarg) ;
 
 
 	    break ;
 
 	 case 'v':
-	    if (!is_cmdline_assign(optarg))
-	    {
-	       errmsg(0, "improper assignment: -v %s", optarg) ;
-	       mawk_exit(2) ;
-	    }
+	 	if(pass==2)
+	 		{
+		     if (!is_cmdline_assign(optarg))
+			    {
+			       errmsg(0, "improper assignment: -v %s", optarg) ;
+			       mawk_exit(2) ;
+			    }
+			}			    
 	    break ;
 
 	 case 'F':
-
-	    {
-	        /* recognize escape sequences */
-	        size_t len = rm_escape(optarg) ;
-	        cell_destroy(FS) ;
-	        FS->type = C_STRING ;
-	        FS->ptr =  new_STRING2(optarg,len) ;
-	        cast_for_split(cellcpy(&fs_shadow, FS)) ;
-	    }
+	    if(pass==2) 
+			{
+	         /* recognize escape sequences */
+	         size_t len = rm_escape(optarg) ;
+	         cell_destroy(FS) ;
+	         FS->type = C_STRING ;
+	         FS->ptr =  new_STRING2(optarg,len) ;
+	         cast_for_split(cellcpy(&fs_shadow, FS)) ;
+	    	}
 	    break ;
 
 	 case '-':
-	    if (argv[i][2] != 0)  bad_option(argv[i]) ;
+	    if (pass==2 && argv[i][2] != 0)  bad_option(argv[i]) ;
 	    i++ ;
 	    goto no_more_opts ;
 
 	 case 'f':
 	    /* first file goes in pfile_name ; any more go
 	       on a list */
-	    if (!pfile_name)  pfile_name = optarg ;
-	    else
-	    {
-	       tail = tail->link = ZMALLOC(PFILE) ;
-	       tail->fname = optarg ;
-	    }
+	    if(pass==2)
+	    	{
+		     if (!pfile_name)  pfile_name = optarg ;
+		     else
+		    	{
+		       	 tail = tail->link = ZMALLOC(PFILE) ;
+		       	 tail->fname = optarg ;
+		    	}
+		    }
 	    break ;
 
 	 default:
-	    bad_option(argv[i]) ;
+	    if(pass==2) bad_option(argv[i]) ;
       }
    }
 
  no_more_opts:
+   if(pass==1) return;
+#if 0 /* up to 2.5 initialisation was done here - but that meant setting variables from command line was broken */
    /* now do initialisations that may have been impacted by command line arguments - in particular -W traditional */
    bi_vars_init() ;		 /* load the builtin variables */
    bi_funct_init() ;		 /* load the builtin functions */
    kw_init() ;			 /* load the keywords */
    field_init() ;
+#endif   
    tail->link = (PFILE *) 0 ;
    pfile_list = dummy.link ;
 
@@ -416,7 +429,7 @@ static const char* const help[] = {
 "",
 "\t--help         displays this help message and exits 0.",
 "",
-"\t--version      displays mawk version and exits 0.",
+"\t--version      displays wmawk3 version and exits 0.",
 "",
 "Normal awk-implementation options:",
 "",
@@ -430,7 +443,7 @@ static const char* const help[] = {
 "\t--             indicates the unambiguous end of options.",
 "",
 "The above options are available with any IEEE 1003 POSIX-compatible",
-"implementation of AWK.  mawk-specific options are prefaced with -W.",
+"implementation of AWK.  wmawk2-specific options are prefaced with -W.",
 "",
 "\t-W dump        writes an assembler-like listing of the internal",
 "\t               representation of the program to stdout and exits 0 (on",
@@ -446,12 +459,16 @@ static const char* const help[] = {
 "\t               from stdin.  Records from stdin are lines regardless of",
 "\t               the value of RS.",
 "",
-"\t-W posix       forces mawk not to consider '\\n' to be space and \\\\",
+"\t-W posix       forces wmawk2 not to consider '\\n' to be space and \\\\",
 "\t               is always \\ on the second scan of a replacement string.",
 "",
-"\t-W traditional disables new functions added to original mawk2, e.g. systime().",
+"\t-W traditional disables new functions added to original wmawk2, e.g. systime().",
 "",
-"\t-W version     displays mawk version and exits 0.",
+"\t-W binmode=n   sets BINMODE to n, 0 gives text mode for i/o,",
+"\t               1 binary in/text out, 2 text in/binary out, 3=binary i/o - see manual for more details",
+"",
+"",
+"\t-W version     displays wmawk2 version and exits 0.",
 "",
 "Just the first letter for each option is enough.  For example, -Wv, -W v ",
 "and --v are equivalent to -W version or --version.",

@@ -583,19 +583,21 @@ slow_field_ptr(int i)
     return &fbankv[i >> FB_SHIFT][i & (FBANK_SZ - 1)];
 }
 
-#if USE_BINMODE
+#ifdef USE_BINMODE
+int bin_mode_trad=0; // PMi: used in place of BINMODE variable if we are in traditional mode 
 
-/* read current value of BINMODE */
+/* read current value of BINMODE (or bin_mode_trad if in traditional mode)*/
 int
 binmode(void)
 {
+ 	if(traditional_flag) return bin_mode_trad; // PMi 
     CELL c;
 
     cast1_to_d(cellcpy(&c, BINMODE));
     return d_to_int(c.dval);
 }
 
-/* set BINMODE and RS and ORS
+/* set BINMODE (or bin_mode_trad if in traditional mode) and RS and ORS
    from environment or -W binmode=   */
 
 void
@@ -606,18 +608,24 @@ set_binmode(int x)
 
     /* set RS */
     c.type = C_STRING;
-    c.ptr = (PTR) new_STRING((change && (x & 1)) ? "\r\n" : "\n");
-    field_assign(RS, &c);
+    c.ptr = (PTR) new_STRING((change && (x & 1)) ? "\r?\n" : "\n");// was "\r\n" which was OK for DOS/Windows created file, but did not work correctly for files with just \n (e.g. ones that started life in Unix/Linux)
+    field_assign(RS, &c); 
     free_STRING(string(&c));
 
     /* set ORS */
     cell_destroy(ORS);
     ORS->type = C_STRING;
-    ORS->ptr = (PTR) new_STRING((change && (x & 2)) ? "\r\n" : "\n");
+    ORS->ptr = (PTR) new_STRING((change && (x & 2)) ? "\r\n" : "\n");// ORS is only used to output "terminator" for print statements, it does not alter printf statements - user has a choice based on "x&4"
 
-    cell_destroy(BINMODE);
-    BINMODE->type = C_DOUBLE;
-    BINMODE->dval = (double) x;
+	if(traditional_flag)
+		{bin_mode_trad=x;// PMi
+		}
+	else
+		{
+    	 cell_destroy(BINMODE);
+    	 BINMODE->type = C_DOUBLE;
+    	 BINMODE->dval = (double) x;
+    	}
 }
 
 #endif /* USE_BINMODE */

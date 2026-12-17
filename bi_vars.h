@@ -36,8 +36,8 @@ you agree to not name that product mawk.
 #define  RSTART    (bi_vars+7)
 #define  SUBSEP    (bi_vars+8)
 
-#if  MSDOS
-#define  BINMODE   (bi_vars+9)
+#ifdef USE_BINMODE
+#define  BINMODE   (bi_vars+9)   /* PMi: note this variable is not created in traditional mode (and must therefore be last in the list  */
 #define  NUM_BI_VAR  10
 #else
 #define  NUM_BI_VAR  9

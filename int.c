@@ -30,11 +30,11 @@ uint64_t d_to_u64(double d)
 {
     if (d >= UINT64_MAX_DOUBLE) return UINT64_MAX ;
     if (d >= 0.0) return (uint64_t) d ;
-    {
-        int64_t x = INT64_MIN ;
-        if (d > INT64_MIN_DOUBLE) x = (int64_t) d ;
+
+    int64_t x = INT64_MIN ;
+    if (d > INT64_MIN_DOUBLE) x = (int64_t) d ;
 	return (uint64_t) x ;
-    }
+
 }
 
 

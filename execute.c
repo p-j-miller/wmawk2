@@ -13,7 +13,7 @@ If you import elements of this code into another product,
 you agree to not name that product mawk.
 ********************************************/
 
-
+#include <stdbool.h>
 #include "mawk.h"
 #include "code.h"
 #include "memory.h"
@@ -34,7 +34,7 @@ you agree to not name that product mawk.
 #endif 
 
 
-static int compare(CELL *) ;
+int compare(CELL *cp, bool nan_order);
 static int d_to_index(double) ;
 
 #ifdef	 NOINFO_SIGFPE
@@ -931,38 +931,43 @@ execute(
 
 	    /*	the relation operations */
 	    /*	compare() makes sure string ref counts are OK */
+	    /*  Peter Miller 19/11/2026 - note compare now takes a 2nd arg "nanorder" if false (as it should be here) it returns -2 if result is unordered 
+		    this is because IEC 60599 / IEEE 754 require comparisons with NAN's to be unordered 
+			
+			compare(x,false) returns -1 for <, 0 for = +1 for > and -2 for unordered
+		*/
 	 case _EQ:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
 	    sp->dval = t == 0 ? 1.0 : 0.0 ;
 	    break ;
 
 	 case _NEQ:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
-	    sp->dval = t ? 1.0 : 0.0 ;
+	    sp->dval = (t==-1 || t==1)? 1.0 : 0.0 ;// unordered and equal both return 0 (false) 
 	    break ;
 
 	 case _LT:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
-	    sp->dval = t < 0 ? 1.0 : 0.0 ;
+	    sp->dval = t == -1 ? 1.0 : 0.0 ;
 	    break ;
 
 	 case _LTE:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
-	    sp->dval = t <= 0 ? 1.0 : 0.0 ;
+	    sp->dval = (t==0 || t==-1) ? 1.0 : 0.0 ;
 	    break ;
 
 	 case _GT:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
 	    sp->dval = t > 0 ? 1.0 : 0.0 ;
 	    break ;
 
 	 case _GTE:
-	    t = compare(--sp) ;
+	    t = compare(--sp,false) ;
 	    sp->type = C_DOUBLE ;
 	    sp->dval = t >= 0 ? 1.0 : 0.0 ;
 	    break ;
@@ -1288,9 +1293,14 @@ test(CELL *cp)
 
 /* compare cells at cp and cp+1 and
    frees STRINGs at those cells
+   Peter Miller 19-11-2026 , 
+    if !nanorder && one or both are numbers equal to NAN then return -2 (new functionality)
+   	if cp > cp+1 return 1
+   	if cp==cp+1 return 0
+   	if cp<cp+1 return -1
+  For use when sorting nan_order should be true - in this case nan sorts as if its larger than infinity (and is signed so -NAN<-infinity; +Infinty<+NAN)  
 */
-static int
-compare(CELL *cp)
+int compare(CELL *cp, bool nan_order)
 {
    int k ;
 
@@ -1303,6 +1313,7 @@ compare(CELL *cp)
 
       case TWO_DOUBLES:
        two_d:
+     if(!nan_order && isunordered(cp->dval,(cp + 1)->dval)) return -2; /* if either number is NAN then unordered is true */
 	 return cp->dval > (cp + 1)->dval ? 1 :
 	    cp->dval < (cp + 1)->dval ? -1 : 0 ;
 
@@ -1310,6 +1321,9 @@ compare(CELL *cp)
       case STRING_AND_STRNUM:
        two_s:
 	 k = STRING_cmp(string(cp), string(cp + 1)) ;
+	 // string compare must also return -1,0 or 1 
+	 if(k<0) k=-1;
+	 else if(k>0) k=1;// 0 => 0 so nothing to do for that case
 	 free_STRING(string(cp)) ;
 	 free_STRING(string(cp + 1)) ;
 	 return k ;

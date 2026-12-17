@@ -11,11 +11,22 @@ the GNU General Public License, version 3, 2007.
 
 If you import elements of this code into another product, you agree to
 not name that product mawk.
+
+Changes Peter Miller November 2026
+	- to add asort() and asorti() functions (needed as these sort arrays)
+	- improved compile time error checking/processing of sprintf/printf constant formats
+	- tried to better deal with parsing of printf "zzz">0?"aaa":"bbb"  (which parses as printf "zzz" >(0?"aaa":"bbb") i.e. it writes zzz to the file bbb  )
+	by doing:
+	 statement :  PRINTF pmark pr_args {print_flag=1;} pr_direction separator 
+	 and removing print_flag=1 from pmark
+	  but this did NOT work e.g. printf "aaa" > "/dev\stderr" was parsed as a comparison between 2 strings , and using >> gave a syntax error
+	  
 ********************************************/
 
 
 %{
 #include <stdio.h>
+#include <stdbool.h>
 #include "mawk.h"
 #include "symtype.h"
 #include "code.h"
@@ -107,17 +118,17 @@ PTR   ptr ;
 %token  <ptr> DOUBLE STRING_ RE
 %token  <stp> ID   D_ID
 %token  <fbp> FUNCT_ID
-%token  <bip> BUILTIN  LENGTH
+%token  <bip> BUILTIN  LENGTH 
 %token   <cp>  FIELD
 
-%token  PRINT PRINTF SPLIT MATCH_FUNC SUB GSUB SPRINTF
+%token  PRINT PRINTF SPLIT MATCH_FUNC SUB GSUB SPRINTF ASORT_FUNC ISORT_FUNC
 /* keywords */
 %token  DO WHILE FOR BREAK CONTINUE IF ELSE  IN
 %token  DELETE  BEGIN  END  EXIT NEXT NEXTFILE RETURN  FUNCTION
 
 %type <start>  block  block_or_separator
 %type <start>  statement_list statement mark pmark
-%type <ival>   pr_args  printf_args
+%type <ival>   pr_args  printf_args pr_direction
 %type <arg2p>  arg2
 %type <start>  builtin
 %type <start>  getline_file
@@ -133,7 +144,7 @@ PTR   ptr ;
 %type <fbp>    funct_start funct_head
 %type <ca_p>   call_args ca_front ca_back
 %type <ival>   f_arglist f_args
-%type <ptr>    string_comma
+%type <ptr>    string_comma br_fmt_string
 
 %%
 /*  productions  */
@@ -441,15 +452,29 @@ builtin : SPRINTF mark LPAREN RPAREN
 	      code2op(_PUSHINT, $5 + 1) ;
 	      code2(_BUILTIN, bi_sprintf) ;
 	  }
+	| SPRINTF mark LPAREN STRING_ RPAREN
+	  { /* PMi: need to check no %s etc present in format string - as no arguments supplied other than format string  => adds 2 more shift/reduce conflicts making 8 in total */
+	       STRING* str = (STRING*) $4 ;
+		   const Form* form = parse_form(str) ;
+		   free_STRING(str) ;	  
+	      $$ = $2 ;
+	      if (form && form->num_args != 0) {
+   compile_error("wrong number of arguments to sprintf, needs %d, has %d",
+                    form->num_args+1, 1) ;
+              }	
+		  code2(PUSHFM, form) ;	  
+		  code2op(_PUSHINT,  1) ;
+	      code2(_BUILTIN, bi_sprintf) ;
+	  }
 	| SPRINTF mark LPAREN args RPAREN
-	  {
+	  {/* 1st argument is not a constant string - we will do checking of format string at runtime */
 	      $$ = $2 ;
 	      code2op(_PUSHINT, $4) ;
 	      code2(_BUILTIN, bi_sprintf1) ;
-	  }
+	  }	  
 	;
 
-string_comma : STRING_ COMMA
+string_comma : STRING_  COMMA
                {
 	           STRING* str = (STRING*) $1 ;
 		   const Form* form = parse_form(str) ;
@@ -458,8 +483,17 @@ string_comma : STRING_ COMMA
 		   code2(PUSHFM, form) ;
 		}
 	    ;
-             ;
-
+            
+br_fmt_string : LPAREN STRING_ RPAREN
+               {
+	           STRING* str = (STRING*) $2 ;
+		   const Form* form = parse_form(str) ;
+		   free_STRING(str) ;
+		   $$ = (PTR) form ;
+		   code2(PUSHFM, form) ;
+		   code2op(_PUSHINT,  1) ; /* only 1 arg in this use case */
+		}
+	    ;
 
 /* an empty production to store the code_ptr */
 mark : /* empty */
@@ -475,50 +509,106 @@ statement :  PRINT pmark pr_args pr_direction separator
 
 
 /* printf statment
-   - first case is same as print statment
-   - second case is first arg is const string no braces, at least one more arg
-   - third  case is first arg is const string inside braces, at least one more arg
-   last two cases are the usual
+   - first case is the generic case, in particular if the 1st arg is an expression (also picks up the case printf "fmt"  which is then detected as a special case)
+   - second case is ( "fmt" ) - we can syntax check fmt to make sure it does not expect extra args
+   - third case is first arg is const string no braces, at least one more arg
+   - forth  case is first arg is const string inside braces, at least one more arg
+   last two cases are the usual ones for constant fmt strings, the 1st case deals with non-constant formats 
 */
 statement :  PRINTF pmark pr_args pr_direction separator
-            { code2(_PRINT, bi_printf1) ;
-              print_flag = 0 ;
-              $$ = $2 ;
-	      if ($3 == 0) {
-	          compile_error("no arguments in call to printf") ;
-	      }
-	    }
+            {/* PMi - generic case  brackets optional, 1st arg can be an expression - also picks up the case printf "fmt" */ 
+			void visible_string(FILE* fp, const STRING* sval, int ec); /* in da.c */
+			const bool debug_print=false; /* set to true to get printfs for debugging , false removes them */
+			/* if format is a constant string we can "compile" it now */
+			 int nos_instr=code_offset-$2; 
+			 /* $4 is 0 if no "> file" , 1 if "> file" or ">> file" is present */ 
+			 if(debug_print) printf("Printf - generic case $3=%d, code_ptr[-nos_instr=%d]=0x%x code_ptr[2-nos_instr=%d]=0x%x, _PUSHS=0x%x,  _PUSHINT=0x%x, %d instructions pr_direction=%d\n",$3,-nos_instr,code_ptr[-nos_instr].op,2-nos_instr,code_ptr[2-nos_instr].op,_PUSHS, _PUSHINT,code_offset-$2,$4);
+			 if($3==1 && ( ($4==0 && nos_instr==4) || ($4==1 && nos_instr==8)) && code_ptr[2-nos_instr].op==_PUSHINT && code_ptr[-nos_instr].op==_PUSHS)
+				{/* printf "zz" => pushs "zz", pushint 1, printf1 -> note we have not yet placed printf1 ($3=1 in this case as only 1 argument to printf)
+				    printf "zz" > "file" => pushs "zz", pushint 1,pushs "file", pushint -1, printf1
+				    Note that printf  "hello%s","zz" => pushfm      "hello"%s, pushs       "zz",  pushint     2, printf (in this case $3 = 2 as 2 args to printf)
+				    and printf "hello" "zz" => pushs       "hello", pushs       "zz", cat, pushint     1, printf1 -> note in this case [and the one above], code_offset-$2 (the number of instructions compiling this statement so far) != 4 (its 7 for this example)
+				    so we can only pickup the 1st case (just printf "zz") or 3rd (printf "zz" > "file") - luckily those are the only cases we need as all the others are already covered 
+				 */
+				 STRING *str= (STRING *) code_ptr[1-nos_instr].ptr ;
+				 if(debug_print) 
+					{printf(" - constant str found for format:");
+					 visible_string(stdout, str, '"');
+					 printf("\n");
+					}
+				 /* parse format string */
+				 const Form* form = parse_form(str) ;
+				 free_STRING(str) ;/* no longer needed, captured within form */
+				 // change compiled code to pushfm , pushint, printf
+				 code_ptr[-nos_instr].op=PUSHFM;
+				 code_ptr[1-nos_instr].ptr= (PTR)form;
+				 if(debug_print) printf(" format compiled: &form=%p, form->num_args=%d\n",form,form?form->num_args:0);
+				 if(form && form->num_args+1 !=code_ptr[3-nos_instr].op)
+					{
+				 	 compile_error("wrong number of arguments to printf, needs %d, has %d",
+						form->num_args+1, code_ptr[3-nos_instr].op);
+					}
+				  code2(_PRINT, bi_printf) ;
+				  print_flag = 0 ;
+				  $$ = $2 ;					
+				}
+			 else
+				{/* format is not a constant - will have to parse format at runtime */
+				 code2(_PRINT, bi_printf1) ;
+				  print_flag = 0 ;
+				  $$ = $2 ;
+				  if ($3 == 0) 
+						{
+						 compile_error("no arguments in call to printf") ;
+						}
+				}
+	    }		 
+	  |  PRINTF pmark  br_fmt_string  pr_direction separator
+	     {  /* PMi - case with just ( format ) and no other arguments */
+		  const Form* form = (Form*) $3 ;		 
+	      if (form && form->num_args != 0) 
+			{
+			 compile_error("wrong number of arguments to printf, needs %d, has %d",
+                    form->num_args+1, 1) ;
+			}
+         code2(_PRINT, bi_printf) ;		 
+         print_flag = 0 ;
+		 $$ = $2 ;
+	     }				 
 	  |  PRINTF pmark string_comma printf_args pr_direction separator
 	     {  const Form* form = (Form*) $3 ;
-	        if (form && form->num_args != $4) {
-   compile_error("wrong number of arguments to printf, needs %d, has %d",
+	        if (form && form->num_args != $4) 
+				{
+				 compile_error("wrong number of arguments to printf, needs %d, has %d",
                     form->num_args+1, $4+1) ;
-		}
+				}
 	        code2(_PRINT, bi_printf) ;
 	        print_flag = 0 ;
-		$$ = $2 ;
+			$$ = $2 ;
 	     }
 	  |  PRINTF pmark LPAREN string_comma printf_args RPAREN pr_direction separator
 	     {  const Form* form = (Form*) $4 ;
-	        if (form && form->num_args != $5) {
-   compile_error("wrong number of arguments to printf, needs %d, has %d",
+	        if (form && form->num_args != $5) 
+				{
+				 compile_error("wrong number of arguments to printf, needs %d, has %d",
                     form->num_args+1, $5+1) ;
-		}
+				}
 	        code2(_PRINT, bi_printf) ;
 	        print_flag = 0 ;
-		$$ = $2 ;
-	     }
+			$$ = $2 ;
+	     }	 
 	  ;
 
 pmark   :  /* empty */
            { $$ = code_offset ;
-	     print_flag = 1 ;
-	   }
+			 print_flag = 1 ;
+			}
 	;
 
 printf_args : args
            { code2op(_PUSHINT, $1 + 1) ;
-	   }
+		    $$=$1;
+		}
 	   ;
 
 pr_args :  arglist { code2op(_PUSHINT, $1) ; }
@@ -540,8 +630,11 @@ arg2   :   expr  COMMA  expr
         ;
 
 pr_direction : /* empty */
+			{$$=0;}
              |  IO_OUT  expr
-                { code2op(_PUSHINT, $1) ; }
+                { code2op(_PUSHINT, $1) ; 
+				 $$=1;
+				}
              ;
 
 
@@ -886,10 +979,50 @@ split_back  :   RPAREN
                 }
             ;
 
-/* sprintf -- try to parse form at compile time *
+/*  asort(array [, array]) */
 
-p_expr
+p_expr : ASORT_FUNC mark LPAREN ID RPAREN
+         { 
+           $$ = $2 ;
+       	  check_array($4) ;
+ 	      code_array($4) ;
+           code1(_PUSHINT) ; code1(1) ;
+           code2(_BUILTIN, bi_asort) ; 
+         }
+       | ASORT_FUNC mark LPAREN ID COMMA ID RPAREN
+         { 
+           $$ = $2 ;
+       	   check_array($6) ;
+ 	      code_array($6) ;
+       	   check_array($4) ;
+ 	       code_array($4) ;
+           code1(_PUSHINT) ; code1(2) ;
+           code2(_BUILTIN, bi_asort) ; 
+         }
+       ;
+	   
+/*  asorti(array [, array]) */
 
+p_expr : ISORT_FUNC mark LPAREN ID RPAREN
+         { 
+           $$ = $2 ;
+       	  check_array($4) ;
+ 	      code_array($4) ;
+           code1(_PUSHINT) ; code1(1) ;
+           code2(_BUILTIN, bi_isort) ; 
+         }
+       | ISORT_FUNC mark LPAREN ID COMMA ID RPAREN
+         { 
+           $$ = $2 ;
+       	   check_array($6) ;
+ 	      code_array($6) ;
+       	   check_array($4) ;
+ 	       code_array($4) ;
+           code1(_PUSHINT) ; code1(2) ;
+           code2(_BUILTIN, bi_isort) ; 
+         }
+       ;	   
+	   
 /* length is now overloaded to return size of an array
    note: first two rules give SR conflict, but S is correct so it's ok */
 p_expr :  LENGTH

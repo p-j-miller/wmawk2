@@ -17,8 +17,12 @@ Notangle is part of Norman Ramsey's noweb literate programming package.
 Noweb home page: http://www.cs.tufts.edu/~nr/noweb/
 
 It's easiest to read or modify this file by working with array.w.
-*/
 
+31/10/2026 Mods Peter Miller to support MAWK asort() function if MAWK_ASORT defined (in config.h)
+
+*/
+#include <stdbool.h>
+#include "config.h"	/* MAWK_ASORT & QSORT may be defined in this header */
 #include "mawk.h"
 #include "symtype.h"
 #include "memory.h"
@@ -32,7 +36,7 @@ static void array_int_to_str(ARRAY) ;
 static void array_split_to_int(ARRAY) ;
 static void array_split_to_str(ARRAY) ;
 
-#ifdef QSORT
+#if defined(QSORT) || defined(MAWK_ASORT)
 static int i_compare(const void*, const void*) ;
 static int s_compare(const void*, const void*) ;
 #endif
@@ -60,9 +64,11 @@ static void itable_free(ITable*) ;
 static void itable_convert_i_to_s(ITable*) ;
 
 static void double_num_buckets(ITable*) ;
-        
+
+static CELL* array_to_cell_vector(ITable* it);        
 static int64_t* itable_i_vector(ITable*) ;
 static STRING** itable_s_vector(ITable*) ;
+
 CELL* array_find(ARRAY A, CELL *cp, int create_flag)
 {
     CELL key ; /* a copy of *cp */
@@ -197,6 +203,7 @@ void array_clear(ARRAY A)
     A->size = 0 ;
     A->type = AY_NULL ;
 }
+
 ALoop* make_aloop(ARRAY A, CELL* cp) 
 {
     ALoop* al = (ALoop*)zmalloc(sizeof(ALoop)) ;
@@ -219,6 +226,63 @@ ALoop* make_aloop(ARRAY A, CELL* cp)
     }
     return al ;
 }
+
+#if defined(MAWK_ASORT)
+static int a_compare(const void* l, const void* r);
+
+void make_asort(ARRAY Ain, ARRAY Asorted) /* sort array values, put result in Asorted, Asorted is allowed to equal Ain */
+{
+	// static CELL* array_to_cell_vector(ITable* it)    
+    if (Ain->type == AY_INT || Ain->type == AY_STR)
+    	{CELL *cv=array_to_cell_vector((ITable*)(Ain->ptr));
+    	 size_t in_size=Ain->size;
+    	 array_clear(Asorted);// clear array ready to receive result
+    	 Asorted->ptr=cv;
+    	 Asorted->type=AY_SPLIT;
+    	 Asorted->size=in_size;
+    	}
+	 else if(Ain->type==AY_SPLIT)
+	 	{if(Ain!=Asorted)  
+		 	{// need to create a copy of Ain values and sort those
+		 	 size_t in_size=Ain->size;
+			 CELL *cv=(CELL *) zmalloc(sizeof(CELL)*in_size); 
+			 for(size_t i=0;i<in_size;++i) 
+			 	cellcpy(cv+i, ((CELL *)(Ain->ptr))+i) ; // copy cells - cannot just use memcpy as cells may contain strings which need their reference count updating 
+			 array_clear(Asorted);// clear array ready to receive result
+			 Asorted->ptr=cv;
+    	 	 Asorted->type=AY_SPLIT;
+    	 	 Asorted->size=in_size;
+    		} 
+		 // if Ain==Asorted	there is nothing to do here as Ain->ptr is already type AY_SPLIT and so in the required form
+    	}
+     else return;// just in case! could be Ain->type==AY_NULL
+	 // array is now always AY_SPLIT - need to sort cells
+	 qsort(Asorted->ptr, Asorted->size, sizeof(CELL), a_compare);
+	 return;    
+}
+
+ALoop*make_isort(ARRAY A) /* sort indices - works ok*/
+{
+    ALoop* al = (ALoop*)zmalloc(sizeof(ALoop)) ;
+    al->type = A->type ;
+    al->size = A->size ;
+    al->next = 0 ;
+    al->cp = NULL ;// not used here, only needed in a true loop context (for i in array) which this is not.
+    al->link = 0 ;
+    // type=AY_SPLIT does not need anything here as its by definition sorted - aloop_next() deals with this case correctly
+    if (al->type == AY_INT) {
+        al->ptr.ival = itable_i_vector((ITable*)(A->ptr)) ;
+        qsort(al->ptr.ival, al->size, sizeof(int64_t), i_compare) ;
+    }
+    else if (al->type == AY_STR) {
+        al->ptr.sval = itable_s_vector((ITable*)(A->ptr)) ;
+        qsort(al->ptr.sval, al->size, sizeof(STRING*), s_compare) ;
+    }
+    return al ;
+}
+
+#endif
+
 void aloop_free(ALoop* al)
 {
     if (al->type == AY_INT) {
@@ -346,21 +410,40 @@ static void array_split_to_str(ARRAY A)
     A->ptr = tb ;
     /* A->size stayed the same */
 }
-#ifdef QSORT
-static int i_compare(const void* l, const void* r)
+
+#if defined(QSORT) || defined(MAWK_ASORT)
+[[maybe_unused]] static int  i_compare(const void* l, const void* r)
 {
     const int64_t* il = l ;
     const int64_t* ir = r ;
-    return *il - *ir ;
+    if(*il<*ir) return -1;
+    else if(*il>*ir) return 1;
+    else return 0;// equal
+    // was return *il - *ir ; - but this can overflow and give the wrong result
 }
 
-static int s_compare(const void* l, const void* r)
+[[maybe_unused]] static int s_compare(const void* l, const void* r)
 {
     STRING* const* sl = l ;
     STRING* const* sr = r ;
     return STRING_cmp(*sl,*sr) ;
 }
+
+extern int compare(CELL *cp, bool nan_order); // in execute.c - nan_order should be true to allow ordered sorting even with nan's
+[[maybe_unused]] static int a_compare(const void* l, const void* r)
+{
+    CELL*  cl = (CELL*)l ;
+    CELL*  cr = (CELL*)r ;
+    CELL c2[2];
+    c2[0].type=C_NOINIT;// neither cell is initialised yet
+    c2[1].type=C_NOINIT;
+    //cellcpy(CELL *target, CELL *source)
+    cellcpy(c2+0,cl);
+    cellcpy(c2+1,cr);
+    return compare(c2,true);// compare's two cells, and if required frees strings attached to those cells
+}
 #endif
+
 static ITable* make_empty_itable()
 {
     ITable* ret = ZMALLOC(ITable) ;
@@ -522,6 +605,25 @@ static void double_num_buckets(ITable* htable)
    htable->limit = (new_hmask+1) * MAX_AVE_BUCKET_SIZE ;
    htable->buckets = buckets ;
 }
+
+/* Peter Miller - convert an array to a vector of cells - used in asort - order of cells is random 
+	Does not change array it, so that probably needs to be deleted by a seperate call to itable_free()
+*/
+static CELL* array_to_cell_vector(ITable* it)
+{
+    CELL* ret = (CELL *)zmalloc(sizeof(CELL)*it->size) ;
+    unsigned r = 0 ;
+    unsigned i ;
+    for(i=0; r < it->size; i++) {
+        HNODE* p = it->buckets[i] ;
+        while(p) {
+            ret[r++] = p->cell ;
+            p = p->link ;
+        }
+    }
+    return ret ;
+}
+
 static int64_t*  itable_i_vector(ITable* it)
 {
     int64_t* ret = (int64_t*)zmalloc(sizeof(int64_t)*it->size) ;

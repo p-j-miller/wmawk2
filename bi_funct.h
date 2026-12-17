@@ -54,12 +54,25 @@ CELL * bi_srand(CELL *) ;
 CELL * bi_rand(CELL *) ;
 #ifdef MAWK_SYSTIME
 CELL * bi_systime(CELL *sp);
+CELL * bi_mktime(CELL *sp);
+CELL *bi_strftime(CELL *sp);
 #endif
+
+/* bit-manipulation functions */
+CELL * bi_and(CELL *) ;
+CELL * bi_or(CELL *) ;
+CELL * bi_xor(CELL *) ;
+CELL * bi_compl(CELL *) ;
+CELL * bi_lshift(CELL *) ;
+CELL * bi_rshift(CELL *) ;
+
+CELL *bi_strtonum(CELL *);
 
 /* other builtins */
 CELL * bi_close(CELL *) ;
 CELL * bi_system(CELL *) ;
 CELL * bi_fflush(CELL *) ;
-
+CELL * bi_asort(CELL *) ;
+CELL * bi_isort(CELL *) ;
 #endif  /* BI_FUNCT_H  */
 
