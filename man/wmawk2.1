@@ -25,7 +25,7 @@ Programming Language,\f[R] Addison\-Wesley Publishing, 1988.
 (Hereafter referred to as the AWK book.)
 \f[B]Wmawk2\f[R] conforms to the Posix 1003.2 (draft 11.3) definition of
 the AWK language which contains a few features not described in the AWK
-book, and \f[B]Wmawk2\f[R] provides a small number of extensions.
+book, and \f[B]Wmawk2\f[R] provides a number of extensions.
 .PP
 \f[B]Wmawk2\f[R] a port of mawk 1.9.9.6 to Windows.
 It was created because the version of on github (
@@ -62,7 +62,8 @@ standard input when the list is empty.
 The input is broken into records as determined by the record separator
 variable, \f[B]RS\f[R].
 Initially, \f[B]RS\f[R] = \[dq]\[rs]n\[dq] and records are synonymous
-with lines.
+with lines (it\[cq]s actually a bit more complex than this, see Table
+1\- impact of different values of BINMODE ).
 Each record is compared against each \f[I]pattern\f[R] and if it
 matches, the program text for \f[I]{action}\f[R] is executed.
 .PP
@@ -123,8 +124,8 @@ Also gives a summary of the processor\[cq]s capabilities (sse and avx).
 .RE
 .RS
 .PP
-Note SSE4.2 is required by Wmawk2 version 2.1 and above \[en] not having
-this should result in an error message when Wmawk2 is started.
+Note AVX2 and FMA are required by Wmawk2 version 2.5 and above \[en] not
+having this should result in an error message when Wmawk2 is started.
 .RE
 .SS Normal awk\-implementation options:
 .TP
@@ -145,7 +146,7 @@ indicates the unambiguous end of options.
 The above options will be available with any Posix compatible
 implementation of AWK, and implementation specific options are prefaced
 with \f[B]\-W\f[R].
-\f[B]Wmawk2\f[R] provides eight:
+\f[B]Wmawk2\f[R] provides nine:
 .PP
 \-W help
 .PP
@@ -165,23 +166,248 @@ program to stdout and exits 0 (on successful compilation).
 \-W interactive
 sets unbuffered writes to stdout and line buffered reads from stdin.
 Records from stdin are lines regardless of the value of \f[B]RS\f[R].
+If this the default if the input is coming from the console (i.e.
+from the keyboard rather than a file) [ this was required for Unicode
+characters to work correctly under Windows].
 .TP
 \-W exec \f[I]file\f[R]
 Program text is read from \f[I]file\f[R] and this is the last option.
 .TP
 \-W sprintf=\f[I]num\f[R]
 This option is obsolete, its left for backwards compatibility with mawk
-version 1.
+version 1, but is ignored.
 .TP
 \-W traditional
 This option disables Wmawk2 extensions (like systime()) which are not in
 the original mawk2.
 These are marked \[lq]\f[CR]Wmawk2 extension\[rq] in this manual.\f[R]
 .TP
-\-W posix_space
-forces \f[B]Wmawk2\f[R] not to consider \[aq]\[rs]n\[aq] to be space.
+\-W posix
+forces \f[B]Wmawk2\f[R] not to consider \[aq]\[rs]n\[aq] to be space and
+\[rs]\[rs] is always \[rs] on the second scan of a replacement string.
+.TP
+\-W binmode=num
+This option (which is new with Wmawk2 3v0) defines if input and output
+is done in text or binary mode as per the table below.
+You can also define this from Windows using the environment variable
+WMAWK2BINMODE or by using the command line arguments \-v BINMODE=num .
+If not in traditional mode the variable BINMODE is available in your awk
+script (but RS and ORS are not changed by an assignment to BINMODE in an
+awk script).
+Note that the default value for BINMODE is 1 (green in the table below).
+Before Wmawk2 3v0, binmode was not available, and it behaved like
+binmode=0.
 .PP
-The short forms \f[B]\-W\f[R][hvdiestp] are recognized.
+Table 1\- impact of different values of BINMODE
+.TS
+tab(@);
+lw(14.0n) lw(14.0n) lw(14.0n) lw(14.0n) lw(14.0n).
+T{
+.PP
+Value of BINMODE
+T}@T{
+.PP
+Input mode
+T}@T{
+.PP
+Output mode
+T}@T{
+.PP
+RS
+T}@T{
+.PP
+ORS
+T}
+_
+T{
+.PP
+0
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+T{
+.PP
+1
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+\[rs]r?\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+T{
+.PP
+2
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]r\[rs]n
+T}
+T{
+.PP
+3
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+\[rs]r?\[rs]n
+T}@T{
+.PP
+\[rs]r\[rs]n
+T}
+T{
+.PP
+4
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+T{
+.PP
+5
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+T{
+.PP
+6
+T}@T{
+.PP
+Text
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+T{
+.PP
+7
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+Binary
+T}@T{
+.PP
+\[rs]n
+T}@T{
+.PP
+\[rs]n
+T}
+.TE
+.PP
+When the input is in text mode a \[rs]r\[rs]n sequence is read as
+\[rs]n.
+.PP
+When the output is in text mode a \[rs]n printed from an awk script is
+converted into a \[rs]r\[rs]n .
+.PP
+When input is in binary mode all characters are passed to the Awk
+interpreter, and when the output is in binary mode no conversion of
+characters is done on output.
+.PP
+With binmode=1, while the input is in binary mode (so all characters are
+passed to WMAWK2) as RS=\[rs]r?\[rs]n , a \[rs]r\[rs]n sequence behaves
+identically (as seen by the awk script) as using text mode and having
+RS=\[rs]n.
+.PP
+This complication is because Windows (and MSDOS before it) decided that
+lines in a text file would end in \[rs]r\[rs]n (CR LF) \[en] rather than
+follow the UNIX approach of just using \[rs]n (which was later copied by
+Linux).
+The default value (binmode=1) is significantly faster (typically 40\-50%
+faster) on reading text files than 2v5 while binmode=0 is the same speed
+as 2v5.
+If Wmawks input comes from the console rather than a file then its input
+mode is not changed to binary, and the input will be processed after
+every <ENTER> (newline) whatever the setting of RS.
+.PP
+Note that if you run a wmawk2 script that changes RS it \f[I]might\f[R]
+give different results in 3v0 (and above) compared to 2v5 (and below).
+In that case you must either change the script or set binmode=0 (this
+can be done by using the environment variable WMAWK2BINMODE, and this
+can be set on logon in Windows so the default can be overridden if
+required).
+The author normally tries very hard to keep backwards compatibility, but
+in this case the extra speed of the new default (and scripts that change
+RS in a way that would give different results for 3v0 vs.
+2v5 are rare, and if this was a big issue to any user an environment
+variable setting can restore the 2v5 default) meant an exception was
+made.
+.PP
+Note that you cannot change the mode of a file/pipe after it has been
+opened, so changes to BINMODE in a script only impact files/pipes opened
+after the assignment to BINMODE.
+.PP
+RS and ORS can be changed at any time, any changes apply when the next
+line is read in or on the next print statement for ORS.
+Please remember that printf() does not use ORS, so when the output is in
+binary mode a printf(\[lq]\[rs]n\[rq]) will always print the single
+character \[rs]n.
+Wmawk will be able to read the resultant file, but other Windows
+programs might not be able to.
+Printf(\[lq]%s\[rq],ORS) can of course be used if you actually want to
+print a \[lq]newline\[rq] in the same way as the print() function.
+.PP
+If you need to write code that is compatible with other versions of awk
+you need to read their respective manuals carefully, but for example
+some versions of gawk do provide BINMODE with similar functionality to
+that described here.
+.PP
+The short forms \f[B]\-W\f[R][hvdiestpb] are recognized.
 .PP
 Note that the space after \-W is optional, and upper and lower case are
 equivalent.
@@ -250,20 +476,25 @@ All numbers are represented internally and all computations are done in
 floating point arithmetic.
 So, for example, the expression 0.2e2 == 20 is true and true is
 represented as 1.0.
-Wmawk2 version 2.0 and above also allow hexadecimal constants (only) in
-awk scripts prefixed by 0X or 0x, e.g.
+Wmawk2 version 2.0 and above also allow hexadecimal constants in awk
+scripts prefixed by 0X or 0x, e.g.
 0xff is equivalent to the decimal number 255.
 Earlier versions of Wmawk2 would consider numeric constants starting 0x
 or 0X to be equal to zero (so 0xff would be considered as 0).
-Octal constants are not supported by Wmawk2 (as this could change the
-meaning of some existing programs as 010 is 8 in octal, but 10 in
-decimal).
+From version 3v0, Octal (base 8) constants in awk scripts are supported
+by Wmawk2, these are numbers starting with the digit 0 and containing
+only the digits 0 to 7.
+This means for example the number 010 would be treated as being in Octal
+and would have the decimal value of 8.
+The number 0.10 is still considered decimal, as is the number 0128 (as 8
+is not an octal digit).
 .PP
-String constants are enclosed in double quotes.
+String constants are enclosed in double quotes e.g.
 .PP
 \[dq]This is a string with a newline at the end.\[rs]n\[dq]
 .PP
 Strings can be continued across a line by escaping (\[rs]) the newline.
+.PP
 The following escape sequences are recognized.
 .IP
 .EX
@@ -314,8 +545,8 @@ before it is added to 2 and stored in y.
 The value stored in variable z will be typed string, and the value of x
 will be converted to string if necessary and concatenated with
 \[dq]hello\[dq].
-(Of course, the value and type stored in x is not changed by any
-conversions.)
+Of course, the value and type stored in x is not changed by any
+conversions.
 A string expression is converted to numeric using its longest numeric
 prefix as with the C function \f[I]atof\f[R]().
 A numeric expression is converted to string by replacing \f[I]expr\f[R]
@@ -335,6 +566,12 @@ numeric; if both operands are string the comparison is string; if one
 operand is string, the non\-string operand is converted and the
 comparison is string.
 The result is numeric, 1 or 0.
+In wmawk2 3v0 and above, using the numeric value \[lq]nan\[rq] (which is
+created for example by 0/0) will cause \f[I]nan\f[R] \f[B]rel\-op\f[R]
+\f[I]expr\f[R]2, \f[I]expr\f[R]1 \f[B]rel\-op\f[R] \f[I]nan\f[R] and
+\f[I]nan\f[R] \f[B]rel\-op\f[R] \f[I]nan\f[R] to return false.
+This means that \f[I]nan==nan returns false.\f[R] This rule on nan
+comparisons comes from IEC60559.
 .PP
 In boolean contexts such as, \f[B]if\f[R] ( \f[I]expr\f[R] )
 \f[I]statement\f[R], a string expression evaluates true if and only if
@@ -574,7 +811,7 @@ conditional		?  :
 logical or		||
 logical and		&&
 array membership	in
-matching		\[ti]   !\[ti]
+matching		\[ti]  !\[ti]
 relational		<  >   <=  >=  ==  !=
 concatenation	(no explicit operator)
 add ops		+  \-
@@ -671,24 +908,82 @@ OFS
 inserted between fields on output, initially = \[dq] \[dq].
 .TP
 ORS
-terminates each record on output, initially = \[dq]\[rs]n\[dq].
+terminates each record on output, initial value depends on BIMODE see
+Table 1.
 .TP
 RLENGTH
 length set by the last call to the built\-in function,
 \f[B]match()\f[R].
 .TP
 RS
-input record separator, initially = \[dq]\[rs]n\[dq].
+input record separator, initial value depends on BIMODE see Table 1.
 .TP
 RSTART
 index set by the last call to \f[B]match()\f[R].
 .TP
 SUBSEP
 used to build multiple array subscripts, initially = \[dq]\[rs]034\[dq].
+.RS
+.PP
+\f[B]BINMODE\f[R]
+.PP
+Not available in traditional mode.
+See Wmawk2 specific options near the start of this manual for more
+details.
+.RE
 .SS 8. Built\-in functions
+In the descriptions below function paramaters shown inside square
+brackets are optional, so for example \f[I]asort(source[,dest])\f[R] can
+either have one paramater as in \f[I]asort(source)\f[R], or two as in
+\f[I]asort(source,dest)\f[R].
 .SS String functions
 .TP
-gsub(\f[I]r,s,t\f[R]) gsub(\f[I]r,s\f[R])
+asort(\f[I]source\f[R][,\f[I]dest\f[R]])
+\f[CR]Wmawk2 extension available at 3v0 and above.\f[R]
+.RS
+.PP
+asort returns the number of elements in the array \f[I]source\f[R].
+The contents of \f[I]source\f[R] are sorted using wmawk2\[cq]s normal
+rules for comparing values (with the small difference that the number
+nan is made ordered, so it can be sorted) and the indices of the sorted
+values are replaced with sequential integers starting at 1.
+If the optional array \f[I]dest\f[R] is specified the sorted result is
+written to \f[I]dest\f[R], otherwise the sorted result is written to
+\f[I]source\f[R] (and the original indices of \f[I]source\f[R] are
+therefore lost).
+.RE
+.TP
+asorti(\f[I]source\f[R][,\f[I]dest\f[R]])
+\f[CR]Wmawk2 extension available at 3v0 and above.\f[R]
+.RS
+.PP
+asorti operates like asort(), but sorts the indices of \f[I]source\f[R]
+rather than the contents of \f[I]source\f[R].
+.PP
+As an example:
+.PP
+a[\[dq]last\[dq]] = \[dq]de\[dq]; a[\[dq]first\[dq]] = \[dq]sac\[dq];
+a[\[dq]middle\[dq]] = \[dq]cul\[dq]
+.PP
+asort(a)
+.PP
+results in a[1]=\[dq]cul\[dq], a[2]=\[dq]de\[dq] and a[3]=\[dq]sac\[dq],
+while:
+.PP
+a[\[dq]last\[dq]] = \[dq]de\[dq]; a[\[dq]first\[dq]] = \[dq]sac\[dq];
+a[\[dq]middle\[dq]] = \[dq]cul\[dq]
+.PP
+asorti(a)
+.PP
+results in a[1]=\[dq]first\[dq], a[2]=\[dq]last\[dq],
+a[3]=\[dq]middle\[dq]
+.PP
+These two sort functions offer the same functionality as the gawk
+functions of the same name in gawk version 3.2 .
+Sorting is extremely fast, using all available processor cores.
+.RE
+.TP
+gsub(\f[I]r,s[,t]\f[R])
 Global substitution, every match of regular expression \f[I]r\f[R] in
 variable \f[I]t\f[R] is replaced by string \f[I]s\f[R].
 The number of replacements is returned.
@@ -705,6 +1000,8 @@ The first character of \f[I]s\f[R] is in position 1.
 .TP
 length(\f[I]s\f[R])
 Returns the length of string \f[I]s\f[R].
+This is very fast in Wmawk2 as strings are stored internally as a length
+and a sequence of \[lq]length\[rq] bytes containing the string itself.
 .RS
 .PP
 If s is an array length returns the number of elements in the array.
@@ -720,7 +1017,7 @@ If the empty string is matched, \f[B]RLENGTH\f[R] is set to 0, and 1 is
 returned if the match is at the front, and length(\f[I]s\f[R])+1 is
 returned if the match is at the back.
 .TP
-split(\f[I]s,A,r\f[R]) split(\f[I]s,A\f[R])
+split(\f[I]s,A[,r]\f[R])
 String \f[I]s\f[R] is split into fields by regular expression
 \f[I]r\f[R] and the fields are loaded into array \f[I]A\f[R].
 The number of fields is returned.
@@ -732,10 +1029,10 @@ Returns a string constructed from \f[I]expr\-list\f[R] according to
 \f[I]format\f[R].
 See the description of printf() below.
 .TP
-sub(\f[I]r,s,t\f[R]) sub(\f[I]r,s\f[R])
+sub(\f[I]r,s[,t]\f[R])
 Single substitution, same as gsub() except at most one substitution.
 .TP
-substr(\f[I]s,i,n\f[R]) substr(\f[I]s,i\f[R])
+substr(\f[I]s,i[,n]\f[R])
 Returns the substring of string \f[I]s\f[R], starting at index
 \f[I]i\f[R], of length \f[I]n\f[R].
 If \f[I]n\f[R] is omitted, the suffix of \f[I]s\f[R], starting at
@@ -767,10 +1064,8 @@ sin(x)		Sine function, x in radians.
 
 sqrt(x)		Returns square root of x.
 .EE
-.PP
-\f[CR]srand(expr) \f[R]
 .TP
-\f[CR]srand()\f[R]
+\f[CR]srand(\f[R]\f[CR][\f[R]\f[CR]expr\f[R]\f[CR]]\f[R]\f[CR]) \f[R]
 .RS
 .PP
 \f[CR]Seeds the random number generator, using the clock if expr is omitted, and returns the value of the previous seed. Wmawk2 seeds the random number generator from the clock at startup so there is no real need to call srand(). Srand(expr) is useful for repeating pseudo random sequences.\f[R]
@@ -783,14 +1078,31 @@ sqrt(x)		Returns square root of x.
 .UE \c
 \f[CR] \f[R]
 .RE
+.RE
+.IP
+.EX
+Note that Wmawk2 version 2.4 and above uses ya_crmath_lib ( https://github.com/p\-j\-miller/ya_crmath_lib ) to give very accurate values for the cos, sin, atan2, sqrt, exp and log functions and the \[lq]\[ha]\[rq] (power) operator. Earlier versions (and other awk implementations) may give different results depending on the C compiler used to create the awk executable and the operating system used. 
+.EE
+.PP
+\f[CR]
+\f[R]
+.SS Time functions
 .PP
 \f[CR]systime()\f[R]\f[CR] \f[R]\f[CR]	\f[R]\f[CR]	\f[R]\f[CR]Wmawk2 extension. \f[R]\f[CR]Returns the current time\f[R]\f[CR] (UTC)\f[R]\f[CR] as the\f[R]
 .RS
 .PP
 \f[CR]number of seconds\f[R]\f[CR] \f[R]\f[CR]since \f[R]\f[CR]1970\-01\-0100:00:00 UTC\f[R]\f[CR] (the \[lq]Epoch\[rq]\f[R]\f[CR]).\f[R]\f[CR] This always returns an integer number of seconds. In April 2020 [just over 50 years after 1970\-01\-0100:00:00 UTC] it returned 1586616274.\f[R]
 .RE
+.RS
 .PP
-\f[CR]systime(\f[R]\f[CR]expr\f[R]\f[CR])\f[R]\f[CR] \f[R]\f[CR]	\f[R]\f[CR]Wmawk2 extension. If expr evaluates to 0 returns the UTC\f[R]
+\f[CR]This function is available in many other versions of awk, including gawk and awka.\f[R]
+.RE
+.PP
+\f[CR]systime(\f[R]\f[CR]expr\f[R]\f[CR])\f[R]\f[CR] \f[R]\f[CR]	\f[R]\f[CR]Wmawk2 extension\f[R]\f[CR] (unique to wmawk2)\f[R]\f[CR]. \f[R]
+.RS
+.PP
+\f[CR]If expr evaluates to 0 returns the UTC\f[R]
+.RE
 .RS
 .PP
 \f[CR]time in seconds \f[R]\f[CR]since\f[R]\f[CR] \f[R]\f[CR]1970\-01\-0100:00:00 UTC \f[R]\f[CR]with a 1us resolution. If expr evaluates to a non\-zero number (1 is recommended for future compatibility), returns local time to 1us resolution. Local time is correctly adjusted for the time zone and daylight savings time.\f[R]
@@ -800,15 +1112,79 @@ sqrt(x)		Returns square root of x.
 \f[CR]The \f[R]\f[CR]AWK\-library at \f[R]\c
 .UR https://github.com/p-j-miller/
 .UE \c
-\f[CR] contains functions to convert\f[R]\f[CR] the result of systime() into a human readable string (date/time), and to convert a human readable string into a number of seconds since the Epoch.\f[R]\f[CR]  \f[R]
+\f[CR] contains functions to convert\f[R]\f[CR] the result of systime() into a human readable string (date/time), and to convert a human readable string into a number of seconds since the Epoch\f[R]\f[CR] (but from wmawk 3v0, mktime() and \f[R]\f[CR]strftime\f[R]\f[CR]() are built into wmawk2, see below).\f[R]\f[CR]  \f[R]
 .RE
 .RS
 .PP
-\f[CR]Systime(0) is especially useful for timing the execution of awk scripts as it provides 1us resolution.\f[R]\f[CR]
+\f[CR]Systime(0) is especially useful for timing the execution of awk scripts as it provides 1us resolution.\f[R]
+.RE
+.PP
+\f[CR]
 \f[R]
+.PP
+\f[CR]mktime(datestring[,format])\f[R]
+.RS
+.PP
+\f[CR]Wmawk2 extension\f[R]\f[CR] available at 3v0 and above\f[R]\f[CR].\f[R]\f[CR] Mktime(datestring) is available in gawk version 3.1\f[R]\f[CR] (but only with integer seconds), use with \f[R]\f[CR],format\f[R]\f[CR] is unique to wmawk2.\f[R]
 .RE
+.RS
+.PP
+\f[CR]If format is not present the function turns \f[R]\f[CR]datestring\f[R]\f[CR] into a timestamp in the same format as systime\f[R]\f[CR](0). In this case datestring must be supplied in the form:\f[R]
 .RE
-.SS 9. Input and output
+.RS
+.PP
+\f[CR] \[lq]YYYY MM DD HH MM S.s [DST]\[rq]\f[R]
+.RE
+.RS
+.PP
+\f[CR]The string therefore has to consist of 6 or 7 numbers, the full year including the century, the month from 1 to 12, the hour of the day from 0 to 23, the minute from 0 to 59, the seconds from 0 to 60 (with optionally digits after the decimal point so 12.521 is valid), and an optional daylight\-savings time flag\f[R]\f[CR] \f[R]\f[CR](DST). If DST is positive the time is assumed to be daylight savings time, if zero the time is assumed to be standard time, and if negative (the default if DST is not present), mktime will attempt to determine if daylight savings time was in effect at the specified time. \f[R]
+.RE
+.RS
+.PP
+\f[CR]If format is specified, then it\[cq]s the \f[R]\f[CR]almost exactly \f[R]\f[CR]same format as strftime(\f[R]\f[CR]), and \f[R]\f[CR]is described in appendix A. As an example, a format of \[lq]%Y %m %d %H %M %S\[rq] would be very similar to the default when no format is specified (but would require integer seconds and would not specify DST). \f[R]
+.RE
+.RS
+.PP
+\f[CR]mktime() returns seconds since the epoch\f[R]\f[CR] as a floating point number,\f[R]\f[CR] or \-1 on error (if the datestring does not match the expected format).\f[R]
+.RE
+.RS
+.PP
+\f[CR]A time zone offset can be set using %z, while the time zone can be named using %Z.\f[R]
+.RE
+.PP
+\f[CR]strftime\f[R]\f[CR](\f[R]\f[CR][\f[R]\f[CR]format\f[R]\f[CR][,timestamp[,UTC]\f[R]\f[CR]]\f[R]\f[CR]]\f[R]\f[CR])\f[R]
+.RS
+.PP
+\f[CR]Wmawk2 extension available at 3v0 and above.\f[R]\f[CR] \f[R]\f[CR]strftime(\f[R]\f[CR][\f[R]\f[CR]format[,timestamp[,UTC]]\f[R]\f[CR]]\f[R]\f[CR])\f[R]\f[CR] is available in gawk 5.3.\f[R]
+.RE
+.RS
+.PP
+\f[CR]Returns a string\f[R]\f[CR] representing a date/time. \f[R]
+.RE
+.RS
+.PP
+\f[CR]The format is the almost exactly same format as mktime(\f[R]\f[CR]s,format\f[R]\f[CR]) and is described in appendix B.\f[R]
+.RE
+.RS
+.PP
+\f[CR]If format is not present then \[lq]%a %b %d %H:%M:%S %Z %Y\[rq] is used (which will give a string like \[lq]\f[R]\f[CR]Thu Nov 26 17:41:14 GMT Standard Time 2026\f[R]\f[CR]\[rq] ).\f[R]
+.RE
+.RS
+.PP
+\f[CR]If timestamp is not present the current time is used. \f[R]
+.RE
+.RS
+.PP
+\f[CR]If the UTC flag is absent or zero then the time is converted to a local time (based on the computer executing the wmawk2 script), if the UTC flag is >0 it is converted to UTC time.\f[R]
+.RE
+.RS
+.PP
+\f[CR]Default values for format and timestamp are obtained by passing an empty string (\[lq]\[rq])\f[R]\f[CR] if a later option (like UTC) is needed. So strftime() gives the current time, while strftime(\[lq]\[rq],\[rq]\[rq],1) gives the current UTC time\f[R]\f[CR] (e.g. \[lq]\f[R]\f[CR]Thu Nov 26 17:44:58 UTC 2026\f[R]\f[CR]\[rq]).\f[R]
+.RE
+.PP
+\f[CR]
+\f[R]
+.SS Input and output
 There are two output statements, \f[B]print\f[R] and \f[B]printf\f[R].
 .TP
 print
@@ -837,6 +1213,9 @@ appending > \f[I]file\f[R], >> \f[I]file\f[R] or | \f[I]command\f[R] to
 the end of the print statement.
 Redirection opens \f[I]file\f[R] or \f[I]command\f[R] only once;
 subsequent redirections append to the already open stream.
+The format >file erases an existing file before the first write, whereas
+>>file appends to the end if the file already exists.
+.PP
 By convention, \f[B]Wmawk2\f[R] associates the filename
 \[dq]/dev/stderr\[dq] with stderr which allows print and printf to be
 redirected to stderr.
@@ -891,7 +1270,235 @@ The function \f[B]system\f[R](\f[I]expr\f[R]) uses Windows to execute
 Changes made to the \f[B]ENVIRON\f[R] array are not passed to commands
 executed with \f[B]system\f[R] or pipes.
 Before executing the system command all output buffers are flushed.
-.SS 10. User defined functions
+.SS Bit\-Manipulation Functions
+These are all wmawk2 extensions, and so are not available in traditional
+mode.
+.PP
+In wmawk2, bitwise operations operate on 32\-bit unsigned binary numbers
+which are stored in normal wmawk2 variables.
+If the variable\[cq]s value is not an integer, any value to the right of
+the decimal point is ignored and integers above 2\[ha]32\-1
+(4,294,967,295) are treated as having the value (value%2\[ha]32).
+Variables with negative values have 2\[ha]32 adding to them (so \-1 is
+treated as 4,294,967,295).
+.PP
+Table 2 Bitwise operations on a single bit of x and y
+.TS
+tab(@);
+cw(11.7n) cw(11.7n) cw(11.7n) cw(11.7n) cw(11.7n) cw(11.7n).
+T{
+X
+T}@T{
+Y
+T}@T{
+AND
+T}@T{
+OR
+T}@T{
+XOR
+T}@T{
+COMPL(X)
+T}
+_
+T{
+0
+T}@T{
+0
+T}@T{
+0
+T}@T{
+0
+T}@T{
+0
+T}@T{
+1
+T}
+T{
+0
+T}@T{
+1
+T}@T{
+0
+T}@T{
+1
+T}@T{
+1
+T}@T{
+1
+T}
+T{
+1
+T}@T{
+0
+T}@T{
+0
+T}@T{
+1
+T}@T{
+1
+T}@T{
+0
+T}
+T{
+1
+T}@T{
+1
+T}@T{
+1
+T}@T{
+1
+T}@T{
+0
+T}@T{
+0
+T}
+.TE
+.SS Available functions:
+\f[B]and(x,y)\f[R]
+.PP
+Bitwise AND of x and y
+.PP
+\f[B]or(x,y)\f[R]
+.PP
+Bitwise OR of x and y
+.PP
+\f[B]xor(x,y)\f[R]
+.PP
+Bitwise XOR of x and y
+.PP
+\f[B]compl(x)\f[R]
+.PP
+Bitwise complement of x
+.PP
+\f[B]lshift(x,y)\f[R]
+.PP
+Bitwise shift x left by y bits, the same as or(0, x*(2\[ha]y)),
+.RS
+.PP
+but the implementation is very efficient.
+.PP
+y must be an integer between 0 and 31.
+.RE
+.PP
+\f[B]rshift(x,y)\f[R]
+.PP
+Bitwise shift x right by y bits, the same as or(0, x/(2\[ha]n)),
+.RS
+.PP
+but the implementation is very efficient.
+.PP
+y must be an integer between 0 and 31.
+.RE
+.PP
+\f[B]strtonum(str)\f[R]
+.RS
+.PP
+A function that returns the numeric value of str.
+If str starts with the characters 0x or 0X and the rest of the string
+consists of only hexadecimal digits (0\-9a\-fA\-F), str is converted as
+a hexadecimal (base 16) integer.
+If str starts with a 0 and only contains the digits 0\-7 it is converted
+as an Octal (base 8) integer, otherwise it is converted as a decimal
+floating\-point number, returning nan if it is not a valid number.
+The strtonum() function is designed to give the same results as the awk
+function below:
+.PP
+# mystrtonum \-\- convert string to number
+.PP
+# from \[dq]GAWK: Effective awk programming\[dq], Arnold Robbins,
+Edition 5.3 , pp 263
+.PP
+# modified by Peter Miller to return \[dq]nan\[dq] and
+.PP
+# to correct the regular expression for a floating \-point number
+.PP
+function mystrtonum(str, ret, n, i, k, c)
+.PP
+{
+.PP
+if (str \[ti] /\[ha]0[0\-7]*$/)
+.PP
+{
+.PP
+# octal
+.PP
+n = length(str)
+.PP
+ret = 0
+.PP
+for (i = 1; i <= n; i++)
+.PP
+{
+.PP
+c = substr(str, i, 1)
+.PP
+# index() returns 0 if c not in string,
+.PP
+# so c == \[dq]0\[dq] gives 0 as required
+.PP
+k = index(\[dq]1234567\[dq], c)
+.PP
+ret = ret * 8 + k
+.PP
+}
+.PP
+}
+.PP
+else if (str \[ti] /\[ha]0[xX][[:xdigit:]]+$/)
+.PP
+{
+.PP
+# hexadecimal
+.PP
+str = substr(str, 3) # lop off leading 0x
+.PP
+n = length(str)
+.PP
+ret = 0
+.PP
+for (i = 1; i <= n; i++)
+.PP
+{
+.PP
+c = substr(str, i, 1)
+.PP
+c = tolower(c)
+.PP
+# index() returns 0 if c not in string,
+.PP
+# so c == \[dq]0\[dq] gives 0 as required
+.PP
+k = index(\[dq]123456789abcdef\[dq], c)
+.PP
+ret = ret * 16 + k
+.PP
+}
+.PP
+}
+.PP
+else if (str \[ti]
+/\[ha][\-+]?([0\-9]+([.][0\-9]*([Ee][\-+]?[0\-9]+)?)?|([.]?[0\-9]+([Ee][\-+]?[0\-9]+)?))$/)
+.PP
+{
+.PP
+# decimal number, possibly floating point
+.PP
+ret = str + 0
+.PP
+}
+.PP
+else
+.PP
+ret = 0/0 # Not A Number (nan)
+.PP
+return ret
+.PP
+}
+.RE
+.PP
+For more details on awk user defined functions see section 9.
+User defined functions below.
+.SS 9. User defined functions
 The syntax for a user defined function is
 .IP
 .EX
@@ -929,7 +1536,7 @@ conventional.
 Functions can be referenced before they are defined, but the function
 name and the \[aq](\[aq] of the arguments must touch to avoid confusion
 with concatenation.
-.SS 11. Splitting strings, records and files
+.SS 10. Splitting strings, records and files
 Awk programs use the same algorithm to split strings into arrays with
 split(), and records into fields on \f[B]FS\f[R].
 \f[B]Wmawk2\f[R] uses essentially the same algorithm to split files into
@@ -988,7 +1595,7 @@ If \f[B]FS\f[R] = \[dq]\[dq], then \f[B]Wmawk2\f[R] breaks the record
 into individual characters, and, similarly,
 split(\f[I]s,A,\f[R]\[dq]\[dq]) places the individual characters of
 \f[I]s\f[R] into \f[I]A\f[R].
-.SS 12. Multi\-line records
+.SS 11. Multi\-line records
 Since \f[B]Wmawk2\f[R] interprets \f[B]RS\f[R] as a regular expression,
 multi\-line records are easy.
 Setting \f[B]RS\f[R] = \[dq]\[rs]n\[rs]n+\[dq], makes one or more blank
@@ -1021,7 +1628,7 @@ Posix requires that \[dq]\[rs]n\[dq] always separates records when
 Most of the time when you change \f[B]RS\f[R] for multi\-line records,
 you will also want to change \f[B]ORS\f[R] to \[dq]\[rs]n\[rs]n\[dq] so
 the record spacing is preserved on output.
-.SS 13. Program execution
+.SS 12. Program execution
 This section describes the order of program execution.
 First \f[B]ARGC\f[R] is set to the total number of command line
 arguments passed to the execution phase of the program.
@@ -1109,7 +1716,7 @@ current file and to start processing the next file specified on the
 command line.
 This means that FILENAME is changed, FNR is reset to 1 and processing
 starts over with the first rule in the program.
-.SS 14. Unicode Support
+.SS 13. Unicode Support
 Version 2.0 of Wmawk2 added utf\-8 functionality (\[rq] Unicode\[rq])
 for the command line, environment variables, filenames and system/pipe
 commands and allows the console output to display uft8 characters, and
@@ -1248,6 +1855,7 @@ wmawk2 \-f median.awk \-f qsort.awk \-f median_test.awk
 .IP
 .EX
 Loads the (library) files median.awk and qsort.awk and then loads and executes the program median_test.awk .
+It should be noted that Wmawk 3v0 provides built in functions for conversion between strings and times (   ) and for sorting (   ).
 .EE
 .PP
 The batch file wmawk2test.bat in the test directory runs a reasonably
@@ -1293,7 +1901,8 @@ the functionality is fixed independent of the functionality in the
 underlying C library functions.
 This means that the Null character (\[rs]0) is allowed in the format
 string and argument strings.
-It also means that %d displays the number as a 64\-bit integer.
+It also means that %d, %u, %x, etc.
+display the number as a 64\-bit integer.
 The capabilities are print a character, %c; print a signed integer, %d
 or %i ; print an unsigned integer, %u, %x, %X or %o; print a
 floating\-point number, %f, %g, %G, %e or %E ; print a string, %s.
@@ -1322,8 +1931,14 @@ Will result in
 .PP
 I.e., the 0x4 inf and nan are all treated as 0 when used as numbers.
 This was done for backwards compatibility with earlier versions of awk.
+Note that internally wmawk2 can generate inf (e.g.
+by 1/0) and nan (e.g.
+by 0/0) [ gawk generates a runtime error for division by zero].
+In wmawk2 version 3.0 and above nan is also unordered in comparisons
+(the comparison will always give \[lq]false\[rq] \[en] except in
+assort() and asorti()).
 .PP
-Note that \f[B]Wmawk2\f[R] uses double precision floating point numbers
+Note that \f[B]Wmawk2\f[R] uses double precision floating\-point numbers
 (as defined in IEE 754) internally where required.
 These provide 15 to 17 significant digits (53 binary bits), have a
 maximum value of +/\- 1.797e+308 and a smallest non\-zero number of
@@ -1331,6 +1946,27 @@ maximum value of +/\- 1.797e+308 and a smallest non\-zero number of
 As there are only 53 binary bits available in the mantissa, while
 integers are printed by sprintf and printf to 64 bits not all of these
 may be exact.
+For the bit\-manipulation functions ( Bit\-Manipulation Functions )
+wmawk2 treats these double floating\-point numbers as 32\-bit unsigned
+numbers (negative numbers are treated as 32\-bit 2\[cq]s complement
+numbers).
+While this approach for the bit\-manipulation functions matches gawk
+3.2, the latest versions of gawk use a different approach which provides
+between 53 and 64 bits (and gives runtime errors for negative values)
+\[en] together with a warning in its manual \[lq]using gawk for any but
+the simplest kind of bitwise operations is probably a bad idea; caveat
+emptor!\[rq].
+With care it is possible to work around the issues in the latest
+gawk\[cq]s by limiting results to 32 bits and converting negative values
+to 32 bit 2\[cq]s complement values as in:
+.RS
+.PP
+BEGIN{x=\-1;printf
+\[rs]\[dq]0x%.16x\[rs]n\[rs]\[dq],(x<0?and(compl(\-x),0xffffffff)+1:and(x,0xffffffff))}
+.RE
+.PP
+For this both gawk and wmawk2 print 0x00000000ffffffff (\-1 in 32 bit
+2\[aq]s complement).
 .PP
 Posix AWK is oriented to operate on files a line at a time.
 \f[B]RS\f[R] can be changed from \[dq]\[rs]n\[dq] to another single
@@ -1363,8 +1999,9 @@ For example, redoing example 3 from above,
 .EE
 .PP
 counts the number of unique words by making each word a record.
-On moderate size files, \f[B]Wmawk2\f[R] executes twice as fast, because
-of the simplified inner loop.
+On moderate size files (2 Million lines), using BINMODE=1 (the default),
+\f[B]Wmawk2\f[R] executes about 6% faster, because of the simplified
+inner loop.
 .PP
 The following program replaces each comment by a single space in a C
 program file,
@@ -1402,6 +2039,46 @@ meta\-characters in strings.
 Posix explicitly declines to define the behavior which passively forces
 programs that must run under a variety of awks to use the more portable
 but less readable, double escape.
+.PP
+If the \-W posix option is present on the Wmawk2 command line this
+forces Wmawk2 not to consider \[aq]\[rs]n\[aq] to be space and
+\[rs]\[rs] is always \[rs] on the second scan of a replacement string.
+.PP
+Output redirection of print or printf to a file can be ambiguous, e.g.:
+.PP
+print \[lq]xxx\[rq] > \[lq]/dev/stderr\[rq]
+.PP
+could be interpreted as \[oq]print (\[lq]xxx\[rq]) to stderr\[cq] or
+\[oq]print (\[lq]xxx\[rq] > \[lq]/dev/stderr\[rq])\[cq] which would
+print 1 to stdout (the \[lq]>\[rq] operator being a string comparison).
+Wmawk2 takes the former interpretation, but that means:
+.RS
+.PP
+print \[lq]xxx\[rq] > 2?\[rq]aaa\[rq]:\[rq]bbb\[rq]
+.RE
+.PP
+will write \[lq]xxx\[rq] to the file \[lq]aaa\[rq] as it will be
+interpreted as
+.RS
+.PP
+print \[lq]xxx\[rq] > (2?\[rq]aaa\[rq]:\[rq]bbb\[rq])
+.RE
+.PP
+This ambiguity goes away if print and printf are treated as functions
+(using brackets) so:
+.RS
+.PP
+print( \[lq]xxx\[rq] > 2?\[rq]aaa\[rq]:\[rq]bbb\[rq])
+.PP
+print(\[lq]xxx\[rq]) > 2?\[rq]aaa\[rq]:\[rq]bbb\[rq]
+.RE
+.PP
+both function as expected with wmawk2 (the 1^st^ version printing
+\[lq]aaa\[rq]) .
+Note that gawk 5.4.1 does not seem to allow general expressions after an
+output redirection operator, giving a syntax error for the 2^nd^ example
+(gawk seems to allow string concatenation, and a variable as well as
+string constants).
 .PP
 Posix AWK does not recognize \[dq]/dev/std{out,err}\[dq] or \[rs]x hex
 escape sequences in strings.
@@ -1447,25 +2124,36 @@ Similarly, on entry to the \f[B]END\f[R] actions, \f[B]$0\f[R], the
 fields and \f[B]NF\f[R] have their value unaltered from the last record.
 .RE
 .PP
-Note that gawk has a number of extensions that are not present in
-mawk/Wmawk2.
-In general, these are easy to work around with awk scripts.
-As an example, sorting can be done using functions in the AWK\-library
-at \c
-.UR https://github.com/p-j-miller/AWK_library
+Wmawk2 3v0 significantly improves compatibility with gawk, adding
+bit\-manipulation functions sorting and time to string conversion
+functions.
+These functions are also present in awka\-0.7.5 .
+It should be noted that the official Windows port of gawk 5.4.1 (at \c
+.UR https://sourceforge.net/projects/ezwinports/files/
 .UE \c
-\ or you can use the sort program at \c
-.UR https://github.com/p-j-miller/nsort
+\ ) does not support Unicode filenames nor Unicode characters to or from
+the console.
+It also prints floating point numbers with 3 digits after the exponent
+rather than a default of 2 digits as specified by C99 onwards.
+\c
+.UR https://github.com/p-j-miller/
 .UE \c
-\ either via pipes or by using the awk system command.
-The program at \c
-.UR https://github.com/p-j-miller/usort
-.UE \c
-\ provides a functional replacement for the Unix sort command which
-provides a large number of options to define the sorting order, and it
-can again be used via pipes or the system command.
-Both nsort and usort have no size limits on what can be sorted, and use
-all the available processors and a lot of memory to speed up sorting.
+\ provides wmawk2\-gawk which maps wmawk2 command line arguments to
+those expected by gawk and also converts systime(value) function calls
+to systime().
+This allows the wmawk2 test suit to be run as
+.PP
+wmawk2test \-d wmawk2\-gawk
+.PP
+With gawk 5.4.1 this gave a total execution time of 4483 secs (wmawk2
+took 305.134 secs on the same PC , nearly 15 times faster), and gives 18
+errors (wmawk2 gives 0 errors).
+The failures were due to gawk treating division by zero as a fatal error
+(wmawk2 generates \[lq]infinity\[rq] or \[lq]nan\[rq] in this case),
+gawks\[cq]s exponental floating\-point format always having 3 digits in
+the exponent, gawk\[cq]s bit\-manipulation functions requiring positive
+arguments, incorrect Unicode handling and not reporting errors (like
+incorrect number of arguments for a printf format).
 .SH SEE ALSO
 \f[I]Egrep\f[R] (UNIX/Linux command)
 .PP
@@ -1488,6 +2176,7 @@ returned by systime()).
 It also provides a portable (written in awk) random number generator
 that should provide the same pseudo random sequence on any awk
 interpreter.
+Note as of wmawk3v0 most of this functionality is built into wmawk2.
 .PP
 Aho, Kernighan and Weinberger, \f[I]The AWK Programming Language\f[R],
 Addison\-Wesley Publishing, 1988, (the AWK book), defines the language,
@@ -1537,7 +2226,7 @@ The executable is a portable program and may be placed anywhere (even on
 removable media).
 It is suggested that you place the directory where the executable is on
 your PATH (it\[cq]s easy to find instructions on how to do this on the
-web for example search \[lq]adding a directory to path windows 10\[rq])
+web for example search \[lq]adding a directory to path windows 11\[rq])
 \[en] if this is not done then you need to include the path to the
 executable to invoke \f[B]Wmawk2\f[R] if you are not in the same
 directory as the executable.
@@ -1552,8 +2241,9 @@ Mawk was written by Mike Brennan.
 \f[B]Wmawk2\f[R] is distributed without warranty under the terms of the
 GNU General Public License, version 3, 2007.
 .PP
-The files atof.*, unicode.* and ya_sprintf are under the MIT license
-(see sources code).
+The files atof.*, unicode.*, ya_crmath_lib, ya_sprintf and the
+time\-date functions (ya_strrtime(), ya_strftime(), etc) are under the
+MIT license (see sources code).
 .PP
 The source code is available from \c
 .UR https://github.com/p-j-miller/wmawk2
@@ -1699,7 +2389,455 @@ on the test programs in the directory \[lq]test\[rq] when running
 wmawk2test.bat.
 .RS
 .PP
-\f[CR]wmawk2 \[dq]BEGIN{s=\f[R]\f[CR]systime\f[R]\f[CR](1\f[R]\f[CR]);for\f[R]\f[CR](\f[R]\f[CR]i\f[R]\f[CR]=0;i<1e9;++\f[R]\f[CR]i\f[R]\f[CR]) z=\f[R]\f[CR]sprintf\f[R]\f[CR](\[rs]\[dq]%.1f\[rs]\[dq],0.25);print \f[R]\f[CR]systime\f[R]\f[CR](1)\-s}\[dq]\f[R]
+\f[CR]wmawk2 \[dq]BEGIN{s=systime(1);for(i=0;i<1e9;++i) z=sprintf(\[rs]\[dq]%.1f\[rs]\[dq],0.25);print systime(1)\-s}\[dq]\f[R]
 .RE
 .PP
 For comparison wmawk2 2v2 is 25% faster than 2v1 on this test.
+.PP
+Version \f[B]2.4\f[R] uses ya_crmath_lib ( \c
+.UR https://github.com/p-j-miller/ya_crmath_lib
+.UE \c
+\ ) to give very accurate values for the cos, sin, atan2, sqrt, exp and
+log functions and the \[lq]\[ha]\[rq] (power) operator.
+Previously wmawk2 used the functions provided by the compiler for these,
+however since version 1.1 that meant wmawk2 was using these functions in
+the UCRT, which is part of the Windows operating system.
+This was not expected to be an issue, but it has been found that the
+results can now change depending upon the operating system (and update)
+that is used \- \c
+.UR https://blog.r-project.org/2025/05/21/sensitivity-to-c-math-library-and-mingw-w64-v12-part-2/
+.UE \c
+\ gives a few examples where sin() and exp() do actually give different
+results (between different Versions of Windows and also when running the
+same version of Windows virtualized or not) and the wmawk2 test programs
+have also identified issues with sin().
+Even the typically achieved errors by the UCRT functions as given at \c
+.UR https://members.loria.fr/PZimmermann/papers/accuracy.pdf
+.UE \c
+\ , table 3, MSVC 2026 column are not \[lq]best in class\[rq] (which is
+0.500ulp (unit\-in\-last\-place) ).
+This document (accuracy.pdf) also notes that some machine code
+instructions give different results on Intel & AMD processors (e.g.
+the rsqrt instruction) which gives another potential source of
+variability.
+.PP
+Note that while the differences between the various implementations are
+very small, they can give surprisingly large errors after a series of
+calculations, especially if these are printed at a relatively low
+resolution.
+For example, using %.0f to print a value as an integer (with no digits
+after the decimal point) is very sensitive to numbers at the 0.5
+rounding boundary.
+Thus, 1.49999999999999999 would print as 1 but 1.5 (only very slightly
+larger) would print as 2.
+.PP
+To resolve these issues, in wmawk2 version 2.4 these functions are now
+calculated internally and all have \[lq]best in class\[rq] errors
+(0.500ulp).
+This should mean that a program written in wmawk2 (using version 2.4 or
+above) will give exactly the same results independent of the
+operating\-system, use of virtualization, or processor manufacturer.
+.PP
+As an aside, wmawk2 does statically link its executable, but as stated
+in \c
+.UR https://mingwpy.github.io/ucrt.html
+.UE \c
+\ and confirmed by using the \[lq]Dependencies\[rq] program on the
+wmawk2 executable (see screen shot below) it does end up calling the
+UCRT that\[cq]s part of the operating system.
+[IMAGE: image]
+.PP
+Figure 1 : Screen shot of wmawk2 dependencies output
+.PP
+The number of different versions of the UCRT is very large, because
+every Windows 10/11 feature update and many cumulative updates include a
+newer UCRT build (e.g., 10.0.10240 (initial Windows 10 version in July
+2015), 10.0.14393 (August 2016), 10.0.15063 (April 2017), \&...
+10.0.22000 (in August 2021, released with Windows 11, etc.), and each
+has its own ucrtbase.dll version.
+At the time of writing this (9^th^ September 2026) the UCRT on my
+Windows 11 PC is 10.0.26100 dated 09/09/2026.
+Based on \c
+.UR https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads
+.UE \c
+\ , there were 9 versions released in 2025 and 6 so far (to September)
+in 2026.
+.PP
+Version 2.4 also uses the latest versions of \[lq]atof\[rq] (1v2) and
+\[lq]ya\-sprintf\[rq] (2v6) and was compiled with gcc 16.2.0 (which
+generates an wmawk2 executable that on average runs the same speed as
+gcc 15.3.0).
+.PP
+Version \f[B]2.5\f[R] changes the minimum processor requirements for the
+supplied executable to AVX2 and FMA running in 64\-bit mode as these can
+provide a reasonable speed increase with some awk scripts.
+These functions were introduced with Intel Haswell processors in 2013
+(e.g.
+i3\-4130) and AMD Excavator processors in 2015.
+The source code can still be compiled for 32\-bit mode and for
+processors without these instructions.
+Wmakw2 will check when executed that the processor its running on
+supports the functionality specified at compile time and will abort if
+this functionality is not present.
+.PP
+Version 2.5 also uses ya_crmath_lib 1v1 which is faster than 1v0, while
+providing identical results.
+The test program has also been updated to provide timing details for the
+exp(),log(),sqrt(), sin(),cos() and atan2() functions and the power
+operator(\[ha]), giving the estimated time per call in ns (with an
+i3\-10100 processor sqrt is \[ti]3ns and the power operator \[ti] 30ns).
+On an Intel i3\-10100 the execution time for the complete test program
+with Wmawk2 2v5 is 225 seconds while with 2v4 its 268 seconds.
+.PP
+Version \f[B]3.0\f[R] adds bit manipulation instructions
+(Bit\-Manipulation Functions ) , Octal constants in awk scripts and
+BINMODE ( Wmawk2 specific options ) which allows files/pipes to be
+opened in binary as well as text mode \[en] the use of binary mode
+(which is now the default) can significantly speed up reading files.
+The functions tolower() and toupper() now allow zero characters in their
+input strings.
+It also adds the time conversion functions mktime() and strftime() and
+the sorting functions asort() and asorti() which are again Wmawk2
+specific extensions.
+The new capabilities are designed to closely match those in awka 0.7.5
+and gawk 3.2 (note gawk is now at release 5.4.2 and is not completely
+backwards compatible to 3.2 \[en] especially in the case of the
+bit\-manipulation functions).
+.PP
+Version 3.0 also uses ya_crmath_lib 1v2 which is faster than 1v1 (in
+particular for sin and cos) while providing identical results.
+The test program has also been updated to check the new capabilities as
+well as adding tests for invalid awk scripts.
+.SH Appendix A \[en]date/time formats for mktime()
+This appendix contains the complete list of all possible conversion
+specifiers for mktime().
+.PP
+Conversion specifiers follow a % sign, those defined are:
+.RS
+.PP
+%a The day of the week (Monday, Tuesday,...); either the abbreviated (3
+character) or full name may be specified.
+Both upper and lower case is allowed.
+.PP
+%A Equivalent to %a.
+.PP
+%b The month (January, ...)
+; either the abbreviated (3 characters) or full name may be specified.
+Both upper and lower case is allowed.
+.PP
+%B Equivalent to %b
+.PP
+%c date and time [ this is equivalent to %a %b %e %T %Y ]
+.PP
+%C All but the last two digits of the year
+.PP
+Normally used before %y, but can also be used before %g.
+This means a %C also sets the ISO 8601 century
+.PP
+%d The day of the month [01,31]; leading zeros are permitted but are not
+required.
+.PP
+%D The date as %m/%d/%y.
+.PP
+%e The day of month (1\-31)
+.PP
+%f fraction of a second (the values after the decimal point).
+The decimal point is implied
+.PP
+(so, needs to be in the format string if it\[cq]s actually present)
+.PP
+E.g., \[dq]%H:%M:%S.%f\[dq] will read 12:59:59.12345
+.PP
+%F Equivalent to %Y\-%m\-%d (the iso 8601 date format)
+.PP
+%G The ISO 8601 week\-based year with century as a decimal number.
+.PP
+The 4\-digit year corresponds to the ISO week number (see also %V etc).
+.PP
+This has the same format and value as %Y, except that if the ISO week
+number belongs to the previous or next year, that year is used instead.
+.PP
+%G (or %C%g or just %g) should only be used with %V and the day of the
+week (%a,%A,%u,%w)
+.PP
+See also https://en.wikipedia.org/wiki/ISO_week_date and
+https://webspace.science.uu.nl/\[ti]gent0113/calendar/isocalendar.htm
+.PP
+%g Replaced by the same year as in %G, but as a decimal number without
+century (00\-99).
+.PP
+%h Equivalent to %b.
+.PP
+%H The hour (24\-hour clock) [00,23]; leading zeros are permitted but
+are not required.
+.PP
+%I The hour (12\-hour clock) [01,12]; leading zeros are permitted but
+are not required.
+.PP
+%j The day number of the year [001,366]; leading zeros are permitted but
+are not required.
+.PP
+%m The month number [01,12]; leading zeros are permitted but are not
+required.
+.PP
+%M The minute [00,59]; leading zeros are permitted but are not required.
+.PP
+%n Any white space.
+Note that a space has the same effect
+.PP
+%p \[dq]am\[dq] or \[dq]pm\[dq]
+.PP
+%r 12\-hour clock time using the AM/PM notation; equivalent to %I:%M:%S
+%p
+.PP
+%R The time as %H:%M.
+.PP
+%s seconds since the epoch as a multidigit signed integer.
+.PP
+As this implicitly includes the date and time it should not be used with
+any other conversion specifiers except perhaps as \[lq]%s.%f\[rq].
+.PP
+Limits in years are + 2,147,485,547 to \- 2,147,481,747
+.PP
+Note leap seconds are ignored when calculating a date/time from a given
+number of seconds (mainly as the dates when future leap seconds will be
+added cannot be predicted).
+.PP
+%S The seconds [00,60]; leading zeros are permitted but are not
+required.
+.PP
+%t Any white space.
+.PP
+%T The time as %H:%M:%S
+.PP
+%u Weekday as a number 1\->7 where Monday=1 and Sunday=7
+.PP
+%U The week number of the year (Sunday as the first day of the week) as
+a decimal number
+.PP
+[00,53]; leading zeros are permitted but are not required.
+.PP
+If %Y or %C%y or %y together with %U and the day of the week
+(%a,%A,%u,%w) are all read by the format then a full unique date is
+defined.
+.PP
+%V The ISO 8601 week number of the year (Monday as the first day of the
+week) as
+.PP
+a decimal number (01\-53).
+.PP
+If the week containing January 1 has four or more days in the new year,
+then it is week 1; otherwise, it is the last week of the previous year,
+and the next week is week 1.
+See %G above for more information.
+.PP
+%w The weekday as a decimal number [0,6], with 0 representing Sunday.
+.PP
+%W The week number of the year (Monday as the first day of the week) as
+a
+.PP
+Decimal number [00,53]; leading zeros are permitted but are not
+required.
+.PP
+If %Y or %C%y or %y together with %U and the day of the week
+(%a,%A,%u,%w) are all read by the format then a full unique date is
+defined.
+.PP
+%x The date, the same as %D.
+.PP
+%X The time, the same as %T
+.PP
+%y The last two digits of the year.
+.PP
+When the format contains neither a C conversion specifier nor a Y
+conversion specifier, values in the range [69,99] refer to years 1969 to
+1999 inclusive and values in the range [00,68] shall refer to years 2000
+to 2068 inclusive;
+.PP
+Leading zeros are permitted but are not required.
+.PP
+%Y The full year.
+Leading zeros are permitted but are not required.
+.PP
+An optional leading sign (+/\-) is also allowed.
+Limits in years are + 2,147,485,547 to \- 2,147,481,747.
+.PP
+%z Time zone offset from UTC; a leading plus sign stands for east of
+UTC,
+.PP
+a minus sign or west of UTC, hours and minutes follow with two digits
+each and no delimiter between them (as in ISO8601 & common form for RFC
+822 date headers).
+e.g., \[lq]\-0500\[rq] or \[dq]+0000\[dq].
+The sign is always required.
+.PP
+%Z time zone name.
+e.g., \[lq]EDT\[rq], \[dq]UTC\[dq],
+\[dq]GMT\[dq],\[dq]AKST\[dq],\[dq]ET\[dq] etc.
+2, 3 or 4 letters are
+.PP
+required.
+.PP
+% Replaced by %.
+.RE
+.PP
+Any other character will match the same character in the input.
+.SH Appendix B \[en]date/time formats for strftime()
+This appendix contains the complete list of all possible conversion
+specifiers for strftime().
+.PP
+Conversion specifiers follow a % sign, those defined are:
+.RS
+.PP
+%a The day of the week (mon, tue,...); abbreviated (3 character).
+.PP
+%A The day of the week (monday, tuesday,...); full name.
+.PP
+%b The month (jan, ...); abbreviated (3 characters).
+.PP
+%B The month (january, ...); full name.
+.PP
+%c date and time [ this is equivalent to %a %b %e %T %Y ]
+.PP
+%C All but the last two digits of the year
+.PP
+Normally used before %y, but can also be used before %g.
+This means a %C also sets the ISO 8601 century
+.PP
+%d The day of the month [01,31].
+.PP
+%D The date as %m/%d/%y.
+.PP
+%e The day of month (1\-31) in a two character field.
+.PP
+%f fraction of a second (the values after the decimal point).
+The decimal point is implied
+.PP
+(so, needs to be in the format string if it\[cq]s actually present)
+.PP
+E.g., \[dq]%H:%M:%S.%f\[dq] will print 12:59:59.12345
+.PP
+%F Equivalent to %Y\-%m\-%d (the iso 8601 date format)
+.PP
+%G The ISO 8601 week\-based year with century as a decimal number.
+.PP
+The 4\-digit year corresponds to the ISO week number (see also %V etc).
+.PP
+This has the same format and value as %Y, except that if the ISO week
+number belongs to the previous or next year, that year is used instead.
+.PP
+%G (or %C%g or just %g) should only be used with %V and the day of the
+week (%a,%A,%u,%w)
+.PP
+See also https://en.wikipedia.org/wiki/ISO_week_date and
+https://webspace.science.uu.nl/\[ti]gent0113/calendar/isocalendar.htm
+.PP
+%g Replaced by the same year as in %G, but as a decimal number without
+century (00\-99).
+.PP
+%h Equivalent to %b.
+.PP
+%H The hour (24\-hour clock) [00,23].
+.PP
+%I The hour (12\-hour clock) [01,12].
+.PP
+%j The day number of the year [001,366].
+.PP
+%m The month number [01,12].
+.PP
+%M The minute [00,59].
+.PP
+%n newline character.
+.PP
+%p \[dq]am\[dq] or \[dq]pm\[dq]
+.PP
+%r 12\-hour clock time using the AM/PM notation; equivalent to %I:%M:%S
+%p
+.PP
+%R The time as %H:%M.
+.PP
+%s seconds since the epoch as a multidigit signed integer.
+.PP
+As this implicitly includes the date and time it should not be used with
+any other conversion specifiers except perhaps as \[lq]%s.%f\[rq].
+.PP
+Limits in years are + 2,147,485,547 to \- 2,147,481,747
+.PP
+Note leap seconds are ignored when calculating a date/time from a given
+number of seconds (mainly as the dates when future leap seconds will be
+added cannot be predicted).
+.PP
+%S The seconds [00,60].
+.PP
+%t Tab character.
+.PP
+%T The time as %H:%M:%S
+.PP
+%u Weekday as a number 1\->7 where Monday=1 and Sunday=7
+.PP
+%U The week number of the year (Sunday as the first day of the week) as
+a decimal
+.PP
+Number [00,53].
+.PP
+If %Y or %C%y or %y together with %U and the day of the week
+(%a,%A,%u,%w) are all printed by the format then a full unique date is
+defined.
+.PP
+%V The ISO 8601 week number of the year (Monday as the first day of the
+week) as
+.PP
+a decimal number (01\-53).
+.PP
+If the week containing January 1 has four or more days in the new year,
+then it is week 1; otherwise, it is the last week of the previous year,
+and the next week is week 1.
+See %G above for more information.
+.PP
+%w The weekday as a decimal number [0,6], with 0 representing Sunday.
+.PP
+%W The week number of the year (Monday as the first day of the week) as
+a decimal
+.PP
+number [00,53].
+.PP
+If %Y or %C%y or %y together with %U and the day of the week
+(%a,%A,%u,%w) are all printed by the format then a full unique date is
+defined.
+.PP
+%x The date, the same as %D.
+.PP
+%X The time, the same as %T
+.PP
+%y The last two digits of the year.
+.PP
+When the format contains neither a C conversion specifier nor a Y
+conversion specifier, values in the range [69,99] refer to years 1969 to
+1999 inclusive and values in the range [00,68] shall refer to years 2000
+to 2068 inclusive.
+.PP
+%Y The full year.
+.PP
+A leading \-ve sign (\-) is output if required.
+Limits in years are + 2,147,485,547 to \- 2,147,481,747.
+.PP
+%z Time zone offset from UTC; a leading plus sign stands for east of
+UTC,
+.PP
+a minus sign or west of UTC, hours and minutes follow with two digits
+each and no delimiter between them (as in ISO8601 & common form for RFC
+822 date headers).
+e.g., \[lq]\-0500\[rq] or \[dq]+0000\[dq].
+The sign is always printed.
+.PP
+%Z time zone name.
+e.g., \[lq]EDT\[rq], \[dq]UTC\[dq],
+\[dq]GMT\[dq],\[dq]AKST\[dq],\[dq]ET\[dq] etc.
+2, 3 or 4 letters as
+.PP
+required.
+.PP
+% Replaced by %.
+.RE
+.PP
+Any other character is transferred directly to the output string.
