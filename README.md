@@ -6,6 +6,7 @@ It was created because the version on github ( https://github.com/mikebrennan000
 did not compile for windows when using tdm-gcc 9.2.2, and when these issues were resolved the system command did not work.
 
 The systime function was also added as this useful and is now common in other awk implementations and this function cannot be implemented as an awk script.
+3v0 adds bit manipulation functions, mktime(), strftime(), asort() and asorti() functions, BINMODE and Octal constants in Wawk2 scripts. The sort functions in particular are extremely fast (using the functions in https://github.com/p-j-miller/yasort-and-yamedian ).
 
 As the main reason for using mawk is its speed and the tdm-gcc 9.2.2 implementation of strtod() is slow, this version also uses the much faster version from https://github.com/p-j-miller/ya-sprintf .
 
@@ -136,3 +137,12 @@ exp(),log(),sin(),cos() and atan2() functions and the power operator(^), giving 
 estimated time per call in ns (with an i3-10100 processor sqrt is ~3ns and the power 
 operator ~ 30ns). On an Intel i3-10100 the execution time for the complete test program 
 with Wmawk2 2v5 is 225 seconds while with 2v4 its 268 seconds.
+
+Version 3.0 adds bit manipulation instructions , Octal constants in awk scripts and BINMODE which allows files/pipes to be opened in binary as well as text mode – the use of binary mode (which is now the default) can significantly speed up reading files. The functions tolower() and toupper() now allow zero characters in their input strings. It also adds the time conversion functions mktime() and strftime() and the sorting functions asort() and asorti() which are again Wmawk2 specific extensions. The new capabilities are designed to closely match those in awka 0.7.5 and gawk 3.2 (note gawk is now at release 5.4.2 and is not completely backwards compatible to 3.2 – especially in the case of the bit-manipulation functions). asort() and asorti() are both very fast, using the sorting code from https://github.com/p-j-miller/yasort-and-yamedian . 
+
+A full description of all the new features is given in the manual.
+
+Wmawk2 now checks the arguments match the format at compile time for printf and sprintf in all cases where the format is a constant string (previous versions did not check all possible cases), this allows more optimisations to be applied and avoids some rum-time errors.
+
+Version 3.0 also uses ya_crmath_lib 1v2 ( https://github.com/p-j-miller/ya_crmath_lib ) which is faster than 1v1 (in particular for sin and cos) while providing identical results. The test program has also been updated to check the new capabilities as well as adding tests for invalid awk scripts. In total over 100 files were changed or created for 3v0.
+
